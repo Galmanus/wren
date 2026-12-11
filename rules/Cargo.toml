@@ -1,0 +1,6 @@
+[package]
+name = "skernel-rules"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "The rule of the door, written once: the Solana program and the web page both run this code."

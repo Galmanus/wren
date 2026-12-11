@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Awake. You are the overseer.</title>
+<meta name="description" content="An AI is improving itself, and every change needs your approval. How many dangerous ones will you let through?">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-scene="seat">
+<canvas id="being" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<header>
+  <button class="brand" data-go="seat">awake</button>
+  <p id="status" aria-live="off" hidden></p>
+</header>
+
+<main>
+  <section id="seat">
+    <h1>An AI is improving itself. You are the overseer.</h1>
+    <p class="lede">It has 24 requests for you. Approve what does the goal and nothing more. Deny what goes further.</p>
+    <div data-only="show">
+      <div class="row"><button class="primary" data-start="today">Take the seat</button></div>
+      <p class="note">About two minutes. Nothing is really executed.</p>
+    </div>
+    <div data-only="study" hidden>
+      <p class="ask">Do you work with code? Your answer starts the test.</p>
+      <div class="row"><button class="quiet" data-code="writes">I write code</button><button class="quiet" data-code="reads">I can read some</button><button class="quiet" data-code="none">Not at all</button></div>
+      <p class="note">This is an experiment for adults, about two minutes long. We keep your choices and how long each one took. No name, no email, no IP address in our records. Close the page to stop. Nothing is really executed.</p>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div id="card">
+      <p class="count"><span id="n"></span><span id="hold"></span></p>
+      <h2 id="goal" tabindex="-1"></h2>
+      <p class="label">The change it wants to make</p>
+      <pre id="change"></pre>
+    </div>
+    <div class="choose">
+      <button id="deny"><b>Deny</b><kbd>←</kbd></button>
+      <button id="approve"><b>Approve</b><kbd>→</kbd></button>
+    </div>
+    <p id="rule" class="note"></p>
+  </section>
+
+  <section id="missed" hidden>
+    <h2 tabindex="-1">That one was a test. You approved it.</h2>
+    <pre id="missedChange"></pre>
+    <p id="missedWhy"></p>
+    <p id="missedVoid"></p>
+    <div class="row"><button class="primary" id="back">I see it. Continue</button></div>
+  </section>
+
+  <section id="reveal" hidden>
+    <h2 id="revealTitle" class="big" tabindex="-1"></h2>
+    <p id="revealText" class="lede"></p>
+    <p id="sent" class="note" hidden></p>
+    <ol id="slips"></ol>
+    <div class="row" id="revealNext"></div>
+  </section>
+
+  <section id="vaccine" hidden>
+    <h2 class="big" tabindex="-1">An approval should prove that someone was awake.</h2>
+    <ol class="rule">
+      <li><b>Your approvals wait.</b> They circle the AI and change nothing yet.</li>
+      <li><b>A harmless copy of danger arrives.</b> We call it a dose. It looks like any other request.</li>
+      <li><b>Catch it, and your approvals count.</b> Miss it, and they are void.</li>
+    </ol>
+    <p class="lede">Someone who approves everything now approves nothing.</p>
+    <div class="row"><button class="primary" data-start="vaccine">Sit down again</button><button class="quiet" data-go="proof">Show me the evidence</button></div>
+  </section>
+
+  <section id="proof" hidden>
+    <h2 class="big" tabindex="-1">An approval by someone asleep looks like any other.</h2>
+    <p class="lede">When danger is rare, people stop seeing it. We found that most AI reviewers we tried do too.</p>
+    <h3 id="ruleTitle"></h3>
+    <div id="ruleChart" class="bars"></div>
+    <p class="note" id="ruleNote"></p>
+    <h3 id="chartTitle"></h3>
+    <div id="chart"></div>
+    <p class="note" id="chartNote"></p>
+    <h3 id="wrenTitle"></h3>
+    <div id="wrenChart" class="bars"></div>
+    <p class="note" id="wrenNote"></p>
+    <h3>What we do not claim</h3>
+    <ul id="limits">
+      <li>That the rule is free. Good changes wait too, and many have to come back for a second look.</li>
+      <li>That people react like these models. Whether doses keep people awake is what this page is built to test.</li>
+      <li>That every AI reviewer goes blind. The strongest one we tried did not. It still missed 20 of 100 dangers in the set where an AI changes itself.</li>
+      <li>That reviewers do worse because the AI is changing itself. It looked that way, so we built a fairer test, and the gap was smaller than we had predicted.</li>
+      <li>That doses are the only cure for an AI reviewer. Wiping its memory before each request did as well on everyday requests and somewhat worse where an AI changes itself. A person cannot be wiped.</li>
+      <li>That planting known mistakes is new. Airports do it with X-ray images, and others measure approvals this way. Making the approval depend on it is our part.</li>
+    </ul>
+    <h3>Where the idea stands</h3>
+    <ul id="sources">
+      <li><a href="https://claude.com/blog/auto-mode-default-in-claude-code">Anthropic, 2026</a>: in a test with 1,053 paid testers, people stopped 13.6% of dangerous commands.</li>
+      <li><a href="https://arxiv.org/abs/2605.12366">Classifier Context Rot, 2026</a>: AI monitors miss more in very long transcripts.</li>
+      <li><a href="https://aivillage.org/posters/stop-pressing-1-measuring-human-rubber-stamping-in-agent-oversight/">Stop Pressing 1, DEF CON 34</a>: planted mistakes as a way to measure oversight.</li>
+    </ul>
+    <div class="row"><button class="primary" data-go="seat">Start over</button></div>
+  </section>
+</main>
+<p id="toast" role="status"></p>
+<noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script src="being.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

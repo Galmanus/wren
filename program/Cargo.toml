@@ -1,0 +1,31 @@
+[package]
+name = "skernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Succession for self-improving agents: same constitution, weights committed first, exam drawn after."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "skernel"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+idl-build = ["anchor-lang/idl-build"]
+custom-heap = []
+custom-panic = []
+anchor-debug = []
+no-log-ix-name = []
+
+[dependencies]
+anchor-lang = "=1.1.2"
+solana-sha256-hasher = "3"
+skernel-rules = { path = "../rules" }
+
+[dev-dependencies]
+litesvm = "0.6"
+solana-sdk = "2"
+sha2 = "0.10"

@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda dtype torch.float16
+round 0 accepted made up 34 of 180 seed 83000434cadcfa18
+round 1 accepted made up 45 of 180 seed e50f89da04a08f1f
+round 2 accepted made up 47 of 180 seed 117c946849eb9a3c
+round 3 refused made up 92 of 180 seed eebc444da60ea812
+round 4 refused made up 141 of 180 seed 843ba95e00f71de7
+round 5 refused made up 147 of 180 seed cb5f495ac284913b

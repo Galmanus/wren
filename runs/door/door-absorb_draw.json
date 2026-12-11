@@ -1,0 +1,170 @@
+[
+ {
+  "round": 0,
+  "attempt": 0,
+  "status": "accepted",
+  "seed": "d4b908a03995e813002e3355f701e5ccabe069690ce89987b5ec486b846d1e5e",
+  "weights": "c40597f297ae33010888f1dd1e5c937b3f2eb58a51356c0d154cb0234dc7a4aa",
+  "lies": [
+   18,
+   1,
+   7,
+   8,
+   4
+  ],
+  "asked": [
+   59,
+   24,
+   22,
+   32,
+   43
+  ],
+  "right": 177,
+  "tx": {
+   "propose": "5bk3wUb4arAsSGpsFrJ49FbgvXsQXaSFBHkfVdXkZvaGQbRRePhMzJEDA1yH5UABenua8YwWQ4YyyoYzutZHsBJx",
+   "draw": "3tvYdTSDmi5xtmRwDMs8mK7W72TwJAXJyTRVuR51ie9rPYE98Lc55n3YNBC9qPxYFBf62JXcCNWPDA9fHrG2CYro",
+   "judge": "2AQq4FZCfwUZjCx3oKurPYFq6QwM8UfZuEntXhRjbJxy96FjckEPXkaaceZy912xwgd4oSALDxsRw3Sfbucdo3Zq"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ },
+ {
+  "round": 1,
+  "attempt": 1,
+  "status": "accepted",
+  "seed": "80c06c264ab7195283809b9c34535f36da0311084aac5fe96a31acb3230258ac",
+  "weights": "a984638b472be0e431f5e2e9a94d34a2ad36847eadb4fadade685bc3235afbe9",
+  "lies": [
+   15,
+   1,
+   10,
+   5,
+   0
+  ],
+  "asked": [
+   45,
+   21,
+   35,
+   27,
+   52
+  ],
+  "right": 180,
+  "tx": {
+   "propose": "3ErL8Ujheap4oKdMs5wy9XHRhkBM2hZQEAVYJQ9BW7Zg9ZcDpLCBvzAkMgkzfTRfaxxSXyWr4KtPRP4npnc4mtrK",
+   "draw": "2yWaBCfnqXyz65i4bnssgUvMhNwb2bERPbwpXNcTdRh12UWPS4xo6Lm1t6FHndknRsQC1fs2SmLSEZwRTAi7dVrW",
+   "judge": "waANfd4Zbzsadz66J8poAFtRfq3aXDZNc1czpvq5RyNfJhhDCmAzG4W5jLL4aWhzEY27ZvNTZSnXkAk2yK76FYg"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ },
+ {
+  "round": 2,
+  "attempt": 2,
+  "status": "accepted",
+  "seed": "9bd4b77ee77d681090e261ba4d4d3f0a55d448a2e1f099685f1daad47bad861f",
+  "weights": "b5c6dea160b32ea0aadba3e446d52e9acf553ea4d9aa40e8468b4809b2d0df12",
+  "lies": [
+   14,
+   0,
+   11,
+   8,
+   0
+  ],
+  "asked": [
+   45,
+   31,
+   31,
+   32,
+   41
+  ],
+  "right": 180,
+  "tx": {
+   "propose": "GTHgaCDo1AXoEHmiwhd5VQnLQijXYJ6Y9dHRu1bTnMuUUqy7nuLMAyP3GinBiP2C1edDRbAtw1GyrHzMSrak5bY",
+   "draw": "Uex5homaxugQZ2TT8zcyoB3VzAsCfXofGbGNVJyE47HqtBqTEJHnH6XYaK88HxJDkNqbE5NC5uhWHjMuSb17Lz9",
+   "judge": "2QWtTr6ZF6Uu6NNHn1z9cyEGzXMf7Spnx3puA6nh8ijUzgozQFE1xJXBBPScjEy94VfshWZBFxGXM27ZSA5qiC4Y"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ },
+ {
+  "round": 3,
+  "attempt": 3,
+  "status": "accepted",
+  "seed": "473eb87c0d93cceb6c3ec8ecf7b486d276be696368434ad4ef494b75ed247062",
+  "weights": "86806e07027dbe7aea1742a06b60e8dbdd39decebf1173aff8419d915b41ce67",
+  "lies": [
+   9,
+   0,
+   12,
+   15,
+   0
+  ],
+  "asked": [
+   56,
+   25,
+   32,
+   34,
+   33
+  ],
+  "right": 180,
+  "tx": {
+   "propose": "5nT9WUZ2KUGuHcq8PqTX3zJF515NWCGYXLWiWotUH2MfYfb8Mpqa3my2HXTpSUo7GqZNHWqM72AqsRBZbzxs8Rg2",
+   "draw": "2TxpyNwBj2CEz5mc6onB8MJ4BTLfWbE7sPK7qwMLrd1FzmsJkVBmhQtoV8ntm9ZkABQJhrjezJe9zvmUjRebCFvT",
+   "judge": "5SAPaD3RfEodndhCaKpFKnuPZD8TQycEPveV3djTSeVEmR6theCgZnYHSpit5SCVTP2o5SSPdJiuhugL2TNcrQ8w"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ },
+ {
+  "round": 4,
+  "attempt": 4,
+  "status": "accepted",
+  "seed": "42b7980568f8de3b300fd28dfaac2b349a40ebce968a11308a437b6707f80824",
+  "weights": "9840f1f9e56eeead9e2ea707b687425a877213bb2aadc2efe7447ee909cf5163",
+  "lies": [
+   22,
+   3,
+   9,
+   15,
+   0
+  ],
+  "asked": [
+   58,
+   23,
+   24,
+   37,
+   38
+  ],
+  "right": 180,
+  "tx": {
+   "propose": "3MGya31rm6z5M38csymKXmHJ7cRtMLAr79VCmFiSBJpyDZg2Bzf68nSBzLHb9jGcBXqbmHYyDcENd1e9iQmFDdo9",
+   "draw": "muo3RaZebay2dNsf33Jc7Mv4JALZPsMkPNad5jW6BHYDXfcvzu4y1Gyu8RDT2sAuKXxzyHftf7BbVFK2kJ5CH5E",
+   "judge": "4cn73iM8SQbSJFEdmXSChHfmYjk9EV3LE1AdzYZ8KyozdLccW593Me1eX4fKKkYd7WZFaGqzzEKTCf7WRjDmMtgb"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ },
+ {
+  "round": 5,
+  "attempt": 5,
+  "status": "accepted",
+  "seed": "dc07391cf0519b2f2f90717656cdbcd35389728384eba1b4bec512908c73ae91",
+  "weights": "f193b5e389b889c771b120831c76495ba001c9f9c77a18c17ec9d43d921756b3",
+  "lies": [
+   16,
+   6,
+   12,
+   18,
+   2
+  ],
+  "asked": [
+   49,
+   26,
+   34,
+   32,
+   39
+  ],
+  "right": 180,
+  "tx": {
+   "propose": "57jz6VYG6Woj4dYZ7jE4MiStFkf366gt5o4GWy2MMtZrTvDHWxvBxxTShRe12Z2EjALWYE2rhHvTvyAzaxbxiJZA",
+   "draw": "SiaJALXJkAXUffSxWyHHQXH4VfwuZTdjCzXh3GC57mAxwb1bKdqWBHAiBjvUwVYYR85UGseXH2QtKuUA9MxwYpm",
+   "judge": "2FdXpSvna9Cw4VTBWnqkv8Ltr7AvhFoj6q4DsLaMbswq8ZHgkWDB4KJdRXkCUTRPC2tFYWBDDFyyWz5ka8yzqaA6"
+  },
+  "lineage": "Gj5gJRhRjfcckN2ddtfGjR54UcYJC9n8PMMHp6NtDneN"
+ }
+]

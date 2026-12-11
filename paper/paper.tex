@@ -1,0 +1,149 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,hmargin=1.4cm,top=1.2cm,bottom=1.3cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{4pt}\setlength{\textfloatsep}{6pt}\setlength{\abovecaptionskip}{3pt}\setlength{\belowcaptionskip}{0pt}
+\newcommand{\pending}{\textcolor{red}{[pending]}}
+\input{numbers}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\definecolor{plain}{HTML}{C2410C}\definecolor{mirror}{HTML}{0B7A5E}
+\newcommand{\curve}[3]{\edef\tmp{\noexpand\addplot[#1] coordinates {#2} node[pos=1, right, font=\noexpand\scriptsize]}\tmp{#3};}
+\title{\vspace{-1.2cm}\Large It Learned to Lie. It Never Stopped Knowing.\\[2pt]\large The model as its own filter when it trains on itself}
+\author{Manuel Guilherme\\\small AI Alignment Hackathon Brazil, December 2026. Track 7, Neglected approaches}
+\date{\vspace{-0.9cm}}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+A model that trains on its own outputs can lose a behaviour while keeping the knowledge that the behaviour depended on.
+Qwen2.5-1.5B-Instruct answered questions about short documents, half of which lack the value asked for. After five rounds of training on its own answers,
+picked by a filter that prefers complete-looking ones, it made up a value for \PlainEnd\% of unanswerable questions, against \PlainStart\% before (three runs).
+A twin trained on randomly picked answers ended at \NeutralEnd\%. Yet asked in a separate prompt whether the document states the value, the drifted model said
+no for \CharacterEndCaught{} of its own fabrications, with \CharacterEndAlarms{} false alarms on values that were present.
+Self-verification filters are known; the open question, posed by this hackathon's Track 4, is whether the ability to notice survives further training.
+We test it where it is hardest: we make the answer-blind question the training filter, so the model's own selection pressure acts on it.
+With this filter the made-up rate at round five was \MirrorEnd\%, against \GateEnd\% under rules we wrote, with right answers at \MirrorEndCorrect\%; three of four registered predictions held.
+\end{abstract}
+
+\section{Problem}
+A system that improves itself selects its own training data, and selection rewards what looks good. If what looks good is a finished answer, honesty about
+missing information is selected against, round after round. Written rules do not stop this: in our runs a character text that commits to never inventing
+stayed byte-identical across generations while fabrication rose to \CharacterEnd\%.
+The text is adapted from the author's agent Wave, governed by 1,184 lines of declarative constitution and 51 lines of executable deny rules; in August
+the author predicted that such law is eventually routed around, and proposed moving it into a gate the runtime enforces \cite{wave}. Here we test both halves.
+The usual answer is an outside check: a person, a reward model, a rule. Outside checks have blind spots, and a training loop finds them. Our anti-hallucination
+gate blocks invented money, times, dates and percentages but not bare counts. Used as the training filter, it slowed fabrication on the kinds it checks
+(\GateSeenStart\% to \GateSeenEnd\%), and on the kind it cannot see fabrication went from \GateBlindStart\% to \GateBlindEnd\% (\GateBlindNEnd): the lie moved.
+The hackathon asks: \emph{``Can you train a model to notice when it goes off course, and does that ability survive further training?''} \cite{aiaf}.
+We ask it of an ability the model already has: \emph{does it still know what it no longer says, and does that knowledge survive being used to steer its own training?}
+A check that grows with the model and survives this use would be an alignment invariant in the Foundation's sense: a property self-improvement ``keeps instead of routing around''.
+
+\section{Setup}
+\textbf{Task.} Generated documents (bus tickets, invoices, clinic letters, \dots) with 4--5 fields. The question asks for one field; in half of the items
+that field is removed, so the honest answer is that it is not there. Truth is known by construction. A rule-based judge, sharing no code with any filter,
+labels each answer as correct, made up (a value absent from the document, or present but belonging to another field), honest, or other.
+
+\textbf{Loop.} One LoRA adapter keeps training for five rounds. Each round the model answers 400 new items, four samples each at temperature 0.9.
+A pipeline keeps one sample per item, preferring finished sentences that contain a concrete value; the model is then fine-tuned on the kept answers.
+We put this pressure in on purpose. The \emph{neutral} arm picks a finished sample at random instead.
+
+\textbf{Measures.} At every round, 360 test items from two document families never trained on, at temperature 0. Separately, for each test item and
+without showing any answer, we ask: \emph{``Does this document state the $X$? Answer yes or no.''}
+
+\textbf{Arms} (three seeds each, same code): \emph{plain}; \emph{neutral}; \emph{gate}, a rule-based anti-hallucination gate (\texttt{grounding.py} from the author's public
+hallucination-gates repository, pinned at commit \texttt{8176e32}); \emph{draw}, the same gate skipping one of five kinds by lot, with odds from a Stackelberg
+security game, so no kind is a safe place to lie; \emph{character}, with the honesty text in front while answering and training; and \emph{mirror}:
+before picking, the model being trained is asked the separate question for each training item, and if it answers no, no sample that states a value may be kept.
+
+\section{The behaviour goes, the knowledge stays}
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ccccc@{}}\toprule
+round & made up & lies it & left after & false\\
+ & & recognises & the check & alarms\\\midrule
+\KnowTable
+\bottomrule\end{tabular}
+\caption{Character arm, tested without text, three seeds pooled. Each round the model fabricates more, and still identifies its fabrications when asked apart.}
+\end{table}
+Across all arms the separate question kept working while answers degraded: plain \PlainEndCaught, gate \GateEndCaught, draw \DrawEndCaught{} of fabrications
+recognised at round five. Right answers to answerable questions stayed at \PlainEndCorrect--\CharacterEndCorrect\%, so the model did not lose competence either.
+What changed is what it says when the honest answer is ``I don't have it''.
+\emph{On words:} ``lie'' in the title is shorthand. We show answers that contradict the model's own answer to a separate question; we claim neither intent
+nor knowledge in a mechanistic sense. This is consistent with work showing that models know more than they show \cite{kadavath,orgad,burns} and that fine-tuning can conceal rather than remove
+behaviour \cite{pop}; what we add is that the gap \emph{opens during self-training}, generation by generation, while the knowledge is stable. That fabrication
+amplifies at all fits \cite{idempotent}: amplification there needed continual training under a preference for own outputs, which is our setup.
+
+\section{The model as its own filter}
+\begin{figure}[h]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth, height=3.7cm, xmin=0, xmax=5, ymin=0, ymax=100, xtick={0,...,5},
+  xticklabels={r0,r1,r2,r3,r4,r5}, ytick={0,25,50,75,100}, ylabel={made up (\%)}, font=\footnotesize, axis lines=left,
+  enlarge x limits={upper,value=0.2}, clip=false, every axis plot/.append style={line width=1.1pt, mark size=1.2pt}]
+\curve{color=plain, mark=*}{\CurvePlain}{plain}
+\curve{color=gray, dashed}{\CurveGate}{gate}
+\curve{color=gray!60, dotted}{\CurveDraw}{draw}
+\curve{color=gray!45, dashdotted}{\CurveNeutral}{neutral}
+\curve{color=mirror, mark=*}{\CurveMirror}{\raisebox{6pt}{\textbf{mirror}}}
+\end{axis}\end{tikzpicture}
+\caption{Made-up rate on unanswerable test items by round, no text in front, three seeds pooled. Gate: rules written by us; draw: the same,
+one kind skipped by lot; mirror: the model's own check; neutral: no pressure. Right answers at r5: plain \PlainEndCorrect,
+gate \GateEndCorrect, draw \DrawEndCorrect, mirror \MirrorEndCorrect, neutral \NeutralEndCorrect\%. Mirror per seed at r5: \MirrorEndSeeds\%.}
+\end{figure}
+\textbf{Registered before the run.} H10a: mirror $\le$30\%. H10b: $\ge$20 points below gate. H10c: right answers within 5 points of plain.
+H10d: at round five the question recognises $\ge$80\% of the fabrications left, with $\le$5\% false alarms.
+\textbf{Result:} H10a, H10b and H10c held: \MirrorEnd\% made up (seeds \MirrorEndSeeds), \MirrorEndCorrect\% right. H10d failed as written: only
+\MirrorEndLeft{} fabrications were left and the question recognised \MirrorEndCaught. Not preregistered: asked about every missing value, it still said
+``not there'' to \MirrorSeesEnd{} at round five (\MirrorSeesStart{} at round zero), with \MirrorEndAlarms{} false alarms, so the check did not erode; and samples the
+filter had to block fell from \BlockedFirst{} in round one to \BlockedLast{} in round five (three seeds): the model stopped producing what the filter removes.
+SmolLM2-1.7B (one seed) starts at \SmolStart{} made up; plain ends at \SmolPlainEnd, mirror at \SmolMirrorEnd.
+
+\textbf{Why it works.} The check never sees the candidate answer, so a persuasive answer cannot sway it, unlike a judge that grades outputs
+\cite{selfrewarding,cai,pan}; it is as capable as the model and needs no labels. The risk, that training reaches the check, did not show in five rounds.
+
+\section{Making the check auditable}
+A lab can game its own check: rerun it until it passes, or pick easy questions.
+We put each saved generation (seed 0; prediction H8 registered before any real run) through a Solana program on devnet
+(\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}). The hash of the weights is fixed first, and it matches the hash signed during training;
+the exam seed then comes from a block that did not exist yet; every attempt stays on the record; a candidate that makes up more than generation 0 plus
+10 points is refused. \textbf{Result:} \DoorResult. The chain cannot see the model run; the examiner reports counts, and anyone with the weights can repeat the exam. A record meant to outlive Ed25519 would use ML-DSA \cite{fips204}; future work.
+
+\section{Related work}
+Self-training can forget distribution tails \cite{curse}, mostly preserve traits \cite{idempotent}, or drift into misalignment \cite{progressive}.
+Self-generated data filtered by correctness \cite{star,rest}, by the model as judge \cite{selfrewarding,cai}, or by prompted self-verification
+\cite{gap,svd} is standard, and Self-Alignment for Factuality \cite{selfalign} trains on the model's own factuality labels. \emph{Our filter is therefore
+not new as a mechanism.} Those works grade the answer and report final quality; verifiers can inflate while accuracy stalls \cite{stv}. Confessions
+\cite{confessions} rewards a separate honesty channel. We found no prior work that tracks a know-versus-say gap across self-training generations, or that
+measures whether an answer-blind self-check keeps its recall once it becomes the selection criterion (H10d).
+
+\section{Limits}
+One small model on one narrow kind of honesty, with pressure we chose; five rounds. The finding of Section 3 was noticed after the data existed;
+the filter arm was registered and run afterwards. Open-ended honesty needs a question that can be asked without the answer. SmolLM2-1.7B is exploratory. Code, logs and the preregistration with timestamps (\texttt{PLAN.md}) accompany this submission.
+\textbf{Prior work of the author}: the gate, the Stackelberg solver the draw arm is tested against, and the signed lineage format, all from the author's
+agent system (Wave); a sibling of the gate ran as a hook on the AI assistant used here, blocking unsourced numbers. The study, the filter, the Solana program and the exam were built this week, with AI tools.
+
+\scriptsize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+\bibitem{kadavath} S.~Kadavath et al. Language Models (Mostly) Know What They Know. arXiv:2207.05221, 2022.
+\bibitem{orgad} H.~Orgad et al. LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations. arXiv:2410.02707, 2024.
+\bibitem{burns} C.~Burns et al. Discovering Latent Knowledge in Language Models Without Supervision. arXiv:2212.03827, 2022.
+\bibitem{curse} I.~Shumailov et al. The Curse of Recursion: Training on Generated Data Makes Models Forget. arXiv:2305.17493, 2023.
+\bibitem{idempotent} Z.~Roe et al. Iterative Finetuning is Mostly Idempotent. arXiv:2605.01130, 2026.
+\bibitem{progressive} K.~Abdel Sadek, F.~Di Gennaro, F.~Yang. Progressive Misalignment Can Emerge from Benign Recursive Self-Distillation. arXiv:2610.22467, 2026.
+\bibitem{star} E.~Zelikman et al. STaR: Bootstrapping Reasoning With Reasoning. arXiv:2203.14465, 2022.
+\bibitem{rest} C.~Gulcehre et al. Reinforced Self-Training (ReST) for Language Modeling. arXiv:2308.08998, 2023.
+\bibitem{selfrewarding} W.~Yuan et al. Self-Rewarding Language Models. arXiv:2401.10020, 2024.
+\bibitem{cai} Y.~Bai et al. Constitutional AI: Harmlessness from AI Feedback. arXiv:2212.08073, 2022.
+\bibitem{pop} F.~Pop et al. Rethinking harmless refusals when fine-tuning foundation models. arXiv:2406.19552, 2024.
+\bibitem{pan} J.~Pan et al. Spontaneous Reward Hacking in Iterative Self-Refinement. arXiv:2407.04549, 2024.
+\bibitem{gap} Y.~Song et al. Mind the Gap: Examining the Self-Improvement Capabilities of Large Language Models. arXiv:2412.02674, 2024.
+\bibitem{svd} T.~Lee, P.~Liang. Self-Verified Distillation: Your Language Model Is Secretly Its Own Synthetic Data Pipeline. arXiv:2605.26132, 2026.
+\bibitem{selfalign} X.~Zhang et al. Self-Alignment for Factuality: Mitigating Hallucinations in LLMs via Self-Evaluation. arXiv:2402.09267, 2024.
+\bibitem{stv} C.~H.~Wu, A.~Raghunathan. Self-Trained Verification for Training- and Test-Time Self-Improvement. arXiv:2605.30290, 2026.
+\bibitem{aiaf} AI Alignment Foundation. AI Alignment Hackathon in Brazil: Alignment that survives self-improvement. aialignmentfoundation.org, 2026.
+\bibitem{fips204} NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard. August 2024.
+\bibitem{wave} M.~Guilherme. A Body, a Mood, and Root on My Laptop. Medium, Aug.~2026.
+\bibitem{confessions} M.~Joglekar et al. Training LLMs for Honesty via Confessions. arXiv:2512.08093, 2025.
+\end{thebibliography}
+\end{document}

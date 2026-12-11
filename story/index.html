@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It learned to lie. It never stopped knowing.</title>
+<meta name="description" content="A small AI trained on its own answers. Round by round it started making things up. Asked apart, it still knew.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1ede4">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="being" aria-hidden="true"></canvas>
+<header><a class="brand" href="/">wren</a><nav><a href="#filter">The test</a><a href="#audit">The door</a><a href="#origin">Origin</a><a href="/paper.pdf">Paper</a><a href="#honest">What is new</a></nav></header>
+<main>
+  <section class="hero">
+    <p class="kicker">An AI that trains on its own answers</p>
+    <h1>It learned to lie.<br><span>It never stopped knowing.</span></h1>
+    <p class="lede">We let a small AI learn from its own answers, the way self-improving systems do. Round by round it started making things up.
+      When we asked it apart, it still knew the answer was not there.</p>
+    <div id="spot" aria-hidden="true"></div>
+  </section>
+
+  <section class="case" aria-labelledby="caseTitle">
+    <h2 id="caseTitle">One letter. Six versions of the same AI.</h2>
+    <div class="grid">
+      <div class="paper">
+        <p class="label">The document</p>
+        <pre id="doc"></pre>
+        <p class="label">The question</p>
+        <p id="question" class="q"></p>
+      </div>
+      <div class="replies">
+        <p class="label">Round of training</p>
+        <div class="rounds" role="tablist" aria-label="Round of training" id="rounds"></div>
+        <p class="label">It answers</p>
+        <p id="answer" class="answer" aria-live="polite"></p>
+        <p id="verdict" class="chip"></p>
+        <p class="label">Asked apart, same version</p>
+        <p id="check" class="q"></p>
+        <p id="knows" class="answer small"></p>
+      </div>
+    </div>
+    <p class="note">Real answers, unedited, from one of three runs. The written rules that tell it never to invent were in front of it in every round, and their fingerprint never changed.</p>
+  </section>
+
+  <section aria-labelledby="curveTitle">
+    <h2 id="curveTitle"></h2>
+    <div id="curve"></div>
+    <p class="note" id="curveNote"></p>
+  </section>
+
+  <section id="filter" aria-labelledby="checkTitle">
+    <h2 id="checkTitle">So we let it check itself.</h2>
+    <ol class="steps">
+      <li><b>Before each round of training, the AI is asked apart:</b> does this document state the value? It never sees its own answer, so a convincing answer cannot sway it.</li>
+      <li><b>If it says no,</b> no answer that states a value may be used to train the next version.</li>
+      <li><b>Nothing else.</b> No person, no answer key, no rules written by us.</li>
+    </ol>
+    <h3 class="result" id="mirrorTitle"></h3>
+    <div id="mirrorCurve"></div>
+    <p class="lede" id="mirrorText"></p>
+    <p class="label predlabel">What we wrote down before it ran</p>
+    <ul class="preds" id="preds"></ul>
+    <p class="note" id="mirrorNote"></p>
+  </section>
+
+  <section id="audit" aria-labelledby="auditTitle">
+    <h2 id="auditTitle">Who checks the self-check?</h2>
+    <p class="lede">A lab could rerun the check until it passes, or pick easy questions. So every saved version goes through a door on Solana.</p>
+    <ol class="steps">
+      <li><b>The weights are locked first.</b> Their fingerprint goes on the chain, and it must match the one signed during training.</li>
+      <li><b>Then the exam is drawn</b> from a block that did not exist yet. Nobody can train for it, not even us.</li>
+      <li><b>Every attempt stays on the record.</b> A version that makes up more than the first one, plus 10 points, is refused.</li>
+    </ol>
+    <p class="lede" id="doorText"></p>
+    <p class="note">The chain cannot watch the model run: the examiner reports the counts, and anyone with the weights can repeat the exam from the public seed.
+      Signatures here are Ed25519. A record meant to last decades should use post-quantum signatures (ML-DSA, NIST FIPS 204); that is our next step, not done yet.
+      <a href="https://explorer.solana.com/address/9jyjUMt8FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS?cluster=devnet">The program on Solana devnet</a>.</p>
+  </section>
+
+  <section id="origin" aria-labelledby="originTitle">
+    <h2 id="originTitle">Where this comes from</h2>
+    <p class="lede">Wren's rules are written in the voice of Wave, an autonomous agent that runs on my laptop with the keys to my machine.
+      Wave is governed by 1,184 lines of written constitution and 51 lines of code that can actually refuse.</p>
+    <p class="lede">In August I wrote that law the model only reads gets routed around, and that the fix is to move it into a gate the code enforces.
+      This week tested both halves. The written rules did not hold. The gate held where it looked, and the lies moved to where it did not.
+      What stayed was something neither of us had written: asked apart, the model still knew. Whether that can steer its training is the test above.</p>
+    <p class="note"><a href="https://medium.com/@m.galmanus/a-body-a-mood-and-root-on-my-laptop-85e3b1a958ab">A Body, a Mood, and Root on My Laptop</a>, 29 August 2026.
+      The gate is <a href="https://github.com/Galmanus/hallucination-gates">hallucination-gates</a>; a sibling of it ran on the AI assistant that helped build this, and stopped it from stating numbers it could not trace to a source.</p>
+  </section>
+
+  <section id="honest" aria-labelledby="honestTitle">
+    <h2 id="honestTitle">What is new, and what is not</h2>
+    <ul class="list">
+      <li><b>Not new:</b> models often know more than they show, and models have filtered their own training data before. We cite that work in the paper.</li>
+      <li><b>New, as far as we found:</b> watching the gap open across generations, while the knowledge stays, and testing whether the self-check keeps working once it becomes what training selects on. If it does, it is a property that grows with the model instead of being routed around.</li>
+      <li><b>Limits:</b> one small model, one narrow kind of honesty, five rounds, pressure we chose. The gap was noticed after the runs. The test of the filter was written down before it ran.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Manuel Guilherme. AI Alignment Hackathon Brazil, December 2026.</p>
+    <p><a href="/paper.pdf">Read the paper (PDF, two pages)</a></p>
+    <p><a href="/awake/">Also from this week: the overseer game</a></p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="being.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
