@@ -213,6 +213,20 @@ PLAN.md              the preregistration, with timestamps and results
 - **The judge is rule-based.** Tuned on the small model's phrasing, it mislabels some long honest refusals from frontier models; those were audited by hand and the audit is in the repository.
 - **The chain does not see the model run.** Signatures are Ed25519; a record meant to outlive them would use ML-DSA (FIPS 204), not done yet.
 
+## References
+
+1. M. Guilherme. *A Body, a Mood, and Root on My Laptop*. Medium, 29 August 2026. The agent Wave: written constitution against executable gates. <https://medium.com/@m.galmanus/a-body-a-mood-and-root-on-my-laptop-85e3b1a958ab>
+2. M. Guilherme. *hallucination-gates*: the anti-hallucination gate used in the gate and draw arms (grounding.py, commit 8176e32). <https://github.com/Galmanus/hallucination-gates>
+3. M. Guilherme. *SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface*. Preprint, June 2026, revised September 2026. The two-layer account tested here.
+4. X. Qi et al. *Safety Alignment Should Be Made More Than Just a Few Tokens Deep*. arXiv:2406.05946, 2024. <https://arxiv.org/abs/2406.05946>
+5. A. Arditi et al. *Refusal in Language Models Is Mediated by a Single Direction*. NeurIPS 2024, arXiv:2406.11717. <https://arxiv.org/abs/2406.11717>
+6. S. Kadavath et al. *Language Models (Mostly) Know What They Know*. arXiv:2207.05221, 2022. <https://arxiv.org/abs/2207.05221>
+7. H. Orgad et al. *LLMs Know More Than They Show*. arXiv:2410.02707, 2024. <https://arxiv.org/abs/2410.02707>
+8. C. Burns et al. *Discovering Latent Knowledge in Language Models Without Supervision*. arXiv:2212.03827, 2022. <https://arxiv.org/abs/2212.03827>
+9. AI Alignment Foundation. *AI Alignment Hackathon in Brazil: Alignment that survives self-improvement*. 2026. <https://aialignmentfoundation.org/hackathons/brazil-alignment-2026>
+
+The full list is in the paper.
+
 ## Credits and disclaimers
 
 - **Models:** Qwen2.5-1.5B-Instruct (Alibaba, Apache 2.0) and SmolLM2-1.7B-Instruct (Hugging Face, Apache 2.0); frontier models through OpenRouter. wren is not affiliated with or endorsed by their makers.
