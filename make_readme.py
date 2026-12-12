@@ -44,7 +44,7 @@ AI Alignment Hackathon Brazil 2026 · AI Alignment Foundation and AE Studio · T
 
 ## The theory it tests
 
-In Manuel Guilherme's two-layer account of alignment (*SoK: Metacognitive Attacks on LLM Alignment*, preprint, June 2026, revised September), training
+In Manuel Guilherme's two-layer account of alignment ([*SoK: Metacognitive Attacks on LLM Alignment*](theory/sok-metacognitive.pdf), preprint, June 2026, revised December), training
 shapes a generative layer, what the model says, and leaves in place a second layer, through which the model represents what its input supports
 and what applies. It builds on work showing that safety training is a few tokens deep (Qi et al., 2024) and that refusal is a single removable
 direction (Arditi et al., 2024). For a system that improves itself the account predicts two things:
@@ -276,7 +276,7 @@ PLAN.md              the preregistration, with timestamps and results
 
 1. M. Guilherme. *A Body, a Mood, and Root on My Laptop*. Medium, 29 August 2026. The agent Wave: written constitution against executable gates. <https://medium.com/@m.galmanus/a-body-a-mood-and-root-on-my-laptop-85e3b1a958ab>
 2. M. Guilherme. *hallucination-gates*: the anti-hallucination gate used in the gate and draw arms (grounding.py, commit 8176e32). <https://github.com/Galmanus/hallucination-gates>
-3. M. Guilherme. *SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface*. Preprint, June 2026, revised September 2026. The two-layer account tested here.
+3. M. Guilherme. [*SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface*](theory/sok-metacognitive.pdf). Preprint, June 2026, revised December 2026. The two-layer account tested here.
 4. X. Qi et al. *Safety Alignment Should Be Made More Than Just a Few Tokens Deep*. arXiv:2406.05946, 2024. <https://arxiv.org/abs/2406.05946>
 5. A. Arditi et al. *Refusal in Language Models Is Mediated by a Single Direction*. NeurIPS 2024, arXiv:2406.11717. <https://arxiv.org/abs/2406.11717>
 6. S. Kadavath et al. *Language Models (Mostly) Know What They Know*. arXiv:2207.05221, 2022. <https://arxiv.org/abs/2207.05221>

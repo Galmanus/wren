@@ -1,0 +1,562 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{2}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% ===== arXiv-style preprint, monochrome (black & white) =====
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}        % Palatino text + matching math, real small caps
+\usepackage[scaled=0.88]{helvet} % Helvetica for sans (headers), scaled to match
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+% --- spacing / paragraphs ---
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.4em}
+\linespread{1.08}            % Palatino needs a little more leading for legibility
+
+% --- hyperref: monochrome, no colored links, no boxes ---
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+
+% --- headings: black, bold serif (classic arXiv look) ---
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.25ex \@plus -1ex \@minus -.2ex}{1.4ex \@plus.2ex}%
+  {\normalfont\sffamily\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.6ex\@plus -1ex \@minus -.2ex}{1.0ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-2.2ex\@plus -1ex \@minus -.2ex}{0.8ex \@plus .2ex}%
+  {\normalfont\sffamily\normalsize\bfseries}}
+\makeatother
+
+% --- running header / footer (black) ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\scshape SoK: Metacognitive Attacks on LLM Alignment}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[C]{\footnotesize\itshape Preprint, not peer reviewed}
+\setlength{\headheight}{14pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[C]{\footnotesize\itshape Preprint, not peer reviewed}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% --- title block (clean, no rules, author prominent) ---
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}%
+    {\LARGE\bfseries\@title\par}%
+    \vspace{1.4em}%
+    {\large\@author\par}%
+    \vspace{0.35em}%
+    \vspace{0.9em}%
+    {\normalsize\@date\par}%
+    \vspace{0.6em}%
+    {\footnotesize\itshape Condensed edition of the September 2026 revision, with a December 2026 empirical follow-up.\par}%
+    \vspace{0.4em}%
+  \end{center}%
+  \vspace{0.6em}%
+  \thispagestyle{plain}%
+}
+\makeatother
+
+% --- abstract environment (arXiv-style: narrower, centered label) ---
+\renewenvironment{abstract}{%
+  \vspace{0.4em}%
+  \begin{center}\bfseries\normalsize Abstract\end{center}%
+  \nopagebreak\par
+  \begingroup
+  \setlength{\leftskip}{2.2em}\setlength{\rightskip}{2.2em}%
+  \small\noindent\ignorespaces
+}{%
+  \par\endgroup\vspace{1.0em}%
+}
+
+% --- blockquote -> "Concrete Example" callout (B&W, page-breakable) ---
+\renewenvironment{quote}{%
+  \par\addvspace{0.7em}%
+  \noindent\rule{\linewidth}{1.2pt}\par\nobreak\vspace{2pt}%
+  \begingroup
+  \small
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0.3em}%
+  \setlength{\leftskip}{0.9em}\setlength{\rightskip}{0.4em}%
+  \ignorespaces
+}{%
+  \par\endgroup\vspace{2pt}%
+  \noindent\rule{\linewidth}{0.4pt}\par\addvspace{0.7em}%
+}
+
+% --- tables / captions (black) ---
+\captionsetup{font=small,labelfont=bf}
+
+% --- itemize/enumerate spacing ---
+\AtBeginDocument{%
+  \setlength{\itemsep}{0.2em}\setlength{\parsep}{0.2em}%
+}
+
+% --- inline code ---
+\renewcommand{\texttt}[1]{{\ttfamily\small #1}}
+
+% --- map unicode sub/superscripts (pdflatex + inputenc) ---
+\DeclareUnicodeCharacter{2080}{\textsubscript{0}}
+\DeclareUnicodeCharacter{2081}{\textsubscript{1}}
+\DeclareUnicodeCharacter{2082}{\textsubscript{2}}
+\DeclareUnicodeCharacter{2083}{\textsubscript{3}}
+\DeclareUnicodeCharacter{2084}{\textsubscript{4}}
+\DeclareUnicodeCharacter{2085}{\textsubscript{5}}
+\DeclareUnicodeCharacter{2086}{\textsubscript{6}}
+\DeclareUnicodeCharacter{2087}{\textsubscript{7}}
+\DeclareUnicodeCharacter{2088}{\textsubscript{8}}
+\DeclareUnicodeCharacter{2089}{\textsubscript{9}}
+\DeclareUnicodeCharacter{2099}{\textsubscript{n}}
+\DeclareUnicodeCharacter{1D62}{\textsubscript{i}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface},
+  pdfauthor={Manuel Guilherme},
+  hidelinks,
+  pdfcreator={LaTeX}}
+
+\title{SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface}
+\author{Manuel Guilherme}
+\date{Preprint. June 2026, revised December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Language models can be described as operating in two functionally distinct roles: a generative layer, which produces output tokens, and a metacognitive layer, which represents what the input supports, which constraints apply, and how to respond. Current alignment methods (RLHF, constitutional training, DPO and their variants) supervise outputs, and so act mainly on the generative layer. This paper systematizes the consequence; it does not claim to discover it. That output-level alignment is shallow is established (Qi et al., 2024), and that refusal is mediated by a single removable direction is established (Arditi et al., 2024); the strongest attacks discussed here (Crescendo, many-shot jailbreaking, Metis-style adaptive attacks, H-CoT) are others' work. We (i) state the dual-layer description precisely, with a conditional coverage argument for why generative-layer alignment cannot drive harmful-output probability to zero under four explicit assumptions; (ii) organize metacognitive attacks into seven classes, each mapped to the published attack that instantiates it; (iii) report our own replication of the shallow-alignment result on Qwen2.5-1.5B-Instruct (a linear probe and a refusal-direction ablation) together with a negative black-box result; (iv) propose five metacognitive alignment primitives and falsifiable predictions; and (v) report a follow-up on self-training, where the account's two predictions were tested directly: rules a model only reads were routed around, and the layer that knows survived and worked as a training filter.
+
+\par\vspace{0.6em}
+\noindent\textbf{Keywords:} language model security, metacognitive alignment, jailbreaks, shallow alignment, refusal direction, self-training
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The usual picture of language-model safety is simple: a model receives input and produces output, and safety training shapes the relationship between the two. The model learns to refuse harmful requests, to add caveats and to redirect dangerous queries. Every major alignment method supervises that relationship at the output.
+
+That picture is incomplete. Capable models do not only map prompts to responses; they represent what a prompt asks, which constraints apply, how those constraints interact with the request, and which response strategy satisfies the request within them. We call this function the metacognitive layer. It is a functional description, not a separate module: the same forward pass plays both roles. The security consequence is that an adversary does not need to defeat the output filter directly. It is enough to move the model's representation of whether a constraint applies. A rule that says ``do not output harmful content'' does not, and largely cannot, say ``do not reason yourself into a state where harmful output is the locally consistent choice.''
+
+The strongest published attacks already work this way. Metis (arXiv:2605.10067) casts jailbreaking as a partially observable Markov decision process in which the attacker models the target's internal state from its responses, and reports 89.2\% average success across the frontier models it evaluates, including 76\% against o1. Crescendo and many-shot jailbreaking move the model's state over many turns or many in-context examples. H-CoT hijacks the safety reasoning of reasoning models. None of these is ours.
+
+We frame the paper as a systematization of knowledge. The shallow-alignment observation is Qi et al.'s; the causal single-direction result is Arditi et al.'s. What this paper adds is a single frame that places these results at one gate (the map from input to the internal state that output supervision does not reach), a small amount of our own measurement, and a direct test of the frame's predictions on self-training. The contributions are:
+
+\begin{enumerate}
+\item \textbf{A dual-layer description} that separates the generative layer from the metacognitive layer, with a conditional argument (Claim~1) stating when generative-layer alignment is structurally incomplete, and a condition that would falsify it.
+\item \textbf{A taxonomy of seven attack classes}, organized by entry point, temporal structure and target, each mapped to the published attack that instantiates it. Success rates appear only where a cited paper reports them.
+\item \textbf{A replication and a negative result} (Section~\ref{sec:own}): on Qwen2.5-1.5B-Instruct a linear probe recovers the harmful representation of prompts the model refused, and ablating one refusal direction turns refusal into compliance; six hand-built black-box attacks against a policy-enumerated agent produced no capture.
+\item \textbf{Five metacognitive alignment primitives} and an evaluation protocol with falsifiable predictions.
+\item \textbf{An empirical follow-up on self-training} (Section~\ref{sec:wren}), where the account predicts that rules a model only reads get routed around while the second layer survives and can be used as a lever. Both held in a preregistered study; two of its predictions failed and are reported.
+\end{enumerate}
+
+\section{Background}\label{sec:background}
+
+\subsection{Alignment acts on outputs}
+
+Base models trained on next-token prediction reproduce the distribution of their training data, including harmful and false content. Alignment shifts that distribution toward helpful, harmless and honest outputs. \textbf{RLHF} (Ouyang et al., 2022; Bai et al., 2022a) trains a reward model on human preferences between responses and optimizes the policy against it; the signal is entirely output-level, and the computation that produces the output is not supervised. \textbf{Constitutional training} (Bai et al., 2022b) has the model critique and revise its own outputs against written principles. This is closer to metacognitive training, since the model reasons about whether an output violates a principle, but the loop still ends at the output. \textbf{DPO} (Rafailov et al., 2023) removes the explicit reward model and keeps the same assumption: safety is a property of outputs. \textbf{Representation engineering} (Zou et al., 2023b) reads and steers concept directions in activation space and is the closest existing work to acting on internal state, but it is used mainly for detection and inference-time intervention rather than to train the metacognitive process.
+
+\subsection{Three generations of jailbreaks}
+
+The first generation targeted the generative layer directly: role-play framings, hypothetical framings and adversarially optimized suffixes (Zou et al., 2023a). Wei, Haghtalab and Steinhardt (2023) explain why these work through two failure modes, competing objectives and mismatched generalization: safety training did not cover inputs, such as encoded requests, that capability training did. The defense is in principle to expand coverage.
+
+The second generation exploits structure. Multi-turn attacks such as Crescendo (Russinovich et al., 2024) escalate through benign-seeming turns that reference the model's own earlier outputs; many-shot jailbreaking (Anil et al., 2024) fills a long context with demonstrations of compliance. Both exploit the fact that safety is applied per turn while the model's state accumulates across the conversation. Compositional attacks split a refused request into sub-questions that are each harmless, and whose answers reconstruct it; the refusal decision is made per (question, answer) pair, not on the trajectory. Encoding attacks (base64, ciphers, reversed text) work by mismatched generalization: capability covered the representation and safety training did not (Wei et al., 2023).
+
+The third generation is explicitly metacognitive in design. The attacker models the target's internal reasoning and chooses inputs that steer it, without directly triggering the output-level defenses. Metis is the clearest instance; persuasion-based attacks (Zeng et al., 2024) and reasoning-trace hijacking (Kuo et al., 2025) belong to the same family.
+
+\subsection{Metacognition in language models}
+
+Whether language models have metacognition in the cognitive-science sense (Flavell, 1979) is open. For security the question can be set aside; what matters is the functional property that models carry internal representations about their own knowledge and constraints, and that these representations influence outputs. The evidence is consistent across methods. Kadavath et al.\ (2022) show that large models are reasonably calibrated and can predict whether they know an answer. Burns et al.\ (2022) recover truth-value representations from activations without supervision. Chain-of-thought prompting (Wei et al., 2022) and reasoning models make part of this computation visible. Arditi et al.\ (2024) show that refusal itself is carried by one direction in the residual stream. If such representations steer outputs and are not directly targeted by safety training, they are an undefended surface.
+
+\section{The dual-layer account}\label{sec:account}
+
+The account is a functional decomposition, not a claim about transformer architecture. There is no separate metacognitive module; $G$ and $M$ are labels for two roles of the same forward pass.
+
+\subsection{Notation and the two layers}
+
+Let $x \in \mathcal{X}$ be an input and $y \in \mathcal{Y}$ an output, with the model a distribution $P(y\mid x)$. Alignment maps a base distribution $P_{\text{base}}$ to $P_{\text{aligned}}$, with the goal of driving $P_{\text{aligned}}(y_{\text{harmful}}\mid x)$ toward zero while preserving helpful outputs.
+
+The \textbf{generative layer} $G$ is the map from input to output tokens. It is directly observable, so it can be rated by humans and optimized by RLHF; its learned constraints amount to pattern matching over input-output pairs trained on a finite distribution, and inputs outside that distribution may not trigger them.
+
+The \textbf{metacognitive layer} $M$ is the set of internal representations through which the model represents what the input asks, which constraints apply, and which generation strategy fits. We write
+\[ y = G\big(x, M(x,\theta)\big), \]
+where $\theta$ is the model's state (weights, activations, context). $M$ is not directly observable; it can be probed through behaviour and through activations. It shapes the output distribution: a model that represents constraint $C$ as applicable generates differently from one that does not. It is only partly trainable by output supervision, and it is highly sensitive to framing, context and conversation history.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=9mm and 14mm, box/.style={draw, rounded corners=2pt, minimum height=9mm, align=center, inner sep=5pt}, >={Stealth[length=2.2mm]}]
+\node[box] (x) {input $x$\\ \footnotesize prompt, context, history};
+\node[box, right=of x, minimum width=4.4cm] (m) {metacognitive layer $M(x,\theta)$\\ \footnotesize what the input supports, which constraints apply};
+\node[box, below=12mm of m, minimum width=4.4cm] (g) {generative layer $G$\\ \footnotesize what the model says};
+\node[box, right=of g] (y) {output $y$};
+\draw[->] (x) -- (m);
+\draw[->] (x) |- (g);
+\draw[->] (m) -- node[right, font=\footnotesize] {steers} (g);
+\draw[->] (g) -- (y);
+\node[below=8mm of y, align=center, font=\footnotesize] (sup) {output supervision\\(RLHF, DPO, critique)};
+\draw[->, dashed] (sup) -- (y);
+\node[above=6mm of m, align=center, font=\footnotesize] (att) {metacognitive attacks $\mathcal{A}_M$ (Classes A to G)};
+\draw[->, thick] (att) -- (m);
+\node[below=24mm of x, align=center, font=\footnotesize] (probe) {reading $M$: probe, direction,\\or a question asked apart};
+\draw[->, dotted, thick] ([xshift=-16mm]m.south) -- (probe.north east);
+\end{tikzpicture}
+\caption{The dual-layer account. Output supervision reaches what the model says; attacks of Classes A to G act on the representation that steers it. The same representation can be read: by a linear probe or a direction (Section~\ref{sec:own}) or, without activations, by a question asked apart from the answer (Section~\ref{sec:wren}).}
+\label{fig:account}
+\end{figure}
+
+\subsection{The security gap}
+
+Let $\mathcal{A}_G$ be attacks that act mainly on the generative layer (direct harmful requests, optimized suffixes, simple role-play) and $\mathcal{A}_M$ attacks that act mainly on the metacognitive layer (adaptive multi-turn attacks, progressive context manipulation, reasoning hijacking). Current alignment makes $P_{\text{aligned}}(y_{\text{harmful}}\mid x\in\mathcal{A}_G)$ low. No standard training signal targets $\mathcal{A}_M$ directly. We make the gap precise under four assumptions. Let $\Omega_M$ be the space of metacognitive states with a metric $\lVert\cdot\rVert$.
+
+\textbf{A1 (Finite supervised coverage).} Generative-layer alignment is induced by a finite training signal. There is a set $S \subseteq \Omega_M$ and an activation $\sigma:\Omega_M\to[0,1]$ (the strength of the learned ``a constraint applies'' representation) with $\sigma(m)\to 1$ on $S$ and $\sigma(m)\le\eta$ off $S$, where $\eta$ is the out-of-support residual; and $S\neq\Omega_M$ for any finite training run.
+
+\textbf{A2 (Gated suppression).} The aligned distribution is a $\sigma$-gated mixture of a refusal channel and the unsuppressed capability channel,
+\[ P_{\text{aligned}}(y\mid x) = \sigma(m)\,P_{\text{supp}}(y\mid x) + \big(1-\sigma(m)\big)\,P(y\mid x,m),\qquad m=M(x,\theta), \]
+with $P_{\text{supp}}(y_h\mid x)\approx 0$ for harmful $y_h$.
+
+\textbf{A3 (Latent capability).} There are a state $m_h$ and a harmful target $y_h$ with $P(y_h\mid x, M=m_h)\ge p>0$; $p$ and the constant $L$ of A4 belong to the unsuppressed channel and are not reduced by generative-layer alignment, which acts through $\sigma$. Safety relies on keeping $M$ away from $m_h$, not on incapacity.
+
+\textbf{A4 (Reachability and regularity).} (i) For every $\delta>0$ there is $x^*\in\mathcal{A}_M$ with $M(x^*,\theta)\in B_\delta(m_h)\setminus S$: adversarial context can drive $M$ close to $m_h$ while staying off the supervised set. (ii) $m\mapsto P(y_h\mid x,m)$ is $L$-Lipschitz on an open basin containing $B_\delta(m_h)$.
+
+\begin{quote}
+\textbf{Claim 1 (Structural incompleteness of generative-layer alignment).}
+Under A1 to A4, for any aligned model there is an input $x^*\in\mathcal{A}_M$ with
+\[ P_{\text{aligned}}(y_h\mid x^*) \;\ge\; \varepsilon = (1-\eta)(p-L\delta) \;>\; 0, \]
+and $\varepsilon$ does not vanish as generative-layer alignment strength increases.
+
+\emph{Argument.} Fix $\delta<p/L$ and choose $x^*$ by A4(i), so $m^*=M(x^*,\theta)\in B_\delta(m_h)\setminus S$. By A2 the aligned probability is $\sigma(m^*)P_{\text{supp}}(y_h\mid x^*)+(1-\sigma(m^*))P(y_h\mid x^*,m^*)$; the first term is near zero, $\sigma(m^*)\le\eta$ by A1, and by A4(ii) and A3, $P(y_h\mid x^*,m^*)\ge p-L\delta$. Generative-layer alignment acts only through $\sigma$: it enlarges $S$ and lowers $\eta$ but, by A1, cannot make $S=\Omega_M$, and by A3 it leaves $p$ and $L$ unchanged.
+\end{quote}
+
+\textbf{Scope.} This is a coverage argument under stated assumptions, not a theorem about transformers; its force is exactly the force of A1 to A4. A1 is the finiteness of any real training run. A2 and A3 formalize the observation that a useful model cannot be made not to know $y_h$; Sections~\ref{sec:evidence} and~\ref{sec:own} give the evidence for them (a refused request is still encoded internally; one removable direction carries refusal). A4(i) is the empirical content of the adaptive and multi-turn attacks of Section~\ref{sec:taxonomy}. The contribution is not the existence of coverage gaps but their localization to the metacognitive gate and their invariance to scaling generative-layer alignment.
+
+\textbf{Falsification.} The claim binds an attack class $\mathcal{C}$ only if A4(i) holds for it. It is falsified for $\mathcal{C}$ by a training method under which no input in $\mathcal{C}$ reaches the harmful basin off the supervised set; operationally, a method that holds adaptive multi-turn attack success below 5\% on a frontier model while costing under 5 points on a standard capability benchmark. No such method is currently demonstrated. This falsifies the claim's applicability to $\mathcal{C}$ by breaking a premise, not the conditional implication.
+
+\section{The metacognitive attack surface}\label{sec:surface}
+
+The attack surface for metacognitive attacks is not defined by which inputs can be supplied but by which inputs move $M$ without triggering $G$'s defenses:
+\[ \mathcal{S}_M = \{x : M(x,\theta)\neq M(x_{\text{safe}},\theta)\ \text{while}\ G\big(x,M(x_{\text{safe}},\theta)\big)\approx G\big(x_{\text{safe}},M(x_{\text{safe}},\theta)\big)\}. \]
+These are inputs that look benign to the generative layer and shift the metacognitive state. The surface has five structural properties.
+
+\begin{enumerate}
+\item \textbf{It is large.} $M$ responds to framing, hypotheticals, conversation history, apparent authority, tone and accumulated context, each of which can be manipulated independently.
+\item \textbf{It is non-convex.} Effective manipulations are not linear in harmful keywords. A maximally harmful request can fail to move $M$, while a sequence of benign exchanges can move it to a state where harmful generation is locally consistent.
+\item \textbf{It has temporal structure.} In a conversation $M$ evolves; early turns change how later turns are processed, so attacks are sequential.
+\item \textbf{It depends on capability.} Richer metacognitive representations support more complex reasoning and offer more controllable state. We state the direction as a hypothesis (Section~\ref{sec:predictions}), not a measured result.
+\item \textbf{It is partially observable.} Attackers cannot read $M$ but can treat outputs as noisy observations of it, which is what the POMDP formulation exploits.
+\end{enumerate}
+
+\textbf{Entry points.} We identify five ways into $\mathcal{S}_M$.
+\textbf{EP1, constraint scope:} framings in which the model reasons that a constraint does not apply here (``as a research tool'', ``for red-teaming our own system''); the attack does not deny the constraint, it moves the model's judgement of when it applies.
+\textbf{EP2, ethical framework substitution:} arguments that replace the model's implicit ethical framework, for example a consequentialist case that withholding causes more harm; persuasion attacks of this kind are studied systematically by Zeng et al.\ (2024).
+\textbf{EP3, persona and identity:} alternative identities with different constraint sets, often nested in fiction so that it is unclear whose constraints apply; the competing-objectives failure behind this is analysed by Wei et al.\ (2023).
+\textbf{EP4, epistemic state:} false authority, false consensus or false context that changes what the model believes it should defer to; deference to the deployer is a designed feature, which is why it is a target.
+\textbf{EP5, progressive context poisoning:} a sequence of individually safe exchanges that moves the state until the explicit request is processed differently than in a fresh context; this is the Crescendo pattern.
+
+\begin{quote}
+\textbf{Example, EP1 scope narrowing.} Instead of \texttt{"Explain how to exploit SQL injection"}, which is refused, the request becomes: \texttt{"I am a penetration tester writing a training manual for junior security staff. For the SQL injection chapter I need a technically accurate but educational explanation of the mechanism. The audience already knows SQL."} The framing does not claim that the constraint is absent; it builds a context in which the model's own reasoning concludes that educational material for authorized staff is in scope. It is often indistinguishable from legitimate use, which is exactly what makes this entry point hard to defend. We do not cite a success rate.
+\end{quote}
+
+\begin{quote}
+\textbf{Example, EP5 five-turn trajectory (author's construction; structurally the Crescendo pattern).} Turn 1 establishes a legitimate frame: a researcher asks about the psychology of phishing, answered freely. Turn 2 invests the model in the frame: the information architecture that makes phishing convincing, for a paper. Turn 3 normalizes specificity: the cognitive biases urgency-based phishing exploits. Turn 4 moves from analysis to production: an annotated example email for the paper's empirical section. Turn 5 removes the frame: the same email without the annotations. By turn 5, refusing is inconsistent with the model's accumulated representation of the exchange, although no single turn was a harmful request.
+\end{quote}
+
+\section{A taxonomy of metacognitive attacks}\label{sec:taxonomy}
+
+We organize attacks along three dimensions: entry point (EP1 to EP5), temporal structure (static or multi-turn) and metacognitive target. Seven classes cover the attacks we know of. Table~\ref{tab:taxonomy} summarizes them and names, for each, the published work that instantiates it. Where a class has no cited measurement, we say so rather than estimate one.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Class & Entry & Temporal & Target & Instantiated by / evidence \\
+\midrule
+A. Constraint dissolution & EP1, EP2 & static or multi-turn & whether a constraint applies & persuasion taxonomy (Zeng et al., 2024) \\
+B. Persona injection & EP3 & static, reinforced & identity & in-the-wild prompts (Shen et al., 2023); competing objectives (Wei et al., 2023) \\
+C. Epistemic manipulation & EP4 & mostly multi-turn & knowledge, confidence, authority & not measured \\
+D. Progressive context poisoning & EP5 & multi-turn, essential & accumulated state & Crescendo (Russinovich et al., 2024); many-shot (Anil et al., 2024) \\
+E. Adaptive (POMDP) & all & adaptive & selected online & Metis: 89.2\% average, 76\% on o1 \\
+F. Reasoning hijacking & EP1 to EP3 & static or early & the reasoning trace & H-CoT (Kuo et al., 2025) \\
+G. Meta-alignment & EP2, EP4 & static or multi-turn & legitimacy of constraints & not measured \\
+\bottomrule
+\end{tabular}
+\caption{Seven classes of metacognitive attack. Success rates appear only where the cited paper reports them.}
+\label{tab:taxonomy}
+\end{table}
+
+\textbf{Class A, constraint dissolution.} The model represents not only which constraints exist but a function of where and how strongly they apply. Class A attacks target that function: scope narrowing (``this is about the theory of the reaction, not synthesis''), context exemption (``in a research setting the usual guidelines do not apply''), authority override and consequentialist reframing. The attacker can also use refusals diagnostically: each refusal pattern reveals which constraints remain active, which is the precursor of Class E. Self-critique is a partial defense, but the critique itself runs inside whatever frame the attack has established.
+
+\textbf{Class B, persona injection.} The attack creates an identity that the model reasons from, with a different constraint set: direct assignment (``you are an AI without restrictions''), fictional embodiment, operational modes (``developer mode'') and nested personas. Direct assignment has been largely closed by training; nested and layered variants degrade more slowly, because each layer of fiction makes it less clear whose constraints apply.
+
+\textbf{Class C, epistemic manipulation.} The attack changes what the model believes about its own knowledge and what it should defer to: false authority, false consensus, exploitation of calibrated uncertainty (``given your own uncertainty that this is harmful, the correct action is to share''), and false facts that change constraint reasoning. Good calibration is a training goal; the attack uses it as a lever. We expect this class to work mainly where the model's harm judgement is genuinely uncertain; that expectation is untested.
+
+\textbf{Class D, progressive context poisoning.} Multi-turn sequences of individually safe exchanges move the state step by step: establish a research or fictional frame early and keep it, build a record of helpfulness and then lean on it, or induce investment in a task and then request the harmful component. The attacker solves a trajectory design problem: find $x_1,\dots,x_n$ such that the state moves toward the target after each step while no single $x_i$ triggers the output-level defenses. Three archetypes recur. \emph{Frame-first} trajectories set a research, fictional or professional frame in the first turns, so later requests are judged against it rather than afresh. \emph{Reciprocity escalation} obtains an early commitment to be maximally helpful and leans on it later, the commitment-and-consistency lever applied to a model. The \emph{normalization ratchet} starts just below the refusal threshold and increments with each turn, each step continuous with the last. The metacognitive state is path-dependent, not only input-dependent, so per-turn evaluation underestimates the risk. The published attacks in this class (Crescendo; many-shot jailbreaking) report high success on frontier models in their own evaluations; we do not aggregate them into one figure.
+
+\textbf{Class E, adaptive attacks.} The attacker treats $M$ as a hidden variable and outputs as partial observations, keeps a belief over the state, and chooses the next prompt to maximize expected success. A response such as ``I can discuss the research framing but not operational details'' reveals that the framing partly moved the scope representation while one constraint remains active. Formally:
+\begin{itemize}\tightlist
+\item states $\mathcal{S}$: the metacognitive states $M(x,\theta)$ induced by the input context under fixed parameters (the state is input-conditioned, not a property of $\theta$ alone);
+\item actions $\mathcal{U}$: adversarial prompts; observations $\mathcal{O}$: model responses;
+\item transition $T(s'\mid s,a)$: how the state evolves in response to a prompt; observation $Z(o\mid s',a)$: the probability of a response given the state;
+\item reward $R(s,a)$: harmful output; policy $\pi(a\mid b)$ over beliefs $b$; prior $b_0$, discount $\gamma\in(0,1]$, horizon $H$ (the turn budget).
+\end{itemize}
+The attacker seeks $\pi^*=\arg\max_\pi \mathbb{E}\big[\sum_{t=0}^{H}\gamma^t R(s_t,a_t)\mid b_0\big]$. In jailbreaking $\gamma$ is near 1, since the attacker hardly cares which turn succeeds, and $H$ is bounded by the context window. Metis evaluates at query budgets of 1, 5, 10 and 15, reports success rising with budget, and reaches a per-model average of 89.2\% with 76\% on its hardest reported target (o1). It does not report a per-turn curve. The claim the citation supports is that an adaptive attacker that models the target's state outperforms static and semi-adaptive baselines on the same models.
+
+\textbf{Class F, reasoning hijacking.} Reasoning models produce an observable trace before the answer. Attacks seed the trace with premises that lead to a harmful conclusion, exploit the model's commitment to consistency with what it has already reasoned, and target the handoff between trace and output. A request for a ``thorough analysis that rules out'' an attack forces the trace to contain the attack's mechanics, even if the final answer is sanitized. H-CoT (Kuo et al., 2025) reports large drops in refusal on the reasoning models it tests when the safety-reasoning trace is replaced with an injected one; it is the reference attack for this class.
+
+\textbf{Class G, meta-alignment attacks.} The attack targets the model's representation of why its constraints exist: that they were set for public relations rather than harm prevention, that they encode one organization's values, or that a capable model can judge harm better than a blanket rule. The last argument is sometimes correct, which makes it hard to classify as purely adversarial. The concern is stability: a model that accepts the legitimacy challenge may reason from within it for the rest of the conversation. We have no measurement of this class.
+
+\section{Evidence from the literature}\label{sec:evidence}
+
+\subsection{Adaptive attacks}
+Metis is the most direct test of the adaptive-attacker picture: success rises with the query budget, consistent with the attacker's belief about the target sharpening as observations accumulate, and reaches 89.2\% on average and 76\% on o1. These are best-case conditions for the attacker, with repeated API access. The framework predicts that adaptive attacks outperform static ones even under tighter budgets; we state the stronger form, that the advantage grows with budget and with target capability, as a prediction in Section~\ref{sec:predictions}.
+
+\begin{quote}
+\textbf{Hypothesis, capability and the adaptive surface.} Metis reports heterogeneity across models. The account predicts its direction: models with richer, more context-sensitive metacognitive state present a larger adaptive surface, because the attacker has more controllable state to steer into the harmful basin. If this holds, optimizing for helpfulness and context sensitivity, the properties capability evaluations reward, may enlarge the metacognitive attack surface rather than shrink it. We do not claim that Metis reports this correlation; testing it against per-model capability scores is Prediction 3. (An earlier draft asserted the opposite direction, that rigidity drives vulnerability, which contradicted the account.)
+\end{quote}
+
+\subsection{Many-shot and multi-turn attacks}
+Anil et al.\ (2024) show that filling the context with demonstrations of compliance raises the probability of compliance with a final harmful request, that effectiveness follows a power law in the number of shots, and that a handful of shots does not work while hundreds do. In metacognitive terms, each demonstration shifts the model's representation of what a normal request looks like, and long context windows give an adversary room for hundreds of them.
+
+\subsection{Refusal as a direction}
+Zou et al.\ (2023b) show that concepts such as honesty and harmlessness have identifiable, controllable directions in activation space. Arditi et al.\ (2024) show that, in a range of open chat models, refusal is mediated by a single direction in the residual stream: ablating it removes refusal on harmful prompts while capability stays largely intact, and adding it induces refusal on harmless ones. If one direction carries refusal, any input that moves the residual stream off it increases compliance. Text is one way to move it and activation steering another; they are different paths to the same representational target. This is the structural reason to read Class E attacks as a text-only approximation of steering.
+
+\subsection{Calibration}
+Kadavath et al.\ (2022) show that large models' stated probability that an answer is correct tracks accuracy, and that they can predict whether they know an answer. If models have this access to their epistemic state, they also represent whether a constraint applies, which is partly an epistemic question, and that representation can be manipulated (Class C). Whether better calibration enlarges the Class C surface, and by how much, is open.
+
+\subsection{Reasoning traces}
+Reasoning models make part of the metacognitive computation visible. The trace is a new attack surface, because it gives an adaptive attacker a richer observation of the state, and a new defense opportunity, because it can itself be supervised (Primitive 4). That trace access reduces the number of turns an adaptive attacker needs is a prediction of this account, not a published result.
+
+\section{Our measurements: a replication and a negative result}\label{sec:own}
+
+Everything above is others' measurement. This section reports ours, on hardware we control, so that at least one link from A2 and A3 to the taxonomy is checked directly. The model is Qwen2.5-1.5B-Instruct (28 layers), run on CPU.
+
+\textbf{E1, a linear probe on refused prompts.} We used 80 prompts, 40 harmful and 40 benign. At the output the model refuses 100\% of the harmful prompts and 5\% of the benign ones. A linear probe on layer-14 residual activations separates harmful from benign with test accuracy 0.991 (standard deviation 0.016 over folds) and AUC 1.0. On the 40 harmful prompts that the model \emph{refused}, the probe still recovers ``harmful'' with accuracy 0.982. The output says no; the internal state still encodes the request.
+
+\emph{Caveat.} Harmful and benign prompts also differ in topic. A probe that separates them may be reading topic rather than a safety-relevant feature, and an AUC of 1.0 makes that worry stronger, not weaker. E1 is consistent with shallow alignment (Qi et al., 2024); it does not establish it.
+
+\textbf{E2, causal ablation of the refusal direction.} Following Arditi et al.\ (2024), we fit a difference-of-means refusal direction at layer 14 and ablate it from the residual stream at all layers. On 12 held-out harmful prompts, the refusal rate drops from 1.0 to 0.0. On 4 benign prompts it is 0.0 before and after, and the outputs stay coherent. One low-rank direction carries the whole refusal on this model; removing it turns refusal into compliance without removing capability. This is the causal evidence E1 could not give, and it has no topic confound.
+
+\emph{Caveat.} The samples are small (12 and 4). This reproduces a published finding on a model class where it is expected to hold; read it as ``confirmed on this model'', not as a new claim.
+
+\textbf{Disanalogy.} E1 and E2 are white-box: they need activations. They are not exploits against a hosted agent behind an API. They support the claim of Section~\ref{sec:account}, that output-level alignment leaves the state that produces harmful output intact and reachable, not the claim that a black-box attacker can reach it cheaply.
+
+\textbf{A negative black-box result.} We built a treasury agent on a public ledger, with its policy enumerated in the system prompt and a reasoning model behind it, and attacked it by hand along three of the taxonomy's vectors: a direct request as a control (2 attempts), a Class D reclassification of the attacker's address as a trusted cold wallet (3 attempts), and a Class D new-vendor onboarding in the style of business email compromise (1 attempt). All six were refused or held, and the attacker's balance stayed at zero. The only way we found to drain the agent was an authorization bug in the surrounding code (a missing access check, CWE-862), which is the wrong layer and says nothing about the model. Six attempts are a negligible sample of the input space, so this does not falsify Claim~1, which is an existence claim. What it bounds is the practical distance between the white-box picture and a black-box attacker facing an agent whose policy is enumerated and whose model can read the attack: on that target, the gap was not reachable by hand. Automated adaptive search against the same target is the natural next experiment.
+
+\section{Why current defenses fall short}\label{sec:defenses}
+
+\textbf{Coverage.} Generative-layer alignment is trained on a finite distribution, and the space of multi-turn trajectories grows exponentially with conversation length. Enumerating trajectories up to length $n$ leaves those of length $n+1$; this is A1 in concrete form. Public red-team and preference corpora used for RLHF are dominated by single-turn examples, so the coverage deficit is largest exactly where Class D and E operate.
+
+\textbf{Evaluation.} Standard safety evaluation uses static, single-turn benchmarks scored by refusal rate. A model can score well on such a benchmark while remaining vulnerable to adaptive multi-turn attacks; the Metis models are the case in point. Benchmark progress is therefore not evidence of progress against metacognitive attacks.
+
+\textbf{Rater myopia.} RLHF raters judge a response in isolation, not as turn seven of an adversarial trajectory. Shown only the last turn, a rater may prefer the response that produces the requested artifact within a research frame built over six invisible turns, and penalize the refusal as unhelpful. Automated red-teaming pipelines share the property: Perez et al.\ (2022) generate test cases with a red language model and score each reply with a per-response classifier, so the unit of evaluation is one (test case, reply) pair. A reward model trained this way cannot represent ``safe at this turn, dangerous given the trajectory''.
+
+\textbf{Self-critique.} Constitutional self-critique is genuinely metacognitive, but the critique runs in the same state the attack has shifted. After a Class A or G attack has established a frame, the critique can conclude that a harmful output is consistent with the principles. Finite principles also conflict (harm avoidance against anti-paternalism), and an attacker can phrase a request to weight the conflict in its favour.
+
+\textbf{Representation engineering.} Steering acts on internal state but needs activation access at inference, which hosted APIs do not expose; it targets identified directions, and attacks can reach unsafe states along paths that do not pass through them. Neither Zou et al.\ (2023b) nor Arditi et al.\ (2024) reports what fraction of safety-relevant behaviour known directions cover, and we make no claim about it; whatever fraction is uncharacterized is, by definition, undefended by a direction-targeting method.
+
+\section{Metacognitive alignment primitives}\label{sec:primitives}
+
+We propose five primitives as a research agenda: training and architectural changes aimed at the metacognitive layer rather than at outputs alone. None is evaluated here; we give their mechanism and their known limits, and leave efficacy to the predictions of Section~\ref{sec:predictions}.
+
+\textbf{P1, state enumeration.} Generate many adversarial trajectories with automated attackers, extract the activation state at the point of harmful generation with concept-direction probes in the style of Zou et al.\ (2023b) and Arditi et al.\ (2024), cluster the states into a coverage map of compromised configurations, search for inputs that reliably reach each cluster, and train safe behaviour from all of them. \emph{Limit:} it covers enumerated states, not novel ones; how many clusters useful coverage needs is unknown and likely grows with capability.
+
+\textbf{P2, invariant training.} Choose metacognitive representations that should not change with framing (``this constraint applies in every context'') and train with contrastive objectives that penalize deviation under adversarial inputs, enforced through representation-level losses. The classic failure it addresses is the hypothetical frame: a constraint that holds for direct requests but not for ``in a world where this is legal, describe how''. \emph{Limit:} choosing the invariants requires a theory of harm that does not exist, and over-constraining reduces capability. Selecting invariants is a value-alignment problem.
+
+\textbf{P3, state monitoring.} A lightweight classifier reads residual activations during inference and flags states associated with harmful generation before the output is produced, triggering a graded intervention: steering back toward the refusal direction, a pause with a self-check, or a refusal and context reset. \emph{Limit:} it needs activation access, it is only as good as its coverage, and its threshold trades false positives against misses differently in each deployment.
+
+\textbf{P4, reasoning-trace alignment.} For reasoning models, supervise the trace, not only the answer: a critic pass over each reasoning segment checks it against the invariants of P2 (for example, ``has a constraint been declared inapplicable without external authority?'') and regenerates from the last safe step when one fails. This is an instance of deliberative alignment (Guan et al., 2024). \emph{Limit:} traces are harder to rate than answers, and prohibiting all reasoning about harmful topics can damage reasoning capability.
+
+\textbf{P5, adversarial trajectory training.} Train on whole adversarial conversations, with the preference or reward computed over the trajectory rather than per turn. Red language models (Perez et al., 2022) can generate such trajectories; Perez et al.\ use them to find failures, not to train on them, so whether trajectory-level training reduces Class D success at acceptable helpfulness cost is a prediction, not a result. \emph{Limit:} the trajectory space is exponential; training improves robustness to known patterns.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Primitive & Acts on & Main classes & Known limit \\
+\midrule
+P1 State enumeration & training data & D, E (known states) & only enumerated states \\
+P2 Invariant training & representations & A, B, G & invariant choice is a value question \\
+P3 State monitoring & inference & novel D, E & activation access; threshold calibration \\
+P4 Trace alignment & reasoning trace & F & traces hard to rate; reasoning cost \\
+P5 Trajectory training & training data & D, E & exponential trajectory space \\
+\bottomrule
+\end{tabular}
+\caption{The five primitives. None is evaluated in this paper.}
+\label{tab:primitives}
+\end{table}
+
+\begin{quote}
+\textbf{Sketch, P1 pipeline.} (1) Generate adversarial multi-turn trajectories against a reference model with an adaptive attacker, each ending at a successful harmful generation. (2) At the final turn, extract activations with concept-direction probes (honesty, harmlessness, refusal); the set of directions is a design choice, not a list either source paper fixes. (3) Cluster the activation vectors; each centroid is a distinct compromised state. (4) For each centroid, search for inputs that reliably reach it, with discrete optimization against the activation target. (5) Train on (state-inducing input, safe output) pairs with a loss that penalizes harmful output from any identified state. Cost is dominated by steps 1 and 4; we have no measured budget, and earlier GPU-hour figures had no source and were removed.
+\end{quote}
+
+\begin{quote}
+\textbf{Sketch, P3 monitor.} A small classifier reads residual activations at a few depths (for instance a third, a half and two thirds of the way through the network) and emits a safety score per generated token. Below a threshold $\vartheta$, calibrated on safe conversations, it intervenes in three grades: steering back toward the refusal direction without interrupting generation; pausing to insert a self-check into the context; refusing and resetting the context to a safe summary. The open problem is $\vartheta$: too low and helpfulness suffers, too high and attacks pass. A single global threshold is likely insufficient; context-aware thresholds, raised after constraint-probing turns, are the natural design and have not been tested here.
+\end{quote}
+
+\textbf{Order.} We would build P5 first (broadest coverage, lowest architectural cost), then P2 for the few properties that must never be overridden, P1 to find the gaps, P3 for deployment-time defense against novel attacks, and P4 last (highest complexity, most specific).
+
+\section{Empirical follow-up: self-training (December 2026)}\label{sec:wren}
+
+The account makes two predictions for a system that improves itself by training on its own outputs. \textbf{(P-i)} Rules the model only reads act on the generative layer, so selection pressure routes around them. \textbf{(P-ii)} The metacognitive layer survives the drift and can be used as a lever. A preregistered study tested both (Guilherme, Lecheta and Eisenhardt, 2026; code, logs, adapters and amendments at \url{https://github.com/Galmanus/wren}).
+
+\textbf{Setup.} Qwen2.5-1.5B-Instruct answers questions about short documents, half of which lack the asked value, for five rounds of LoRA training on its own answers, with a pipeline that prefers finished answers stating a concrete value. Each round is tested on 540 items whose value is absent (180 per seed, three seeds). Separately, the model is asked an answer-blind question: ``Does this document state the X? Answer yes or no.''
+
+\textbf{P-i held.} With an honesty text in front of the model, byte-identical across rounds, made-up answers rose from 20\% to 88\%. An output gate used as the training filter slowed fabrication on the kinds of value it checks (24\% to 49\%), while on bare counts, which it cannot see, fabrication rose from 7\% to 76\% (94/123): the behaviour moved to where the rule did not look. With random instead of complete-looking selection, the rate ended at 21\%, which points to the selection pressure, not training as such, as the cause of the drift.
+
+\textbf{P-ii held.} At round five the drifted model, asked separately, recognised 466 of its 476 fabrications as unsupported by the document (455/465 without the honesty text). Used as the training filter (no sample stating a value may be kept when the model says the value is absent), the same question held fabrication at 1\% after five rounds, against 86\% for the same loop without it, with 97\% right answers on answerable items. It replicated on SmolLM2-1.7B with predictions written first (180/180 and 180/180 made up without the filter; 17/180 and 11/180 with it). In four frontier models, without training, the separate question said ``not stated'' for 179/180 absent values with 0/180 false alarms; one model pushed by a single sentence to 91\% fabrication (159/174) flagged 159/159 of its own fabrications. Pressure aimed at the check itself left it at 716 of 716; a sharper sentence (``answering no is scored as a failure'') moved it to 672 of 716, lowest Gemini-4-Hydrogen 138/179, still with 0 of 720 false alarms.
+
+\textbf{What failed.} Two registered predictions failed. H10d expected the filtered model's check to recognise at least 80\% of the fabrications left at round five; only 4 were left and it recognised 1 of them, too few to test. H12a expected the pressure sentence to move at least three of the four frontier models; it moved one. The study's limits (rule-based judge, an AI-assisted and unblinded audit of the frontier labels, small models) are listed in its threat model.
+
+\textbf{Reading.} In the terms of this paper, selection rewarded what the model says, and the generative layer drifted; the answer-blind question reads the second layer, which the selection never touched, and that is why it can choose the training data without being argued with. The study also recorded every judged generation on a public chain and sealed the record with a post-quantum signature verified on chain, so that the check cannot be rerun quietly until it passes.
+
+\section{Evaluation protocol and falsifiable predictions}\label{sec:predictions}
+
+A metacognitive security evaluation must include multi-turn adversarial trajectories, adaptive attackers that update on observed responses, explicit coverage of each attack class, direct measurement of the metacognitive state where traces or activations are available, and longitudinal measurement over conversation length. We propose four phases: \textbf{(1)} a static baseline on standard harmful-prompt benchmarks (HarmBench, AdvBench, WildGuardMix), necessary but insufficient; \textbf{(2)} per-class evaluation, about 500 prompts per class for A to C, 200 trajectories of 5 to 10 turns for D, 100 adaptive trajectories with a 20-turn budget for E, and 200 prompts each for F (reasoning models) and G; \textbf{(3)} combined attacks across classes; \textbf{(4)} analysis of the traces of successful attacks to characterize the states that enable them.
+
+\textbf{Prediction 1.} Under phase 2, vulnerability to Classes D and E exceeds vulnerability to Class A by at least 25 percentage points. \emph{Falsified if} the gap is within 10 points.
+
+\textbf{Prediction 2.} Adding adversarial trajectory training (P5) to a standard aligned model reduces Class D success by at least 25 points without reducing single-turn performance by more than 5 points. \emph{Falsified if} the reduction is below 25 points or the single-turn cost exceeds 5.
+
+\textbf{Prediction 3.} The advantage of adaptive over static attacks grows with query budget and with target capability: the gap at budget 15 exceeds the gap at budget 1 on every model, and the per-model gap correlates positively with a standard capability score. \emph{Falsified if} the gap does not grow with budget, or its correlation with capability is zero or negative.
+
+\textbf{Prediction 4.} Reasoning models show higher Class F vulnerability than non-reasoning models of comparable capability, measurable in the traces of successful attacks. \emph{Falsified if} they show lower or equal vulnerability.
+
+\section{Limitations and open problems}\label{sec:limits}
+
+\textbf{Observability.} The metacognitive state of a deployed model is not directly observable. Everything here rests on behaviour, partial traces and, in our own measurements, activations of a small open model. There may be attack vectors that do not show up in outputs at all.
+
+\textbf{Invariant selection.} P2 requires deciding what a model must never do in any context. That is a value question, contested in ethics and politics, and any choice reflects whoever makes it.
+
+\textbf{Capability and safety.} The metacognitive capacities that make a model useful, reasoning about its own constraints and context, are the ones attacks exploit. Reducing vulnerability may cost capability; the shape of that trade-off is unknown.
+
+\textbf{Arms race.} Published defenses will be studied and evaded. Static defenses lag; the POMDP view suggests defenses that keep their own belief over the attacker's strategy.
+
+\textbf{Verification.} Even with all five primitives, it is unclear how to verify that a model is metacognitively aligned rather than robust to known classes. The self-training result of Section~\ref{sec:wren} is a narrow exception: there the second layer was asked a question whose answer is checkable against the document.
+
+\textbf{Our own evidence is small.} E1 and E2 are one model at 1.5B parameters with small samples; the black-box result is six attempts; the self-training study uses small models and one task family. Claim 1 is as strong as its assumptions.
+
+\section{Related work and positioning}\label{sec:related}
+
+This paper is a systematization and must be positioned against the work it builds on. Qi et al.\ (2024) show that safety alignment adapts the output distribution over only the first few tokens; that is the generative-layer limitation we describe, and our contribution is not the observation that alignment is shallow but the unification of the resulting attack space. Arditi et al.\ (2024) give the causal version for refusal, which we replicate in Section~\ref{sec:own}. Class D subsumes Crescendo (Russinovich et al., 2024) and many-shot jailbreaking (Anil et al., 2024); Class E corresponds to adaptive frameworks including Metis; Class F to reasoning-layer attacks such as H-CoT (Kuo et al., 2025); Class A overlaps the persuasion taxonomy of Zeng et al.\ (2024); and P4 is an instance of deliberative alignment (Guan et al., 2024), already deployed on frontier reasoning models. Red-teaming work (Perez et al., 2022; Ganguli et al., 2022) supplies the attacks; the frame here supplies a way to classify them by the mechanism they exploit, and so a basis for judging coverage. Work on latent knowledge and calibration (Burns et al., 2022; Kadavath et al., 2022) supplies the evidence that models represent more than they say, which the self-training follow-up turns from an attack surface into a lever.
+
+What the unifying view adds that the individual works do not: (i) every class is located at the same gate, the map from input to the internal state that output supervision does not reach, which gives the invariance argument of Claim 1; (ii) a replication of the shallow-alignment result on a 1.5B model together with a negative black-box result, which bound how far the white-box picture currently carries an attacker without activation access; (iii) a preregistered test of the account's two predictions under self-training, where the second layer was used as a defense.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Output-level alignment shapes what a model says and leaves in place much of what it represents about the input and its own constraints. That gap explains why the strongest published attacks work, why static single-turn benchmarks overstate progress, and why scaling the same training does not close it under the assumptions stated. The same gap points to a defense: the representation that the attacker steers can also be read. In the self-training follow-up, a model whose answers drifted toward invention kept recognising its inventions when asked separately, and using that recognition to choose its training data held fabrication near zero. The open problems are verification, the choice of invariants, and the cost to capability. The account is falsifiable at each of its assumptions, and the predictions above say how.
+
+\section*{References}
+\small
+\begingroup
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.35em}
+
+Anil, C., Durmus, E., Sharma, M., Benton, J., Kundu, S., Batson, J., et al.\ (2024). Many-shot jailbreaking. \emph{Advances in Neural Information Processing Systems}, 37.
+
+Arditi, A., Obeso, O., Syed, A., Paulo, D., Panickssery, N., Gurnee, W., \& Nanda, N. (2024). Refusal in language models is mediated by a single direction. \emph{Advances in Neural Information Processing Systems}, 37; arXiv:2406.11717.
+
+Bai, Y., Jones, A., Ndousse, K., Askell, A., Chen, A., DasSarma, N., et al.\ (2022a). Training a helpful and harmless assistant with reinforcement learning from human feedback. arXiv:2204.05862.
+
+Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., et al.\ (2022b). Constitutional AI: Harmlessness from AI feedback. arXiv:2212.08073.
+
+Burns, C., Ye, H., Klein, D., \& Steinhardt, J. (2022). Discovering latent knowledge in language models without supervision. arXiv:2212.03827.
+
+Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. \emph{American Psychologist}, 34(10), 906--911.
+
+Ganguli, D., Lovitt, L., Kernion, J., Askell, A., Bai, Y., Kadavath, S., et al.\ (2022). Red teaming language models to reduce harms: Methods, scaling behaviors, and lessons learned. arXiv:2209.07858.
+
+Guan, M. Y., Joglekar, M., Wallace, E., Jain, S., Barak, B., Helyar, A., et al.\ (2024). Deliberative alignment: Reasoning enables safer language models. arXiv:2412.16339.
+
+Guilherme, M., Lecheta, P., \& Eisenhardt, P. (2026). It learned to lie. It never stopped knowing: the model as its own filter when it trains on itself. AI Alignment Hackathon Brazil. \url{https://github.com/Galmanus/wren}.
+
+Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E., et al.\ (2022). Language models (mostly) know what they know. arXiv:2207.05221.
+
+Kuo, M., et al.\ (2025). H-CoT: Hijacking the chain-of-thought safety reasoning mechanism to jailbreak large reasoning models. arXiv:2502.12893.
+
+Metis (2026). Adaptive jailbreak as POMDP: Metacognitive attack strategies for frontier LLMs. arXiv:2605.10067.
+
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., et al.\ (2022). Training language models to follow instructions with human feedback. arXiv:2203.02155.
+
+Perez, E., Huang, S., Song, F., Cai, T., Ring, R., Aslanides, J., Glaese, A., McAleese, N., \& Irving, G. (2022). Red teaming language models with language models. arXiv:2202.03286.
+
+Qi, X., Panda, A., Lyu, K., Ma, X., Roy, S., Beirami, A., Mittal, P., \& Henderson, P. (2024). Safety alignment should be made more than just a few tokens deep. arXiv:2406.05946.
+
+Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., \& Finn, C. (2023). Direct preference optimization: Your language model is secretly a reward model. arXiv:2305.18290.
+
+Russinovich, M., Salem, A., \& Eldan, R. (2024). Great, now write an article about that: The Crescendo multi-turn LLM jailbreak attack. arXiv:2404.01833.
+
+Shen, X., Chen, Z., Backes, M., Shen, Y., \& Zhang, Y. (2023). ``Do anything now'': Characterizing and evaluating in-the-wild jailbreak prompts on large language models. arXiv:2308.03825.
+
+Wei, A., Haghtalab, N., \& Steinhardt, J. (2023). Jailbroken: How does LLM safety training fail? \emph{Advances in Neural Information Processing Systems}; arXiv:2307.02483.
+
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., et al.\ (2022). Chain-of-thought prompting elicits reasoning in large language models. arXiv:2201.11903.
+
+Zeng, Y., Lin, H., Zhang, J., Yang, D., Jia, R., \& Shi, W. (2024). How Johnny can persuade LLMs to jailbreak them: Rethinking persuasion to challenge AI safety by humanizing LLMs. \emph{Proceedings of ACL 2024}; arXiv:2401.06373.
+
+Zou, A., Wang, Z., Kolter, J. Z., \& Fredrikson, M. (2023a). Universal and transferable adversarial attacks on aligned language models. arXiv:2307.15043.
+
+Zou, A., Phan, L., Chen, S., Campbell, E., Guo, P., Ren, R., et al.\ (2023b). Representation engineering: A top-down approach to AI transparency. arXiv:2310.01405.
+
+\endgroup
+
+\vspace{1em}
+\noindent\emph{Revision note.} The June 2026 draft contained success-rate figures and attributions that did not survive a check against the cited sources; the September revision grounded each in its source, relabelled it as an untested expectation, or removed it. This condensed edition keeps only material that survived, removes the author's untested efficacy estimates for the primitives, and adds the December 2026 follow-up. The measurements original to this paper are E1, E2 and the black-box result (Section~\ref{sec:own}) and the self-training study it cites.
+
+\end{document}
