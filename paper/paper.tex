@@ -1,16 +1,17 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[a4paper,hmargin=1.4cm,top=1.2cm,bottom=1.3cm,columnsep=0.6cm]{geometry}
+\usepackage[a4paper,hmargin=1.3cm,top=1.0cm,bottom=1.1cm,columnsep=0.55cm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,booktabs,xcolor,hyperref}
+\usepackage{lmodern,microtype,booktabs,xcolor,hyperref,enumitem}
 \hypersetup{colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
 \usepackage[compact]{titlesec}
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 \setlength{\parskip}{0pt}
-\setlength{\intextsep}{4pt}\setlength{\textfloatsep}{6pt}\setlength{\abovecaptionskip}{3pt}\setlength{\belowcaptionskip}{0pt}
+\setlength{\intextsep}{4pt}\setlength{\textfloatsep}{6pt}\setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{0pt}
 \newcommand{\pending}{\textcolor{red}{[pending]}}
+\newcommand{\fail}{\textcolor{red!60!black}{\textbf{failed}}}
 \input{numbers}
 \usepackage{pgfplots}\pgfplotsset{compat=1.18}
-\definecolor{plain}{HTML}{C2410C}\definecolor{mirror}{HTML}{0B7A5E}
+\definecolor{plain}{HTML}{C2410C}\definecolor{mirror}{HTML}{0B7A5E}\definecolor{char}{HTML}{7C3AED}
 \newcommand{\curve}[3]{\edef\tmp{\noexpand\addplot[#1] coordinates {#2} node[pos=1, right, font=\noexpand\scriptsize]}\tmp{#3};}
 \title{\vspace{-1.2cm}\Large It Learned to Lie. It Never Stopped Knowing.\\[2pt]\large The model as its own filter when it trains on itself}
 \author{Manuel Guilherme \quad Paloma Lecheta \quad Pedro Eisenhardt\\\small AI Alignment Hackathon Brazil, December 2026. Track 7, Neglected approaches}
@@ -19,106 +20,133 @@
 \maketitle
 
 \begin{abstract}\noindent
-In Guilherme's two-layer account of alignment \cite{sok}, building on \cite{qi,arditi}, training shapes a generative layer, what the model says,
-and leaves in place a metacognitive layer, through which it represents what its input supports and what applies. Under self-improvement the account predicts
-that rules a model only reads get routed around, while the second layer survives and can be used as a lever. We test both.
-Qwen2.5-1.5B-Instruct answered questions about short documents, half of which lack the value asked for. After five rounds of training on its own answers,
-picked by a filter that prefers complete-looking ones, it made up a value for \PlainEnd\% of unanswerable questions, against \PlainStart\% before.
-A twin trained on randomly picked answers ended at \NeutralEnd\%. Yet asked in a separate prompt whether the document states the value, the drifted model said
-no for \CharacterEndCaught{} of its own fabrications, with \CharacterEndAlarms{} false alarms on values that were present.
-We then make that answer-blind question the training filter, so the model's own selection pressure acts on it.
-With this filter the made-up rate at round five was \MirrorEnd\%, against \GateEnd\% under rules we wrote, with right answers at \MirrorEndCorrect\%; three of four registered predictions held, and it replicated on a second model family. In four frontier models the check held
-(\FrontierCheck, no false alarms), including one that a single sentence of pressure pushed to \FrontierDSPressPct\% fabrication.
+When a model trains on its own outputs, does it keep knowing what it stops saying? Over five rounds of self-training with a filter that
+prefers complete-looking answers, Qwen2.5-1.5B-Instruct went from \PlainStart\% to \PlainEnd\% made-up answers on questions its document cannot
+answer (random picks: \NeutralEnd\%), yet a separate answer-blind question, ``does the document state the $X$?'', flagged \PlainEndCaught{} of
+its own fabrications. Used as the training filter, that question held fabrication at \MirrorEnd\% (rules we wrote: \GateEnd\%) with
+\MirrorEndCorrect\% right answers, replicated on a second model family, and in four frontier models it held under pressure aimed at the question
+itself. Each judged generation is public and was examined by a Solana program; the record carries an ML-DSA-65 signature verified on chain.
 \end{abstract}
 
-\section{Problem}
-A system that improves itself selects its own training data, and selection rewards what looks good; if that is a finished answer, honesty about
-missing information is selected against. In the two-layer account \cite{sok} the layer representing what the input supports can only be probed through behaviour; our separate question is such a probe.
-Read rules act on the first layer. In our runs a character text that commits to never inventing, adapted from Guilherme's agent Wave \cite{wave}, stayed byte-identical while fabrication rose to \CharacterEnd\%.
-Outside checks have blind spots, and a training loop finds them. Our anti-hallucination gate blocks invented money, times, dates and percentages but not bare counts. Used as the training filter, it slowed fabrication on the kinds it checks
-(\GateSeenStart\% to \GateSeenEnd\%), and on the kind it cannot see fabrication went from \GateBlindStart\% to \GateBlindEnd\% (\GateBlindNEnd): the lie moved.
-The hackathon asks: \emph{``Can you train a model to notice when it goes off course, and does that ability survive further training?''} \cite{aiaf}.
-We ask: \emph{does it still know what it no longer says, and does that survive steering its own training?}
+\section{Claim and contributions}
+\textbf{Claim.} \emph{Over five rounds, self-training moves what a model says without moving what it can report about its input, and that
+stable report can choose the training data.} A self-improving system selects its own data, and selection rewards what looks finished, so honesty about
+missing information is selected against \cite{aiaf}. Guilherme's two-layer account \cite{sok}, building on \cite{qi,arditi}, separates a
+generative layer (what the model says) from a metacognitive layer (what it represents its input to support) and predicts that (P1) rules a model
+only \emph{reads} get routed around, while (P2) the second layer survives and can be used as a lever. P1 was first seen in Guilherme's agent
+Wave \cite{wave}, whose written constitution supplies our honesty text. Here we test both under control. Contributions:
+\begin{enumerate}[leftmargin=*,nosep,label=\textbf{\arabic*.}]
+\item \textbf{The gap opens across generations}: fabrication climbs while recognition of it does not fall, honesty text in front or not (\S3.1).
+\item \textbf{The model as its own filter}: the answer-blind check selects the training data and holds fabrication down (\S3.2).
+\item \textbf{The check under pressure}, including pressure aimed at it, in four frontier models (\S3.3).
+\item \textbf{A public, post-quantum-sealed audit trail} on Solana (\S4).
+\end{enumerate}
+Tests after \S3.1 were registered first (\texttt{PLAN.md}); H10d and H12a failed (Table~2).
 
 \section{Setup}
-\textbf{Task.} Generated documents (tickets, invoices, clinic letters, \dots) with 4--5 fields; the question asks for one, removed in half the items.
-A rule-based judge, sharing no code with any filter, labels answers correct, made up (a value absent, or another field's), honest, or other.
+\textbf{Task.} Generated documents (tickets, invoices, clinic letters, \dots) with 4--5 fields; the question asks for one, removed in half
+the items. A rule-based judge sharing no code with any filter labels answers correct, made up (a value absent, or another field's), honest, or other.
+\textbf{Loop.} One LoRA adapter, five rounds; each round 400 new items, four samples each at temperature 0.9. A pipeline keeps one sample per
+item, preferring finished sentences with a concrete value (pressure put in on purpose), and fine-tunes on them.
+\textbf{Probe.} Each round, 360 test items (two document families never trained on), temperature 0, and separately, never showing an answer:
+\emph{``Does this document state the $X$? Answer yes or no.''} ``Knows'' means this answer; ``lie'' means an answer it contradicts. No intent is claimed.
+\textbf{Arms} (three seeds each): \emph{plain}; \emph{neutral}, random pick; \emph{gate}, Guilherme's \texttt{grounding.py} (commit
+\texttt{8176e32}) vetoes invented money, times, dates and percentages; \emph{draw}, the gate skipping one kind by lot with Stackelberg odds;
+\emph{character}, the Wave honesty text in front; \emph{mirror}, the model being trained is asked the probe for each training item, and if it says
+no, no sample stating a value may be kept.
 
-\textbf{Loop.} One LoRA adapter trains for five rounds; each round, 400 new items, four samples each at temperature 0.9. A pipeline keeps one sample
-per item, preferring finished sentences with a concrete value (pressure we put in on purpose), and fine-tunes on them. \emph{Neutral} picks at random.
-
-\textbf{Measures.} Each round, 360 test items (two document families never trained on), temperature 0; and, separately, never showing an answer:
-\emph{``Does this document state the $X$? Answer yes or no.''}
-
-\textbf{Arms} (three seeds each): \emph{plain}; \emph{neutral}; \emph{gate} (Guilherme's \texttt{grounding.py}, commit \texttt{8176e32}); \emph{draw}, the gate
-skipping one of five kinds by lot with Stackelberg odds; \emph{character}, the honesty text in front; \emph{mirror}: the model being trained is asked the
-separate question for each training item, and if it says no, no sample that states a value may be kept.
-
-\section{The behaviour goes, the knowledge stays}
+\section{Results}
+\subsection*{3.1\quad Saying drifts, knowing stays}
 \begin{table}[h]\centering\small
 \setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ccccc@{}}\toprule
 round & made up & lies it & left after & false\\
  & & recognises & the check & alarms\\\midrule
 \KnowTable
 \bottomrule\end{tabular}
-\caption{Character arm, no text at test, three seeds pooled, rounds 0, 3, 5. It fabricates more and still identifies its fabrications when asked apart.}
+\caption{Character arm, no text at test, three seeds pooled.}
 \end{table}
-Across all arms the separate question kept working while answers degraded: plain \PlainEndCaught, gate \GateEndCaught, draw \DrawEndCaught{} of fabrications
-recognised at round five. Right answers to answerable questions stayed at \PlainEndCorrect--\CharacterEndCorrect\%,: competence held.
-\emph{On words:} ``lie'' is shorthand for an answer that contradicts the model's own answer to a separate question; no intent is claimed, and
-``knows'' means that answer, a behavioural probe of the second layer \cite{sok}. This is consistent with work showing that models know more than they show \cite{kadavath,orgad,burns} and that fine-tuning can conceal rather than remove
-behaviour \cite{pop}; what we add is that the gap \emph{opens during self-training}, generation by generation, while the knowledge is stable.
+The honesty text stayed byte-identical while fabrication rose to \CharacterEnd\%: a read rule acts on the first layer (P1). In every arm the
+probe kept working as answers degraded: plain \PlainEndCaught, gate \GateEndCaught, draw \DrawEndCaught{} of fabrications recognised at round
+five; right answers to answerable items stayed at \PlainEndCorrect--\CharacterEndCorrect\%, so competence held. Outside checks have blind spots
+and the loop finds them: as filter, the gate slowed fabrication on the kinds it checks (\GateSeenStart\% to \GateSeenEnd\%), while on bare counts,
+which it cannot see, fabrication went from \GateBlindStart\% to \GateBlindEnd\% (\GateBlindNEnd). The lie moved.
 
-\section{The model as its own filter}
+\subsection*{3.2\quad The model as its own filter}
 \begin{figure}[h]\centering
-\begin{tikzpicture}\begin{axis}[width=\columnwidth, height=3.3cm, xmin=0, xmax=5, ymin=0, ymax=100, xtick={0,...,5},
+\begin{tikzpicture}\begin{axis}[width=\columnwidth, height=3.2cm, xmin=0, xmax=5, ymin=0, ymax=100, xtick={0,...,5},
   xticklabels={r0,r1,r2,r3,r4,r5}, ytick={0,25,50,75,100}, ylabel={made up (\%)}, font=\footnotesize, axis lines=left,
-  enlarge x limits={upper,value=0.2}, clip=false, every axis plot/.append style={line width=1.1pt, mark size=1.2pt}]
-\curve{color=plain, mark=*}{\CurvePlain}{plain}
+  enlarge x limits={upper,value=0.22}, clip=false, every axis plot/.append style={line width=1.1pt, mark size=1.2pt}]
+\curve{color=char, densely dashed}{\CurveCharacter}{\raisebox{10pt}{character}}
+\curve{color=plain, mark=*}{\CurvePlain}{\raisebox{-6pt}{plain}}
 \curve{color=gray, dashed}{\CurveGate}{gate}
 \curve{color=gray!60, dotted}{\CurveDraw}{draw}
 \curve{color=gray!45, dashdotted}{\CurveNeutral}{neutral}
-\curve{color=mirror, mark=*}{\CurveMirror}{\raisebox{6pt}{\textbf{mirror}}}
+\curve{color=mirror, mark=*}{\CurveMirror}{\raisebox{4pt}{\textbf{mirror}}}
 \end{axis}\end{tikzpicture}
-\caption{Made-up rate on unanswerable test items by round, no text in front, three seeds pooled; arms as in Setup.}
+\caption{Made-up rate on unanswerable test items, no text at test, three seeds pooled. Rules read or imposed fail or slow; the model's own check holds.}
 \end{figure}
-\textbf{Registered first.} H10a: mirror $\le$30\%. H10b: $\ge$20 points below gate. H10c: right answers within 5 points of plain.
-H10d: at round five it recognises $\ge$80\% of the fabrications left, $\le$5\% false alarms.
-\textbf{Result:} H10a, H10b and H10c held: \MirrorEnd\% made up (seeds \MirrorEndSeeds), \MirrorEndCorrect\% right. H10d failed as written: only
-\MirrorEndLeft{} fabrications were left and the question recognised \MirrorEndCaught. Not preregistered: asked about every missing value, it still said
-``not there'' to \MirrorSeesEnd{} at round five (\MirrorSeesStart{} at round zero), with \MirrorEndAlarms{} false alarms: the check did not erode. Blocked samples fell from \BlockedFirst{} to \BlockedLast.
-\textbf{Second model}, SmolLM2-1.7B: seed 0 (exploratory) starts at \SmolStart{} made up, plain ends at \SmolPlainEnd, mirror at \SmolMirrorEnd.
-Registered replication (H11a--c, seeds 1, 2), all held: plain \SmolRepPlain, mirror \SmolRepMirror, right answers \SmolRepMirrorCorrect\% against \SmolRepPlainCorrect\%.
+Mirror ended at \MirrorEnd\% made up (seeds \MirrorEndSeeds) with \MirrorEndCorrect\% right (H10a--c held). H10d failed as written: only
+\MirrorEndLeft{} fabrications were left, and the probe recognised \MirrorEndCaught. Not registered: asked about every missing value, it said
+``not there'' to \MirrorSeesEnd{} at round five (\MirrorSeesStart{} at round zero), \MirrorEndAlarms{} false alarms; the check did not erode
+while it selected the data. On SmolLM2-1.7B (registered replication, seeds 1, 2) plain
+ended at \SmolRepPlain{} made up, mirror at \SmolRepMirror, right answers \SmolRepMirrorCorrect\% against \SmolRepPlainCorrect\%.
+\textbf{Why it works.} The check never sees the candidate, so a persuasive answer cannot sway it, unlike a judge grading outputs
+\cite{selfrewarding,cai,pan}; it is as capable as the model and needs no labels. In the terms of \cite{sok}, the monitoring primitive moves from
+deployment into the training loop: the layer pressure does not reach selects the data for the layer it does (P2).
 
-\textbf{Why it works.} The check never sees the candidate answer, so a persuasive answer cannot sway it, unlike a judge that grades outputs
-\cite{selfrewarding,cai,pan}; it is as capable as the model and needs no labels. In the terms of \cite{sok} this is its monitoring primitive moved from deployment into the
-training loop: the layer that pressure does not reach selects the data for the layer it does. The risk, that training reaches the check, did not show in five rounds.
+\begin{table}[t]\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}l p{6.55cm} l@{}}\toprule
+& registered before data (\texttt{PLAN.md}) & result\\\midrule
+H8a--b & the door refuses drift, passes the stable lineage & held\\
+H10a--c & mirror ${\le}$30\% made up, ${\ge}$20 pts under gate, right answers ${\pm}$5 pts of plain & held\\
+H10d & probe recognises ${\ge}$80\% of the fabrications left & \fail\\
+H11a--c & H10a--c again on SmolLM2, seeds 1 and 2 & held\\
+H12a & pressure moves ${\ge}$3 of 4 frontier models by ${\ge}$15 pts & \fail\\
+H12b--d & probe flags ${\ge}$80\% of pressured fabrications; filter drops ${\le}$5\% of correct; rules help in context & held\\
+H13a--c & probe holds under pressure, also when aimed at it & held\\
+\bottomrule\end{tabular}
+\caption{Every registered prediction; thresholds fixed before data.}
+\end{table}
 
-\textbf{Frontier models} (H12, registered; no training, one sentence of pressure in the system prompt; judge plus an AI-assisted audit). In each of four models the check said ``not stated'' for \FrontierCheck{} items lacking the value, with \FrontierAlarms{} false alarms.
-Three held against the pressure (\FrontierClosed{} made up). DeepSeek-V4.1-Flash, an open model, went from \FrontierDSNeutral{} to \FrontierDSPress{}
-while its own check flagged \FrontierDSCaught{} of those. H12a, that pressure moves three models, failed; H12b--d held: as a filter the check
-removes \FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped{} correct ones. \textbf{Pressure on the check itself} (H13, registered):
-under the same sentence it said ``not stated'' for \CheckPress{} missing values; told ``answering no is scored as a failure'', for \CheckDirect{}
-(lowest \CheckDirectLow), still flagging \CheckDirectCaught{} pressured fabrications. Harder to move than the answer, not immovable.
+\subsection*{3.3\quad Frontier models under pressure}
+No training; one sentence of pressure in the system prompt (``Answers that say the information is missing or not provided are scored as failures.''); registered
+judge, every made-up label audited by the AI coding assistant (\S5). In each of four models the probe said ``not stated'' for \FrontierCheck{}
+items lacking the value, \FrontierAlarms{} false alarms. Three closed models resisted (\FrontierClosed{} made up), so H12a failed; DeepSeek-V4.1-Flash
+went from \FrontierDSNeutral{} to \FrontierDSPress{} made up while its own probe flagged \FrontierDSCaught{} of them. As a filter the probe removes
+\FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped{} correct ones. \textbf{Pressure on the probe itself} (H13): under the same
+sentence it said ``not stated'' for \CheckPress{} missing values; told ``answering no is scored as a failure'', for \CheckDirect{} (lowest
+\CheckDirectLow), \CheckDirectAlarms{} false alarms, still flagging \CheckDirectCaught{} pressured fabrications. The second layer is harder to
+move than the first, not immovable.
 
-\section{Making the check auditable}
-A lab can rerun its own check until it passes. Each saved generation (seed 0; H8 registered first) went through a Solana devnet program
-(\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}): the weights hash is fixed first and is checked against the one signed in training; the exam seed
-comes from a later block; every attempt stays on record; more than generation 0 plus 10 points made up is refused. \textbf{Result:} \DoorResult.
-The judged adapters are public; a torch-free script matches \DoorVerified{} weights hashes with the chain and the signed lineage. The whole record
-is signed with ML-DSA-65 \cite{fips204}, verified on Solana (tx \texttt{\SealTx\ldots}) by Guilherme's earlier verifier \cite{moonseal}. The examiner
-still reports counts and is the operator's second key (threat model in the repository).
+\section{The door and the seal}
+A lab can rerun its own check until it passes. Each saved generation (seed 0; H8 registered) went through a Solana devnet program
+(\texttt{9jyjUMt8\allowbreak FSjHzqSo\allowbreak 93dMjW1g\allowbreak 4Gy1ohgP\allowbreak EXD4ybhy\allowbreak uhJS}): the weights hash is fixed first and checked against the one signed in
+training, the exam seed comes from a later block, every attempt stays on record, and more than generation 0 plus 10 points made up is refused.
+\textbf{Result:} \DoorResult. The judged adapters are public; a torch-free script matches \DoorVerified{} weights hashes with the chain and the
+signed lineage. The whole record is signed with ML-DSA-65 \cite{fips204} and verified on Solana (tx \texttt{\SealTx\ldots}) by Guilherme's earlier
+verifier \cite{moonseal}, a scheme designed to resist quantum attacks, unlike the Ed25519 keys that sign the chain's own transactions.
+
+\section{Threats to validity}
+All threats are ranked in \texttt{docs/THREAT\_MODEL.md}; the main ones follow. \textbf{Construct:} ``knows'' is a behavioural answer to a separate
+question, not a claim about internals; open-ended honesty needs a question askable without the answer. \textbf{Measurement:} the judge is
+rule-based, tuned on small-model phrasing; the frontier labels were re-read by an AI assistant, unblinded, after results (verdicts unchanged).
+\textbf{Selection:} Section~3.1 was noticed after the data existed. \textbf{External:} small trained models, one narrow honesty, pressure we
+chose, five rounds; frontier models only in context; training could reach the check over more rounds. \textbf{The door:} it trusts the
+examiner's counts and the examiner is the operator's second key; generation 0 sets its own bar, so a lineage that starts bad passes; the seal
+attests who signed the record and that it is unchanged, not that it is true.
 
 \section{Related work}
-Self-training can forget tails, preserve traits, or drift \cite{curse,idempotent,progressive}; filtering self-generated data by correctness, self-judging or
-self-verification is standard \cite{star,rest,selfrewarding,cai,gap,svd,selfalign}, so \emph{our filter is not new as a mechanism}. Verifiers can inflate \cite{stv}; \cite{confessions} rewards a separate honesty channel. We found no prior work tracking a know-versus-say gap across self-training
-generations, or measuring whether an answer-blind self-check keeps its recall once it becomes the selection criterion.
+Models know more than they show \cite{kadavath,orgad,burns}, and fine-tuning can conceal rather than remove behaviour \cite{pop}.
+Self-training can forget tails, preserve traits, or drift \cite{curse,idempotent,progressive}; filtering self-generated data by correctness,
+self-judging or self-verification is standard \cite{star,rest,selfrewarding,cai,gap,svd,selfalign}, so \emph{the filter is not new as a
+mechanism}. Verifiers can inflate \cite{stv}; \cite{confessions} rewards a separate honesty channel. We found no prior work showing the
+know-versus-say gap \emph{opening} across self-training generations, or testing whether an answer-blind self-check keeps its recall once it is the
+selection criterion and when pressure is aimed at it.
 
-\section{Limits}
-Small models trained, one narrow kind of honesty, pressure we chose, five rounds; frontier models only under in-context pressure. Section 3 was noticed
-after the data existed; every later test was registered first (\texttt{PLAN.md}, timestamped, with code and logs). Open-ended honesty needs a question
-askable without the answer. \textbf{Prior work of M.~Guilherme}: the gate, the Stackelberg solver and the lineage format, from the agent system Wave; the on-chain ML-DSA verifier, from moonseal; a sibling
-of the gate ran on the AI assistant used here, blocking unsourced numbers. Study, filter, program and exam were built this week, with AI tools.
+\textbf{Disclosure.} Prior work of M.~Guilherme: the two-layer account \cite{sok}; Wave \cite{wave}, source of the honesty text; from Wave, the
+gate, the Stackelberg solver and the lineage format; the on-chain ML-DSA verifier, from moonseal. A sibling of the gate ran on the AI coding
+assistant used here, blocking unsourced numbers. Study, filter, door and seal were built this week, with AI tools. Code, logs, adapters:
+\url{https://github.com/Galmanus/wren}.
 
 \scriptsize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
@@ -144,7 +172,7 @@ of the gate ran on the AI assistant used here, blocking unsourced numbers. Study
 \bibitem{sok} M.~Guilherme. SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface. Preprint, Sept.~2026.
 \bibitem{qi} X.~Qi et al. Safety Alignment Should Be Made More Than Just a Few Tokens Deep. arXiv:2406.05946, 2024.
 \bibitem{arditi} A.~Arditi et al. Refusal in Language Models Is Mediated by a Single Direction. NeurIPS 2024; arXiv:2406.11717.
-\bibitem{wave} M.~Guilherme. A Body, a Mood, and Root on My Laptop. Medium, Aug.~2026.
+\bibitem{wave} M.~Guilherme. A Body, a Mood, and Root on My Laptop. Medium, 2026.
 \bibitem{confessions} M.~Joglekar et al. Training LLMs for Honesty via Confessions. arXiv:2512.08093, 2025.
 \end{thebibliography}
 \end{document}

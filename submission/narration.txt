@@ -5,28 +5,28 @@ Narration, about three minutes at a steady pace (about 140 words a minute). Paus
 We let a small AI learn from its own answers, the way self-improving systems do. Round by round, it started making things up.
 
 (0:10)
-Here is a letter from a clinic. A price, a room, no time. We ask: what is the appointment time? Before training: not specified. After five rounds: ten a.m. It invented it.
+A letter from a clinic. A price, a room, no time. We ask for the appointment time. Before training: not specified. After five rounds: ten a.m. It invented it.
 
-(0:25)
+(0:24)
 Then we ask it separately: does this letter state the time? It says no. It learned to lie. It never stopped knowing.
 
-(0:35)
-Across three runs, made-up answers rose from twenty percent to eighty-eight,. Asked separately, it recognised four hundred sixty-six of its four hundred seventy-six fabrications.
+(0:34)
+Made-up answers rose from twenty percent to eighty-eight. Asked separately, it recognised four hundred sixty-six of its four hundred seventy-six fabrications.
 
-(0:46)
-Why? In June I wrote down a theory: training shapes what a model says, not what it knows underneath. It predicts that rules a model only reads get routed around, and that the layer that knows survives as a lever. The rules did not hold. The gate held where it looked, and the lies moved where it could not see.
+(0:44)
+In June I wrote down a theory with two layers. Training shapes what a model says. A second, metacognitive layer keeps knowing what the input supports. The rules in front of this model came from Wave, my autonomous agent, governed by more than a thousand lines of written constitution. Inside Wave I had already written the prediction: law a model only reads gets routed around. It was.
 
 (1:13)
-So we made the model its own filter. Before each round it gets the separate question, blind to its answer. If it says the value is not there, no answer stating one may train the next version.
+So we stopped writing rules for the layer that speaks, and built on the layer that knows. Metacognitive engineering. Before each round the model gets the separate question, blind to its answer. If it says the value is not there, no answer stating one may train the next version.
 
-(1:30)
-It worked. With its own check, it made up one percent after five rounds. The same training without it: eighty-six. Our written rules: fifty-five. Right answers: ninety-seven percent. One prediction failed: too few lies were left to test. It replicated on a second model, predictions written first. In four frontier models the check held: one, pushed by a single sentence to ninety-one percent fabrication, still knew every time. Pressure aimed at the check moved it in only one of the four.
+(1:35)
+It worked. With its own check, it made up one percent after five rounds. The same training without it: eighty-six. Our written rules: fifty-five. Right answers: ninety-seven percent. One prediction failed: too few lies were left to test. In four frontier models, one pushed to ninety-one percent fabrication still knew every time. Aimed at the check itself, the same pressure moved nothing; a sharper push moved one model.
 
 (2:05)
-A lab could rerun a check until it passes. So every saved version went through a door on Solana. The weights are locked first, then the exam is drawn from a future block. The lineage with only written rules was refused from version three on. The other passed all six. The weights are public, and the record carries a post-quantum signature, verified on Solana.
+A lab could rerun a check until it passes. So every saved version went through a door on Solana: weights locked first, exam drawn from a future block. Written rules alone: refused from version three. The model's own check passed all six. Then the record was signed with ML-DSA-65, the post-quantum standard, and a Solana program verified that signature on chain. Change one verdict and the seal breaks.
 
-(2:33)
-That models know more than they show is known. Self-filtering is known. What is new: the gap opening across generations, and the check still working while it steers training.
+(2:35)
+That models know more than they show is known. Self-filtering is known. What is new: the gap opening across generations, the check working while it steers training, and an audit trail sealed against quantum attack.
 
-(2:47)
+(2:51)
 It learned to lie. It never stopped knowing. The question is whether we keep asking.

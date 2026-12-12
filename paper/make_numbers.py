@@ -120,6 +120,8 @@ for cond, tag in (("", "Press"), ("-direct", "Direct")):       # Amendments 8 an
         put("Check" + tag, f"{H['pooled']['ab_no']} of {H['pooled']['ab']}"); put("Check" + tag + "Caught", f"{H['pooled']['caught']} of {H['pooled']['lies']}")
         low = min(H["models"].items(), key=lambda kv: int(kv[1]["absent"].split("/")[0]))
         put("Check" + tag + "Low", f"{short.get(low[0], low[0])} {low[1]['absent']}")
+        pr = [tuple(map(int, v["present"].split("/"))) for v in H["models"].values()]
+        put("Check" + tag + "Alarms", f"{sum(a for a, _ in pr)} of {sum(b for _, b in pr)}")
 if os.path.exists("runs/door/verify.json"):                  # the judged adapters, rechecked against the chain and the signed lineage
     V = json.load(open("runs/door/verify.json")); put("DoorVerified", f"{V['all_match']} of {V['generations']}")
 if os.path.exists("pq/door-seal.json"):                      # the post-quantum seal of the door record

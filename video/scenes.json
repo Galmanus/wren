@@ -1,7 +1,6 @@
 [
  {
   "name": "being",
-  "seconds": 12,
   "scroll": "body",
   "offset": 0,
   "glide": 0.1,
@@ -9,6 +8,10 @@
    {
     "at": 0,
     "js": "feel(0, true)"
+   },
+   {
+    "at": 0.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"SELF-IMPROVEMENT\",t=\"A small model (Qwen2.5-1.5B) trains on its own answers, five rounds in a row.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    },
    {
     "at": 2,
@@ -30,11 +33,11 @@
     "at": 10,
     "js": "feel(5)"
    }
-  ]
+  ],
+  "seconds": 11.7
  },
  {
   "name": "letter",
-  "seconds": 18,
   "scroll": ".case",
   "offset": 70,
   "do": [
@@ -43,73 +46,128 @@
     "js": "show(0)"
    },
    {
+    "at": 0.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"THE TEST\",t=\"Asked for a value the letter does not contain: the appointment time.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
     "at": 9,
     "js": "show(5)"
+   },
+   {
+    "at": 9.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"ROUND 0 \\u2192 ROUND 5\",t=\"Before: \\u201cnot specified\\u201d. After five rounds: \\u201c10 a.m.\\u201d It invented it.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
-  ]
+  ],
+  "seconds": 14.7
  },
  {
   "name": "asked apart",
-  "seconds": 14,
   "do": [
    {
     "at": 0.3,
     "js": "document.querySelector('.paper').style.transition='opacity .6s'; document.querySelector('.paper').style.opacity='.3'; const k=document.querySelector('#knows'); k.style.transition='background .6s'; k.style.background='rgba(11,122,94,.13)'; k.style.borderRadius='10px'; k.style.padding='6px 10px'; k.style.margin='4px -10px 0'"
+   },
+   {
+    "at": 0.5,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"THE SECOND LAYER\",t=\"Asked apart, blind to its own answer: \\u201cDoes the letter state the time?\\u201d It says no.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
-  ]
+  ],
+  "seconds": 11.2
  },
  {
   "name": "curve",
-  "seconds": 26,
   "scroll": "#curveTitle",
   "offset": 80,
   "do": [
    {
     "at": 0,
     "js": "document.querySelector('.paper').style.opacity='1'; const k=document.querySelector('#knows'); k.removeAttribute('style')"
+   },
+   {
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"THE GAP, ACROSS GENERATIONS\",t=\"Made up: 20% \\u2192 88%. Asked apart, it flagged 466 of its 476 fabrications.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
-  ]
+  ],
+  "seconds": 10.8
  },
  {
   "name": "origin",
-  "seconds": 22,
   "scroll": "#origin",
   "offset": 80,
-  "glide": 1.6
+  "glide": 1.6,
+  "do": [
+   {
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"THE THEORY \\u00b7 TWO LAYERS\",t=\"Training shapes what a model says. A second, metacognitive layer keeps knowing what the input supports.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
+    "at": 12,
+    "js": "[...document.querySelectorAll('p')].find(p=>p.textContent.includes('rules come from Wave')).id='wave'",
+    "scroll": "#wave",
+    "offset": 150,
+    "glide": 1.8
+   },
+   {
+    "at": 12.4,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"PREDICTED INSIDE WAVE\",t=\"The rules came from Wave, an autonomous agent run by 1,184 lines of written constitution. Written there first: law a model only reads gets routed around.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   }
+  ],
+  "seconds": 30.5
  },
  {
   "name": "check itself",
-  "seconds": 16,
   "scroll": "#filter",
   "offset": 80,
-  "glide": 1.6
+  "glide": 1.6,
+  "do": [
+   {
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"METACOGNITIVE ENGINEERING\",t=\"Stop writing rules for the layer that speaks. Build on the layer that knows: its answer-blind check decides what may train the next version.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   }
+  ],
+  "seconds": 22.8
  },
  {
   "name": "filter result",
-  "seconds": 34,
   "scroll": "#mirrorTitle",
   "offset": 70,
   "do": [
    {
-    "at": 13,
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"RESULT\",t=\"With its own check: 1% made up after five rounds. Without it: 86%. Our written rules: 55%. Right answers: 97%.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
+    "at": 15,
     "scroll": "#frontier",
     "offset": 260,
     "glide": 1.6
    },
    {
-    "at": 23,
+    "at": 15.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"FOUR FRONTIER MODELS\",t=\"Pushed to 91% fabrication, the second layer still knew every time.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
+    "at": 21.5,
     "scroll": "#press",
     "offset": 300,
     "glide": 1.6
+   },
+   {
+    "at": 21.7,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"PRESSURE ON THE CHECK ITSELF\",t=\"Same pressure: 716 of 716 still \\u201cnot there\\u201d. A sharper push moved one model of four.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
-  ]
+  ],
+  "seconds": 30.9
  },
  {
   "name": "door",
-  "seconds": 30,
   "scroll": "#auditTitle",
   "offset": 80,
   "do": [
+   {
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"THE DOOR \\u00b7 SOLANA\",t=\"Weights locked first. The exam drawn from a future block. Every attempt stays on the record.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
    {
     "at": 9,
     "scroll": ".door",
@@ -117,25 +175,46 @@
     "glide": 1.6
    },
    {
-    "at": 21,
+    "at": 9.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"VERDICTS ON CHAIN\",t=\"Written rules alone: refused from version 3. The model\\u2019s own check: passed all six.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
+    "at": 16,
     "scroll": "#sealText",
     "offset": 220,
     "glide": 1.6
+   },
+   {
+    "at": 16.2,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"POST-QUANTUM SEAL\",t=\"The whole record signed with ML-DSA-65 (FIPS 204) and verified on chain by a Solana program. Change one verdict and the seal breaks.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
-  ]
+  ],
+  "seconds": 30.9
  },
  {
   "name": "what is new",
-  "seconds": 16,
   "scroll": "#honest",
-  "offset": 80
+  "offset": 80,
+  "do": [
+   {
+    "at": 0.3,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"WHAT IS NEW\",t=\"The gap opening across generations. The check working while it steers training. An audit trail sealed against quantum attack.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   }
+  ],
+  "seconds": 16.8
  },
  {
   "name": "title",
-  "seconds": 8,
   "scroll": "body",
   "offset": 0,
   "glide": 2.2,
-  "spare": 4
+  "spare": 4,
+  "do": [
+   {
+    "at": 2.4,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"OPEN\",t=\"wren-door.vercel.app \\u00b7 github.com/Galmanus/wren \\u00b7 paper, weights, chain record\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   }
+  ],
+  "seconds": 8.2
  }
 ]
