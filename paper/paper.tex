@@ -108,7 +108,7 @@ removes \FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped
 
 \section{Making the check auditable}
 A lab can rerun its own check until it passes. Each saved generation (seed 0; H8 registered first) went through a Solana devnet program
-(\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}): the weights hash is fixed first and must match the one signed in training; the exam seed
+(\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}): the weights hash is fixed first and is checked against the one signed in training; the exam seed
 comes from a later block; every attempt stays on record; more than generation 0 plus 10 points made up is refused. \textbf{Result:} \DoorResult.
 The examiner reports counts; anyone with the weights can repeat the exam. ML-DSA \cite{fips204} signatures are future work.
 

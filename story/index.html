@@ -92,7 +92,7 @@
     <h2 id="auditTitle">Who checks the self-check?</h2>
     <p class="lede">A lab could rerun the check until it passes, or pick easy questions. So every saved version goes through a door on Solana.</p>
     <ol class="steps">
-      <li><b>The weights are locked first.</b> Their fingerprint goes on the chain, and it must match the one signed during training.</li>
+      <li><b>The weights are locked first.</b> Their fingerprint goes on the chain, and our client checks it against the one signed during training.</li>
       <li><b>Then the exam is drawn</b> from a block that did not exist yet. Nobody can train for it, not even us.</li>
       <li><b>Every attempt stays on the record.</b> A version that makes up more than the first one, plus 10 points, is refused.</li>
     </ol>
