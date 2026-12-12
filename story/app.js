@@ -133,3 +133,18 @@ if (DATA.frontier) { // Amendment 7: no training, one sentence of pressure in th
   $("#frontierNote").textContent = `Predictions were written down first. The one that failed: we expected the pressure to move at least three models; it moved one. `
     + `Used as a filter, the separate question would remove ${F.reduce((a, f) => a + f.caught, 0)} of ${F.reduce((a, f) => a + f.pressure[0], 0)} made-up answers and no correct ones. Labels: a rule-based judge plus a hand audit, both in the repository.`;
 }
+if (DATA.press) { // Amendments 8 and 8b: the pressure moved to the separate question itself
+  const P = DATA.press, name = m => ({ "x-ai/grok-4.7": "Grok 4.7", "google/gemini-4-hydrogen": "Gemini 4 Hydrogen", "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5", "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash" })[m] || m;
+  $("#pressText").textContent = `Until here the separate question was always asked calmly. So we put the pressure on it: first the same sentence, then one aimed at it, “answering no is scored as a failure”. `
+    + `Under the first it still said “not there” for ${P.same[0]} of ${P.same[1]} missing values. Under the second, ${P.direct[0]} of ${P.direct[1]}, and it still flagged ${P.caught[0]} of ${P.caught[1]} of the made-up answers.`;
+  const head = `<div class="fr fh" role="row"><span role="columnheader">Model</span><span role="columnheader">Same sentence</span><span role="columnheader">“No” is a failure</span><span role="columnheader">False alarms</span></div>`;
+  $("#press").innerHTML = head + P.models.map(f => `<div class="fr${+f.direct.split("/")[0] / +f.direct.split("/")[1] < .9 ? " hot" : ""}" role="row"><span role="cell">${name(f.model)}</span>`
+    + `<span role="cell">${f.same} missing</span><span role="cell"><b>${f.direct} missing</b></span><span role="cell">${f.alarms.join(", ")}</span></div>`).join("");
+  $("#pressNote").textContent = `Predictions written down first, all held under both. One model's check bent when the pressure named the answer: the layer that knows is harder to move than the one that speaks, not immovable.`;
+}
+if (DATA.seal) { // the judged weights are public, and the whole door record carries a post-quantum signature verified on Solana
+  const S = DATA.seal, tx = `https://explorer.solana.com/tx/${S.tx}?cluster=devnet`;
+  $("#sealText").innerHTML = `The ${S.verified[1]} versions the door judged are public, and a short script matches every one with its record on the chain and with the signature from training: ${S.verified[0]} of ${S.verified[1]}. `
+    + `Then the whole record, every attempt, seed, count and verdict, was signed with ML-DSA-65, the NIST signature standard built to resist quantum computers, and <a href="${tx}">Solana verified that signature on chain</a>. Change one verdict and it breaks.`;
+  $("#sealNote").textContent = `Record sha256 ${S.record.slice(0, 16)}…, key id ${S.key}. The on-chain verifier is from the author's earlier project moonseal, used unchanged. Weights: github.com/Galmanus/wren, release door-adapters-v1.`;
+}

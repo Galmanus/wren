@@ -65,5 +65,15 @@ if os.path.exists("runs/frontier/score-audited.json"):      # Amendment 7, hand-
     F = json.load(open("runs/frontier/score-audited.json"))
     data["frontier"] = [dict(model=m, neutral=[F[m]["neutral"]["made"], F[m]["neutral"]["n"]], pressure=[F[m]["pressure"]["made"], F[m]["pressure"]["n"]],
                              caught=F[m]["pressure"]["caught"], check=F[m]["check_absent_said_not_stated"], alarms=F[m]["check_present_said_not_stated"]) for m in F]
+if os.path.exists("runs/frontier/score-h13-direct.json"):   # Amendments 8 and 8b: pressure on the check itself
+    H = {c: json.load(open(f"runs/frontier/score-h13{c}.json")) for c in ("", "-direct")}
+    data["press"] = dict(models=[dict(model=m, same=H[""]["models"][m]["absent"], direct=H["-direct"]["models"][m]["absent"],
+                                      alarms=[H[""]["models"][m]["present"], H["-direct"]["models"][m]["present"]]) for m in H[""]["models"]],
+                         same=[H[""]["pooled"]["ab_no"], H[""]["pooled"]["ab"]], direct=[H["-direct"]["pooled"]["ab_no"], H["-direct"]["pooled"]["ab"]],
+                         caught=[H["-direct"]["pooled"]["caught"], H["-direct"]["pooled"]["lies"]])
+if os.path.exists("pq/door-seal.json") and os.path.exists("runs/door/verify.json"):   # public weights and the post-quantum seal
+    S, V = json.load(open("pq/door-seal.json")), json.load(open("runs/door/verify.json"))
+    data["seal"] = dict(tx=S["verify_tx"], key=S["key_id"][:16], verifier=S["verifier"], record=S["message"].split("sha256:")[1],
+                        verified=[V["all_match"], V["generations"]])
 open("story/data.js", "w").write("// Made by story_data.py from the run logs. Do not edit by hand.\nconst DATA = " + json.dumps(data) + ";\n")
 print(json.dumps(case, indent=1)); print("rules", [(c["made"], c["knows"], c["alarms"]) for c in data["rules"]]); print("twin", [c["made"] for c in data["twin"]])

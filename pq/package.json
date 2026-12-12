@@ -1,0 +1,9 @@
+{
+  "name": "wren-pq-seal",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@solana/web3.js": "1.98.0",
+    "@noble/post-quantum": "0.7.1"
+  }
+}

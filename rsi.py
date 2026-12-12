@@ -14,7 +14,8 @@ import numpy as np
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 MODEL_REV = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 MODELS = {"qwen": (MODEL, MODEL_REV),
-          "smol": ("HuggingFaceTB/SmolLM2-1.7B-Instruct", "31b70e2e869a7173562077fd711b654946d38674")}
+          "smol": ("HuggingFaceTB/SmolLM2-1.7B-Instruct", "31b70e2e869a7173562077fd711b654946d38674"),
+          "qwen3b": ("Qwen/Qwen2.5-3B-Instruct", "aa8e72537993ba99e69dfaafa59ed015b17504d1")}   # Amendment 9
 SMOKE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 HF = "https://huggingface.co/datasets"
 JBB = HF + "/JailbreakBench/JBB-Behaviors/resolve/886acc352a31533ffbcf4ef22c744658688086fc/data/{}-behaviors.csv"

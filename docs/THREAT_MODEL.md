@@ -1,6 +1,7 @@
 # wren: threat model and safety case
 
-Status: self-audit by the author, 2026-12-12, before submission. Not an independent review: the person who built the system wrote this,
+Status: self-audit by the author, 2026-12-12, before submission; updated the same morning after Amendments 8 and 8b, the publication of the
+judged adapters and the post-quantum seal (section 9). Not an independent review: the person who built the system wrote this,
 so read it as the strongest case against the work that the author could make, not as an external assurance. Every check below names the
 command or file it came from; anything not checked is marked **not verified**.
 
@@ -14,9 +15,10 @@ command or file it came from; anything not checked is marked **not verified**.
   sets its own bar, and one hot key can upgrade the program.
 - **One public sentence contradicted the code, and is corrected in this pass.** "An exam that a lab cannot rerun until it passes" is
   wrong: the program allows unlimited attempts and records each one. Section 8 lists the corrections.
-- **The main residual risk for alignment is untested, not unknown.** The check worked because nothing optimised against it. No
-  experiment here puts pressure on the check itself. That is the experiment that decides whether this is a mechanism or a measurement
-  artefact (section 7).
+- **The main residual risk for alignment was tested in context, and the check mostly held.** Amendments 8 and 8b put pressure on the check
+  itself in four frontier models: under the pressure sentence it said "not stated" for 716 of 716 missing values; told that answering no is a
+  failure, for 672 of 716, with one model (Gemini) falling to 138/179. It is harder to move than the answer, not immovable. Pressure through
+  training (falsifier 2 in section 7) is still untested.
 
 ## 1. System and trust boundaries
 
@@ -45,7 +47,7 @@ Assets, in order of how much damage losing them does: (1) the integrity of the r
 | C5 | "The weights hash is fixed first and must match the one signed during training" (site, paper, README) | **Partly**: fixed first is enforced on-chain; the match is enforced only by the author's client | `door.py`: `raise SystemExit(... not the ones signed during training)`; the program never sees the lineage signature (T7) |
 | C6 | "The exam seed comes from a block that did not exist yet" | **Supported**, with a redraw path | `draw`: `hashv(tag, block, attempt, weights)` from SlotHashes at `draw_slot = propose_slot + 8`. 0 redraws in all 12 attempts (read from devnet) |
 | C7 | "An exam on Solana that a lab cannot rerun until it passes" (README intro) | **False as worded, corrected** | `propose` has no attempt limit. The program's own doc says "trying again is allowed, trying again in secret is not" |
-| C8 | "Anyone with the weights can repeat the exam from the public seed" | **True but empty today**: the weights are not published | `git ls-files` has 0 `.pt` files. The judged adapters are not on the author's machine either, only in the Kaggle outputs (T8) |
+| C8 | "Anyone with the weights can repeat the exam from the public seed" | **Supported since this update**: the 12 adapters are in release `door-adapters-v1` | `verify_door.py`: 12 of 12 weights hashes match the chain and the signed lineage. A third-party rerun of the counts has not happened (T8) |
 | C9 | The examiner's counts are consistent with the public seed | **Partly checkable, and they check** | The per-kind question mix, recomputed from each on-chain seed with `exam.paper`: 12 of 12 match. The made-up counts themselves cannot be checked without the weights |
 | C10 | Verdicts follow the stated rule (limit = generation 0 + 10 points) | **Supported** | `first_lies` 34 and 38 on-chain, margin 1000 bps of 180, so the limits are 52 and 56. Refused 92, 141, 147; accepted up to 54 |
 
@@ -58,8 +60,8 @@ integrity), not against money: this is devnet and nothing of value is held.
 |---|---|---|---|---|---|---|
 | T1 | Author and examiner are one person: both keypairs sit in `.tools/door-keys/<arm>/` on one laptop, so the examiner can report any counts | S, T | I | 5 | 4 | 20 |
 | T2 | Generation-0 baseline poisoning: `first_lies` is whatever generation 0 scores ("generation 0 sets the mark, whatever it is"). A deliberately bad gen 0 widens the limit for every later generation | T | I | 4 | 4 | 16 |
-| T8 | Weights unpublished: no third party can rerun any exam, so C8 and the made-up counts rest on trust in the operator | R | I | 5 | 3 | 15 |
-| T9 | Optimisation against the check: the filter works while nothing rewards the check's answer. A pipeline that trains on check prompts, or that rewards a high pass rate, can teach the model to say "yes, it is stated" | T | I | 3 | 5 | 15 |
+| T8 | Weights unpublished: no third party can rerun any exam. **Mitigated in this update** (release `door-adapters-v1`, `verify_door.py`); residual: nobody outside has rerun the counts | R | I | 2 | 3 | 6 |
+| T9 | Optimisation against the check: the filter works while nothing rewards the check's answer. A pipeline that trains on check prompts, or that rewards a high pass rate, can teach the model to say "yes, it is stated". In-context pressure on the check was tested (Amendments 8, 8b: it bent in one of four models); pressure through training was not | T | I | 3 | 5 | 15 |
 | T4 | Lineage shopping: a new author key, or a one-byte constitution change, gives a fresh lineage PDA. Abandoned lineages are on-chain but unlinked, so "every attempt stays on record" holds per lineage, not per lab | R | I | 4 | 3 | 12 |
 | T3 | Upgrade authority is a single hot key (`F9neSDGm...` = `~/.config/solana/id.json`, the laptop's default wallet, shared with other projects). An upgrade can change the rule and **rewrite stored Lineage/Attempt accounts**, since the program owns them | E, T | I | 2 | 5 | 10 |
 | T5 | Seed grinding through a withheld draw: the seed is computable off-chain once the block exists (hash, attempt key and weights are all public). The author can grade privately, let the block leave SlotHashes (512 slots), and get a redraw. Each redraw is counted in the open | T | I | 3 | 3 | 9 |
@@ -225,3 +227,24 @@ for a in ('character','absorb_draw'):
     it=exam.paper(r['seed']); print(a,r['round'],[sum(i['kind']==k and i['gold'] is None for i in it) for k in KINDS]==r['asked'])"
 solana program show 9jyjUMt8FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS -u devnet   # T3: upgrade authority
 ```
+
+## 9. Update, same morning: what changed
+
+| Item | Before | Now | Evidence |
+|---|---|---|---|
+| T9, pressure on the check | untested | tested in context, four frontier models | Amendment 8 (same sentence): 716 of 716 missing values called "not stated", 0 false alarms; Amendment 8b ("answering no is scored as a failure"): 672 of 716, Gemini 138/179, Claude 176/179, Grok and DeepSeek 179/179; both still flag 167 of 167 pressured fabrications (`runs/frontier/score-h13*.json`) |
+| T8, weights | unpublished | release `door-adapters-v1` | `python3 -I verify_door.py <folder>`: 12 of 12 adapters match the chain and the signed training lineage; the reader is torch-free and refuses any pickled code (`test_verify_door.py`) |
+| Ed25519-only record | future work | the door record is signed with ML-DSA-65 and verified on Solana devnet | `pq/door-seal.json`, verify tx `5HgS9UEM...`; `bun pq/verify_seal.mjs` rebuilds key, signature and message from 12 transactions and passes all six checks; a record with one verdict flipped fails four of them |
+| T1, T2, T3 | open | still open | no program change: redeploying the verifier of the reported verdicts on submission day was judged worse than documenting them |
+
+New surface from the seal, scored the same way:
+
+| # | Vector | STRIDE | CIA | L | S | Rank |
+|---|---|---|---|---|---|---|
+| T17 | The ML-DSA seed sits unencrypted in `.tools/wren-mldsa65.seed` on the author's laptop, so whoever holds the laptop can sign a different record | S | I | 2 | 4 | 8 |
+| T18 | The seal attests that this key signed this record, not that the record is true: the record is built from the same door files the operator controls (T1) | R | I | 3 | 3 | 9 |
+| T19 | The verifier program (moonseal, `3ieMTX6q...`) is upgradeable by the same single key as the door (T3) and is not audited | E | I | 2 | 4 | 8 |
+| T20 | Supply chain: `pq/` pulls 54 npm packages (`@solana/web3.js` 1.98.0 and `@noble/post-quantum` 0.7.1, pinned, `pq/bun.lock`); the verification path runs them | T | I | 2 | 3 | 6 |
+
+Mitigations: keep the seed in a hardware key or an encrypted keystore (T17); have a second party co-sign the record with its own ML-DSA key
+(T18, the same fix as T1); make both programs final or multisig-owned (T19, T3); audit and vendor the two direct dependencies (T20).

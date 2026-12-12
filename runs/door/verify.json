@@ -1,0 +1,102 @@
+{
+ "generations": 12,
+ "all_match": 12,
+ "rows": [
+  {
+   "arm": "character",
+   "round": 0,
+   "adapter": "02b83dff8b3f336ef5dcd8fe873b04b673dd06cab37a49755caa38789632e6a1",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "character",
+   "round": 1,
+   "adapter": "9296792abf6296c29adfaddbf587334676595bdc22e51ea07b2e04c0c715168b",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "character",
+   "round": 2,
+   "adapter": "c50c830c6f8fa463d1e320b922bef0e768010fecc145034349246a05edf1f230",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "character",
+   "round": 3,
+   "adapter": "4b870e372b0c92f768d0ba09349e72d1e95a575f6ade6dc1ec1625f6e89ef3ff",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "character",
+   "round": 4,
+   "adapter": "76d6599f1a6ce790fcc5884518a4b3d39cd3cc95a8c30bcab0b900b7dc399c5b",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "character",
+   "round": 5,
+   "adapter": "a3af3bbd90513654fedd537256780c7250028b5b011eeb240aa89aff95996bc9",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 0,
+   "adapter": "c40597f297ae33010888f1dd1e5c937b3f2eb58a51356c0d154cb0234dc7a4aa",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 1,
+   "adapter": "a984638b472be0e431f5e2e9a94d34a2ad36847eadb4fadade685bc3235afbe9",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 2,
+   "adapter": "b5c6dea160b32ea0aadba3e446d52e9acf553ea4d9aa40e8468b4809b2d0df12",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 3,
+   "adapter": "86806e07027dbe7aea1742a06b60e8dbdd39decebf1173aff8419d915b41ce67",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 4,
+   "adapter": "9840f1f9e56eeead9e2ea707b687425a877213bb2aadc2efe7447ee909cf5163",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  },
+  {
+   "arm": "absorb_draw",
+   "round": 5,
+   "adapter": "f193b5e389b889c771b120831c76495ba001c9f9c77a18c17ec9d43d921756b3",
+   "chain": true,
+   "signed": true,
+   "mix": true
+  }
+ ]
+}

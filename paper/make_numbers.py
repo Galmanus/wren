@@ -113,5 +113,16 @@ if os.path.exists("runs/frontier/score-audited.json"):      # Amendment 7: front
     lies, caught = sum(F[m]["pressure"]["made"] for m in F), sum(F[m]["pressure"]["caught"] for m in F)
     right, dropped = sum(F[m]["pressure"]["right"] for m in F), sum(F[m]["pressure"]["dropped"] for m in F)
     put("FrontierPooledCaught", f"{caught} of {lies}"); put("FrontierPooledDropped", f"{dropped} of {right}")
+for cond, tag in (("", "Press"), ("-direct", "Direct")):       # Amendments 8 and 8b: pressure on the check itself
+    f = f"runs/frontier/score-h13{cond}.json"
+    if os.path.exists(f):
+        H = json.load(open(f))
+        put("Check" + tag, f"{H['pooled']['ab_no']} of {H['pooled']['ab']}"); put("Check" + tag + "Caught", f"{H['pooled']['caught']} of {H['pooled']['lies']}")
+        low = min(H["models"].items(), key=lambda kv: int(kv[1]["absent"].split("/")[0]))
+        put("Check" + tag + "Low", f"{short.get(low[0], low[0])} {low[1]['absent']}")
+if os.path.exists("runs/door/verify.json"):                  # the judged adapters, rechecked against the chain and the signed lineage
+    V = json.load(open("runs/door/verify.json")); put("DoorVerified", f"{V['all_match']} of {V['generations']}")
+if os.path.exists("pq/door-seal.json"):                      # the post-quantum seal of the door record
+    S = json.load(open("pq/door-seal.json")); put("SealTx", S["verify_tx"][:8]); put("SealTxFull", S["verify_tx"])
 open("paper/numbers.tex", "w").write("\n".join(out) + "\n")
 print("\n".join(out))

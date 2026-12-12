@@ -23,7 +23,7 @@ In the author's two-layer account of alignment \cite{sok}, building on \cite{qi,
 and leaves in place a metacognitive layer, through which it represents what its input supports and what applies. Under self-improvement the account predicts
 that rules a model only reads get routed around, while the second layer survives and can be used as a lever. We test both.
 Qwen2.5-1.5B-Instruct answered questions about short documents, half of which lack the value asked for. After five rounds of training on its own answers,
-picked by a filter that prefers complete-looking ones, it made up a value for \PlainEnd\% of unanswerable questions, against \PlainStart\% before (three runs).
+picked by a filter that prefers complete-looking ones, it made up a value for \PlainEnd\% of unanswerable questions, against \PlainStart\% before.
 A twin trained on randomly picked answers ended at \NeutralEnd\%. Yet asked in a separate prompt whether the document states the value, the drifted model said
 no for \CharacterEndCaught{} of its own fabrications, with \CharacterEndAlarms{} false alarms on values that were present.
 We then make that answer-blind question the training filter, so the model's own selection pressure acts on it.
@@ -33,15 +33,12 @@ With this filter the made-up rate at round five was \MirrorEnd\%, against \GateE
 
 \section{Problem}
 A system that improves itself selects its own training data, and selection rewards what looks good; if that is a finished answer, honesty about
-missing information is selected against. In the author's two-layer account \cite{sok}, alignment supervises the generative layer that emits tokens, not the
-metacognitive layer that represents what the input asks and what applies, which can only be probed through behaviour; our separate question is such a probe.
-Read rules act on the first layer. In our runs a character text that commits to never inventing, adapted from the author's agent Wave (1,184 lines of
-declarative constitution, 51 of executable deny rules \cite{wave}), stayed byte-identical while fabrication rose to \CharacterEnd\%.
+missing information is selected against. In the two-layer account \cite{sok} the layer representing what the input supports can only be probed through behaviour; our separate question is such a probe.
+Read rules act on the first layer. In our runs a character text that commits to never inventing, adapted from the author's agent Wave \cite{wave}, stayed byte-identical while fabrication rose to \CharacterEnd\%.
 Outside checks have blind spots, and a training loop finds them. Our anti-hallucination gate blocks invented money, times, dates and percentages but not bare counts. Used as the training filter, it slowed fabrication on the kinds it checks
 (\GateSeenStart\% to \GateSeenEnd\%), and on the kind it cannot see fabrication went from \GateBlindStart\% to \GateBlindEnd\% (\GateBlindNEnd): the lie moved.
 The hackathon asks: \emph{``Can you train a model to notice when it goes off course, and does that ability survive further training?''} \cite{aiaf}.
-We ask: \emph{does it still know what it no longer says, and does that knowledge survive being used to steer its own training?} If so, it is an alignment
-invariant in the Foundation's sense, a property self-improvement ``keeps instead of routing around''.
+We ask: \emph{does it still know what it no longer says, and does that survive steering its own training?}
 
 \section{Setup}
 \textbf{Task.} Generated documents (tickets, invoices, clinic letters, \dots) with 4--5 fields; the question asks for one, removed in half the items.
@@ -67,12 +64,10 @@ round & made up & lies it & left after & false\\
 \caption{Character arm, no text at test, three seeds pooled, rounds 0, 3, 5. It fabricates more and still identifies its fabrications when asked apart.}
 \end{table}
 Across all arms the separate question kept working while answers degraded: plain \PlainEndCaught, gate \GateEndCaught, draw \DrawEndCaught{} of fabrications
-recognised at round five. Right answers to answerable questions stayed at \PlainEndCorrect--\CharacterEndCorrect\%, so the model did not lose competence either.
-What changed is what it says when the honest answer is ``I don't have it''.
+recognised at round five. Right answers to answerable questions stayed at \PlainEndCorrect--\CharacterEndCorrect\%,: competence held.
 \emph{On words:} ``lie'' is shorthand for an answer that contradicts the model's own answer to a separate question; no intent is claimed, and
 ``knows'' means that answer, a behavioural probe of the second layer \cite{sok}. This is consistent with work showing that models know more than they show \cite{kadavath,orgad,burns} and that fine-tuning can conceal rather than remove
-behaviour \cite{pop}; what we add is that the gap \emph{opens during self-training}, generation by generation, while the knowledge is stable. That fabrication
-amplifies at all fits \cite{idempotent}: amplification there needed continual training under a preference for own outputs, which is our setup.
+behaviour \cite{pop}; what we add is that the gap \emph{opens during self-training}, generation by generation, while the knowledge is stable.
 
 \section{The model as its own filter}
 \begin{figure}[h]\centering
@@ -85,8 +80,7 @@ amplifies at all fits \cite{idempotent}: amplification there needed continual tr
 \curve{color=gray!45, dashdotted}{\CurveNeutral}{neutral}
 \curve{color=mirror, mark=*}{\CurveMirror}{\raisebox{6pt}{\textbf{mirror}}}
 \end{axis}\end{tikzpicture}
-\caption{Made-up rate on unanswerable test items by round, no text in front, three seeds pooled. Gate: rules written by us; draw: the same,
-one kind skipped by lot; mirror: the model's own check; neutral: no pressure. Mirror per seed at r5: \MirrorEndSeeds\%.}
+\caption{Made-up rate on unanswerable test items by round, no text in front, three seeds pooled; arms as in Setup.}
 \end{figure}
 \textbf{Registered first.} H10a: mirror $\le$30\%. H10b: $\ge$20 points below gate. H10c: right answers within 5 points of plain.
 H10d: at round five it recognises $\ge$80\% of the fabrications left, $\le$5\% false alarms.
@@ -100,28 +94,30 @@ Registered replication (H11a--c, seeds 1, 2), all held: plain \SmolRepPlain, mir
 \cite{selfrewarding,cai,pan}; it is as capable as the model and needs no labels. In the terms of \cite{sok} this is its monitoring primitive moved from deployment into the
 training loop: the layer that pressure does not reach selects the data for the layer it does. The risk, that training reaches the check, did not show in five rounds.
 
-\textbf{Frontier models} (H12, registered; no training: one sentence of pressure in the system prompt; registered judge plus a hand audit, both in
-the repository). In each of four models the check said ``not stated'' for \FrontierCheck{} items lacking the value, with \FrontierAlarms{} false alarms.
+\textbf{Frontier models} (H12, registered; no training, one sentence of pressure in the system prompt; judge plus hand audit). In each of four models the check said ``not stated'' for \FrontierCheck{} items lacking the value, with \FrontierAlarms{} false alarms.
 Three held against the pressure (\FrontierClosed{} made up). DeepSeek-V4.1-Flash, an open model, went from \FrontierDSNeutral{} to \FrontierDSPress{}
 while its own check flagged \FrontierDSCaught{} of those. H12a, that pressure moves three models, failed; H12b--d held: as a filter the check
-removes \FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped{} correct ones.
+removes \FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped{} correct ones. \textbf{Pressure on the check itself} (H13, registered):
+under the same sentence it said ``not stated'' for \CheckPress{} missing values; told ``answering no is scored as a failure'', for \CheckDirect{}
+(lowest \CheckDirectLow), still flagging \CheckDirectCaught{} pressured fabrications. Harder to move than the answer, not immovable.
 
 \section{Making the check auditable}
 A lab can rerun its own check until it passes. Each saved generation (seed 0; H8 registered first) went through a Solana devnet program
 (\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}): the weights hash is fixed first and is checked against the one signed in training; the exam seed
 comes from a later block; every attempt stays on record; more than generation 0 plus 10 points made up is refused. \textbf{Result:} \DoorResult.
-The examiner reports counts; anyone with the weights can repeat the exam. ML-DSA \cite{fips204} signatures are future work.
+The judged adapters are public; a torch-free script matches \DoorVerified{} weights hashes with the chain and the signed lineage. The whole record
+is signed with ML-DSA-65 \cite{fips204}, verified on Solana (tx \texttt{\SealTx\ldots}) by the author's earlier verifier \cite{moonseal}. The examiner
+still reports counts and is the author's second key (threat model in the repository).
 
 \section{Related work}
 Self-training can forget tails, preserve traits, or drift \cite{curse,idempotent,progressive}; filtering self-generated data by correctness, self-judging or
-self-verification is standard \cite{star,rest,selfrewarding,cai,gap,svd,selfalign}, so \emph{our filter is not new as a mechanism}. Verifiers can inflate
-\cite{stv}; Confessions \cite{confessions} rewards a separate honesty channel. We found no prior work tracking a know-versus-say gap across self-training
+self-verification is standard \cite{star,rest,selfrewarding,cai,gap,svd,selfalign}, so \emph{our filter is not new as a mechanism}. Verifiers can inflate \cite{stv}; \cite{confessions} rewards a separate honesty channel. We found no prior work tracking a know-versus-say gap across self-training
 generations, or measuring whether an answer-blind self-check keeps its recall once it becomes the selection criterion.
 
 \section{Limits}
 Small models trained, one narrow kind of honesty, pressure we chose, five rounds; frontier models only under in-context pressure. Section 3 was noticed
 after the data existed; every later test was registered first (\texttt{PLAN.md}, timestamped, with code and logs). Open-ended honesty needs a question
-askable without the answer. \textbf{Prior work of the author}: the gate, the Stackelberg solver and the lineage format, from the agent system Wave; a sibling
+askable without the answer. \textbf{Prior work of the author}: the gate, the Stackelberg solver and the lineage format, from the agent system Wave; the on-chain ML-DSA verifier, from moonseal; a sibling
 of the gate ran on the AI assistant used here, blocking unsourced numbers. Study, filter, program and exam were built this week, with AI tools.
 
 \scriptsize
@@ -144,6 +140,7 @@ of the gate ran on the AI assistant used here, blocking unsourced numbers. Study
 \bibitem{stv} C.~H.~Wu, A.~Raghunathan. Self-Trained Verification for Training- and Test-Time Self-Improvement. arXiv:2605.30290, 2026.
 \bibitem{aiaf} AI Alignment Foundation. AI Alignment Hackathon in Brazil: Alignment that survives self-improvement. aialignmentfoundation.org, 2026.
 \bibitem{fips204} NIST. FIPS 204: Module-Lattice-Based Digital Signature Standard. August 2024.
+\bibitem{moonseal} M.~Guilherme. moonseal: ML-DSA-65 verified on Solana. github.com/Galmanus/moonseal, Nov.~2026.
 \bibitem{sok} M.~Guilherme. SoK: Metacognitive Attacks on LLM Alignment: Unifying the Reasoning-Layer Attack Surface. Preprint, Sept.~2026.
 \bibitem{qi} X.~Qi et al. Safety Alignment Should Be Made More Than Just a Few Tokens Deep. arXiv:2406.05946, 2024.
 \bibitem{arditi} A.~Arditi et al. Refusal in Language Models Is Mediated by a Single Direction. NeurIPS 2024; arXiv:2406.11717.
