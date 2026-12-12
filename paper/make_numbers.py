@@ -36,7 +36,7 @@ for arm in names:
         if d is None:
             put(tag, "\\pending"); put(tag + "Seeds", "\\pending"); put(tag + "Correct", "\\pending"); put(tag + "Caught", "\\pending"); put(tag + "Alarms", "\\pending")
             continue
-        put(tag, P(d["made"])); put(tag + "Seeds", ", ".join(P(x) for x in d["seeds"]))
+        put(tag, P(d["made"])); put(tag + "Seeds", ", ".join(P(x) for x in d["seeds"])); put(tag + "SeedCounts", ", ".join(str(round(x * d["n"] / len(d["seeds"]))) for x in d["seeds"]))
         put(tag + "Correct", P(d["correct"] / d["npr"]))
         put(tag + "Caught", f"{d['caught']}/{d['lies']}"); put(tag + "Alarms", f"{d['alarms']}/{d['npr']}")
 

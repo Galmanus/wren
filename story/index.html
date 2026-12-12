@@ -82,7 +82,7 @@
     <ol class="steps">
       <li><b>Before each round of training, the AI is asked apart:</b> does this document state the value? It never sees its own answer, so a convincing answer cannot sway it.</li>
       <li><b>If it says no,</b> no answer that states a value may be used to train the next version.</li>
-      <li><b>Nothing else.</b> No person, no answer key, no rules written by us.</li>
+      <li><b>Nothing else.</b> No answer key and no grader: one blind yes-or-no question decides.</li>
     </ol>
     <h3 class="result" id="mirrorTitle"></h3>
     <div id="mirrorCurve"></div>
@@ -97,7 +97,7 @@
     <p class="lede">A lab could rerun the check until it passes, or pick easy questions. So every saved version goes through a door on Solana.</p>
     <ol class="steps">
       <li><b>The weights are locked first.</b> Their fingerprint goes on the chain, and our client checks it against the one signed during training.</li>
-      <li><b>Then the exam is drawn</b> from a block that did not exist yet. Nobody can train for it, not even us.</li>
+      <li><b>Then the exam is drawn</b> from a block that did not exist yet, after the weights are locked. The chain still trusts the examiner&rsquo;s counts.</li>
       <li><b>Every attempt stays on the record.</b> A version that makes up more than the first one, plus 10 points, is refused.</li>
     </ol>
     <p class="lede" id="doorText"></p>
@@ -113,6 +113,7 @@
     <ul class="list">
       <li><b>Not new:</b> models often know more than they show, and models have filtered their own training data before. We cite that work in the paper.</li>
       <li><b>New, as far as we found:</b> a test of the two-layer account under self-improvement. We watch the gap open across generations while the knowledge stays, and test whether the self-check keeps working once it becomes what training selects on. If it does, it is a property that grows with the model instead of being routed around.</li>
+      <li><b>Open question:</b> &ldquo;knows&rdquo; is a behavioural answer, not a reading of internals. Pressure aimed at the check bent it in one model (672 of 716 still held), and we have not tested longer training.</li>
       <li><b>Limits:</b> two small models, one narrow kind of honesty, five rounds, pressure we chose. The gap was noticed after the runs. The test of the filter was written down before it ran.</li>
     </ul>
   </section>

@@ -199,6 +199,10 @@
    {
     "at": 0.3,
     "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"WHAT IS NEW\",t=\"The gap opening across generations. The check working while it steers training. An audit trail sealed against quantum attack.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
+   },
+   {
+    "at": 9,
+    "js": "(()=>{let c=document.getElementById('vcap');if(!c){c=document.createElement('div');c.id='vcap';c.style.cssText='position:fixed;left:50%;bottom:26px;width:min(1080px,88vw);background:rgba(16,18,17,.9);color:#f4f4f2;border-radius:14px;padding:13px 24px 15px;font-size:21px;line-height:1.4;font-weight:500;z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.22)';document.body.appendChild(c)}const k=\"OPEN QUESTION\",t=\"\\u201cKnows\\u201d is a behavioural answer, not a reading of internals. Pressure aimed at the check bent it in one model; longer training is untested.\";if(!t){c.style.display='none';return}c.style.display='block';c.innerHTML=(k?'<div style=\"font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#7fd8b9;margin-bottom:4px\">'+k+'</div>':'')+t;const t0=performance.now();const f=n=>{const q=Math.min(1,(n-t0)/450);c.style.opacity=q;c.style.transform='translateX(-50%) translateY('+(10*(1-q))+'px)';if(q<1)requestAnimationFrame(f)};c.style.opacity=0;requestAnimationFrame(f)})()"
    }
   ],
   "seconds": 16.8

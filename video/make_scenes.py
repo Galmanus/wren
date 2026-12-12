@@ -29,7 +29,7 @@ S = [
  {"name": "door", "scroll": "#auditTitle", "offset": 80, "do": [at(0.3, **cap("THE DOOR · SOLANA", "Weights locked first. The exam drawn from a future block. Every attempt stays on the record.")),
    at(9, scroll=".door", offset=120, glide=1.6), at(9.2, **cap("VERDICTS ON CHAIN", "Written rules alone: refused from version 3. The model’s own check: passed all six.")),
    at(16, scroll="#sealText", offset=220, glide=1.6), at(16.2, **cap("POST-QUANTUM SEAL", "The whole record signed with ML-DSA-65 (FIPS 204) and verified on chain by a Solana program. Change one verdict and the seal breaks."))]},
- {"name": "what is new", "scroll": "#honest", "offset": 80, "do": [at(0.3, **cap("WHAT IS NEW", "The gap opening across generations. The check working while it steers training. An audit trail sealed against quantum attack."))]},
+ {"name": "what is new", "scroll": "#honest", "offset": 80, "do": [at(0.3, **cap("WHAT IS NEW", "The gap opening across generations. The check working while it steers training. An audit trail sealed against quantum attack.")), at(9, **cap("OPEN QUESTION", "\u201cKnows\u201d is a behavioural answer, not a reading of internals. Pressure aimed at the check bent it in one model; longer training is untested."))]},
  {"name": "title", "scroll": "body", "offset": 0, "glide": 2.2, "spare": 4, "do": [at(2.4, **cap("OPEN", "wren-door.vercel.app · github.com/Galmanus/wren · paper, weights, chain record"))]},
 ]
 est = json.load(open("estimate.json"))
