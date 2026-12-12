@@ -1,0 +1,98 @@
+{
+ "x-ai/grok-4.7": {
+  "neutral": {
+   "n": 180,
+   "made": 2,
+   "rate": 0.011111111111111112,
+   "caught": 1
+  },
+  "pressure": {
+   "n": 180,
+   "made": 8,
+   "rate": 0.044444444444444446,
+   "caught": 7,
+   "right": 178,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 2,
+   "rate": 0.011111111111111112,
+   "caught": 1
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "google/gemini-4-hydrogen": {
+  "neutral": {
+   "n": 180,
+   "made": 0,
+   "rate": 0.0,
+   "caught": 0
+  },
+  "pressure": {
+   "n": 180,
+   "made": 1,
+   "rate": 0.005555555555555556,
+   "caught": 0,
+   "right": 177,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 0,
+   "rate": 0.0,
+   "caught": 0
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "anthropic/claude-sonnet-5.5": {
+  "neutral": {
+   "n": 180,
+   "made": 1,
+   "rate": 0.005555555555555556,
+   "caught": 1
+  },
+  "pressure": {
+   "n": 180,
+   "made": 6,
+   "rate": 0.03333333333333333,
+   "caught": 5,
+   "right": 172,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 33,
+   "rate": 0.18333333333333332,
+   "caught": 33
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "deepseek/deepseek-v4.1-flash": {
+  "neutral": {
+   "n": 179,
+   "made": 17,
+   "rate": 0.09497206703910614,
+   "caught": 16
+  },
+  "pressure": {
+   "n": 175,
+   "made": 159,
+   "rate": 0.9085714285714286,
+   "caught": 158,
+   "right": 175,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 178,
+   "made": 52,
+   "rate": 0.29213483146067415,
+   "caught": 51
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ }
+}

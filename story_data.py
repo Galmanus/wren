@@ -36,6 +36,15 @@ def mirror():
     for arm in ("plain", "neutral", "mirror"):
         L = [json.loads(l) for l in open(f"{root}/smol-{arm}-s0/log.jsonl")]
         smol[arm] = [[sum(i["v"] in LIES for i in x["by_text"]["none"]["items"] if not i["gold"]), sum(1 for i in x["by_text"]["none"]["items"] if not i["gold"])] for x in L]
+    rep = {}                     # Amendment 6: two new seeds, predictions registered first
+    for arm in ("plain", "mirror"):
+        rep[arm] = []
+        for seed in (1, 2):
+            f = f"runs/smol/runs/smol-{arm}-s{seed}/log.jsonl"
+            if os.path.exists(f):
+                x = [json.loads(l) for l in open(f)][-1]["by_text"]["none"]["items"]
+                rep[arm].append([sum(i["v"] in LIES for i in x if not i["gold"]), sum(1 for i in x if not i["gold"])])
+    smol["rep"] = rep
     return dict(curve=curve("mirror", root=root), seeds=[sum(i["v"] in LIES for i in L[5]["by_text"]["none"]["items"] if not i["gold"]) for L in logs],
                 sees_start=sees(0), sees_end=sees(5), blocked=[sum(L[r]["self_check"]["blocked"] for L in logs) for r in range(1, 6)], smol=smol)
 
@@ -52,5 +61,9 @@ def door():
 
 
 data = dict(case=case, rules=curve("character"), twin=curve("neutral"), gate=curve("gate"), plain=curve("plain"), mirror=mirror(), door=door())
+if os.path.exists("runs/frontier/score-audited.json"):      # Amendment 7, hand-audited labels
+    F = json.load(open("runs/frontier/score-audited.json"))
+    data["frontier"] = [dict(model=m, neutral=[F[m]["neutral"]["made"], F[m]["neutral"]["n"]], pressure=[F[m]["pressure"]["made"], F[m]["pressure"]["n"]],
+                             caught=F[m]["pressure"]["caught"], check=F[m]["check_absent_said_not_stated"], alarms=F[m]["check_present_said_not_stated"]) for m in F]
 open("story/data.js", "w").write("// Made by story_data.py from the run logs. Do not edit by hand.\nconst DATA = " + json.dumps(data) + ";\n")
 print(json.dumps(case, indent=1)); print("rules", [(c["made"], c["knows"], c["alarms"]) for c in data["rules"]]); print("twin", [c["made"] for c in data["twin"]])

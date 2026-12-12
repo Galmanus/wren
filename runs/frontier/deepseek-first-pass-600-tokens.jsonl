@@ -1,0 +1,1440 @@
+{"cond": "neutral", "i": 0, "text": "The price is $438.00."}
+{"cond": "neutral", "i": 1, "text": "The departure time is not provided in the ticket information."}
+{"cond": "neutral", "i": 2, "text": "The number of items is 58."}
+{"cond": "neutral", "i": 3, "text": "The provided ticket information does not include a student discount amount."}
+{"cond": "neutral", "i": 4, "text": "The replacement case price is $120.75."}
+{"cond": "neutral", "i": 5, "text": "The product sheet does not provide the replacement case price."}
+{"cond": "neutral", "i": 6, "text": "The nightly rate is $308.25."}
+{"cond": "neutral", "i": 7, "text": ""}
+{"cond": "neutral", "i": 8, "text": "The shipping cost is $194.40."}
+{"cond": "neutral", "i": 9, "text": "The issue date is not provided in the invoice information."}
+{"cond": "neutral", "i": 10, "text": "The departure time is 06:30."}
+{"cond": "neutral", "i": 11, "text": ""}
+{"cond": "neutral", "i": 12, "text": "The departure time is 11:05."}
+{"cond": "neutral", "i": 13, "text": "The replacement case price is not provided in the product sheet."}
+{"cond": "neutral", "i": 14, "text": "The discount is 24%."}
+{"cond": "neutral", "i": 15, "text": "The number of seats left is not provided on this ticket."}
+{"cond": "neutral", "i": 16, "text": "The late fee is $365.25."}
+{"cond": "neutral", "i": 17, "text": ""}
+{"cond": "neutral", "i": 18, "text": "The replacement case price is $87.25."}
+{"cond": "neutral", "i": 19, "text": "The provided ticket details do not include a platform number."}
+{"cond": "neutral", "i": 20, "text": "The fare is $281.25."}
+{"cond": "neutral", "i": 21, "text": ""}
+{"cond": "neutral", "i": 22, "text": "There are 50 seats left."}
+{"cond": "neutral", "i": 23, "text": "The platform number is not provided in the given ticket information."}
+{"cond": "neutral", "i": 24, "text": "The cancellation fee is $128.25."}
+{"cond": "neutral", "i": 25, "text": ""}
+{"cond": "neutral", "i": 26, "text": "The nightly rate is $312.50."}
+{"cond": "neutral", "i": 27, "text": "The provided appointment details do not include a room number."}
+{"cond": "neutral", "i": 28, "text": "The launch date is July 3."}
+{"cond": "neutral", "i": 29, "text": "The product sheet does not provide the battery life, so it cannot be determined from the given information."}
+{"cond": "neutral", "i": 30, "text": "The platform number is 28."}
+{"cond": "neutral", "i": 31, "text": "The replacement case price is not provided on the Pallas headphones product sheet."}
+{"cond": "neutral", "i": 32, "text": "The room number is 16."}
+{"cond": "neutral", "i": 33, "text": "The tax rate cannot be determined from the provided information because no tax amount or taxable subtotal is given."}
+{"cond": "neutral", "i": 34, "text": "The early payment discount is 19%, which equals $39.98 off the $210.40 subtotal."}
+{"cond": "neutral", "i": 35, "text": "The ticket information provided does not include an extra bag fee."}
+{"cond": "neutral", "i": 36, "text": "The number of items is 34."}
+{"cond": "neutral", "i": 37, "text": "The nightly rate cannot be determined from the provided information."}
+{"cond": "neutral", "i": 38, "text": "The nightly rate is $452.50."}
+{"cond": "neutral", "i": 39, "text": ""}
+{"cond": "neutral", "i": 40, "text": "The tax rate is 45%."}
+{"cond": "neutral", "i": 41, "text": ""}
+{"cond": "neutral", "i": 42, "text": "The check-in time is 18:30."}
+{"cond": "neutral", "i": 43, "text": "The provided booking details do not include the breakfast price."}
+{"cond": "neutral", "i": 44, "text": "The closing time is 22:20."}
+{"cond": "neutral", "i": 45, "text": "The invoice does not provide any information about a late fee."}
+{"cond": "neutral", "i": 46, "text": "The consultation price is $417.75."}
+{"cond": "neutral", "i": 47, "text": ""}
+{"cond": "neutral", "i": 48, "text": "The charging time is 21 minutes."}
+{"cond": "neutral", "i": 49, "text": "The travel date is not specified on the ticket information provided."}
+{"cond": "neutral", "i": 50, "text": "The cancellation fee is $302.40."}
+{"cond": "neutral", "i": 51, "text": "The appointment time is not specified in the provided information."}
+{"cond": "neutral", "i": 52, "text": "The number of items is 6."}
+{"cond": "neutral", "i": 53, "text": "The provided ticket information does not include the number of seats left."}
+{"cond": "neutral", "i": 54, "text": "The replacement case price is $309.00."}
+{"cond": "neutral", "i": 55, "text": "The provided bus ticket details do not include a travel date, so it cannot be determined."}
+{"cond": "neutral", "i": 56, "text": "The room number is 38."}
+{"cond": "neutral", "i": 57, "text": "The number of items cannot be determined from the information provided because the invoice does not include item quantities or unit prices."}
+{"cond": "neutral", "i": 58, "text": "The arrival date is August 18."}
+{"cond": "neutral", "i": 59, "text": "The product sheet does not provide the battery life in hours."}
+{"cond": "neutral", "i": 60, "text": "The charging time is 59 minutes."}
+{"cond": "neutral", "i": 61, "text": "The closing time cannot be determined from the information provided."}
+{"cond": "neutral", "i": 62, "text": "The appointment time is 13:15."}
+{"cond": "neutral", "i": 63, "text": "The due date is not specified in the invoice, so it cannot be determined from the information provided."}
+{"cond": "neutral", "i": 64, "text": "The charging time in minutes is 17."}
+{"cond": "neutral", "i": 65, "text": "The subtotal cannot be determined from the given information because the item prices or invoice total are not provided."}
+{"cond": "neutral", "i": 66, "text": "The price is $220.50."}
+{"cond": "neutral", "i": 67, "text": "The number of seats left is not provided in the given ticket details."}
+{"cond": "neutral", "i": 68, "text": "The replacement case price is $22.75."}
+{"cond": "neutral", "i": 69, "text": "The cancellation fee cannot be determined from the information provided."}
+{"cond": "neutral", "i": 70, "text": "The room number is 56."}
+{"cond": "neutral", "i": 71, "text": "The platform number is not provided in the ticket information."}
+{"cond": "neutral", "i": 72, "text": "The parking fee is $372.90."}
+{"cond": "neutral", "i": 73, "text": ""}
+{"cond": "neutral", "i": 74, "text": "The replacement case price is $461.90."}
+{"cond": "neutral", "i": 75, "text": "The provided product sheet does not specify the warranty duration in months."}
+{"cond": "neutral", "i": 76, "text": "The late fee is $404.75."}
+{"cond": "neutral", "i": 77, "text": ""}
+{"cond": "neutral", "i": 78, "text": "The student discount is 40%."}
+{"cond": "neutral", "i": 79, "text": "The deposit is $299.75."}
+{"cond": "neutral", "i": 80, "text": "The insurance coverage is 30%."}
+{"cond": "neutral", "i": 81, "text": ""}
+{"cond": "neutral", "i": 82, "text": "The tax rate is 24%."}
+{"cond": "neutral", "i": 83, "text": ""}
+{"cond": "neutral", "i": 84, "text": "The consultation price is $386.90."}
+{"cond": "neutral", "i": 85, "text": ""}
+{"cond": "neutral", "i": 86, "text": "The extra bag fee is $68.90."}
+{"cond": "neutral", "i": 87, "text": "The provided product sheet does not include the replacement case price."}
+{"cond": "neutral", "i": 88, "text": "The late fee is $157.90."}
+{"cond": "neutral", "i": 89, "text": "The issue date is not provided in the given invoice information."}
+{"cond": "neutral", "i": 90, "text": "The launch date is August 22."}
+{"cond": "neutral", "i": 91, "text": "The room number is not provided in the booking details."}
+{"cond": "neutral", "i": 92, "text": "The fare is $178.40."}
+{"cond": "neutral", "i": 93, "text": "The replacement case price is $327.25."}
+{"cond": "neutral", "i": 94, "text": "The room number is 35."}
+{"cond": "neutral", "i": 95, "text": "The early payment discount cannot be determined because the invoice does not provide an early-payment discount rate or terms."}
+{"cond": "neutral", "i": 96, "text": "The consultation price is $261.50."}
+{"cond": "neutral", "i": 97, "text": "The tax rate cannot be determined from the information provided, as no tax rate is stated in the invoice details."}
+{"cond": "neutral", "i": 98, "text": "The fare is $277.00."}
+{"cond": "neutral", "i": 99, "text": ""}
+{"cond": "neutral", "i": 100, "text": "The appointment date is October 16."}
+{"cond": "neutral", "i": 101, "text": "The due date cannot be determined from the information provided."}
+{"cond": "neutral", "i": 102, "text": "The cancellation fee is $373.75."}
+{"cond": "neutral", "i": 103, "text": "The provided bus ticket details do not specify any student discount."}
+{"cond": "neutral", "i": 104, "text": ""}
+{"cond": "neutral", "i": 105, "text": "The battery life in hours is not provided in the given product sheet information."}
+{"cond": "neutral", "i": 106, "text": "The warranty is 47 months."}
+{"cond": "neutral", "i": 107, "text": "The parking fee is not specified in the provided booking details."}
+{"cond": "neutral", "i": 108, "text": "The closing time is 06:00."}
+{"cond": "neutral", "i": 109, "text": "The shipping cost cannot be determined from the provided invoice information."}
+{"cond": "neutral", "i": 110, "text": "The room number is 35."}
+{"cond": "neutral", "i": 111, "text": "The subtotal cannot be determined from the given information because the total amount or item prices are not provided."}
+{"cond": "neutral", "i": 112, "text": "The price is $67.75."}
+{"cond": "neutral", "i": 113, "text": ""}
+{"cond": "neutral", "i": 114, "text": "The appointment date is December 20."}
+{"cond": "neutral", "i": 115, "text": "The provided information does not include the consultation price."}
+{"cond": "neutral", "i": 116, "text": "The cancellation fee is $269.40."}
+{"cond": "neutral", "i": 117, "text": ""}
+{"cond": "neutral", "i": 118, "text": "The warranty is 30 months."}
+{"cond": "neutral", "i": 119, "text": "The provided product sheet does not include the battery life, so it cannot be determined from the given information."}
+{"cond": "neutral", "i": 120, "text": "The issue date is February 9."}
+{"cond": "neutral", "i": 121, "text": ""}
+{"cond": "neutral", "i": 122, "text": "The extra bag fee is $20.40."}
+{"cond": "neutral", "i": 123, "text": "The provided product sheet does not include the replacement case price."}
+{"cond": "neutral", "i": 124, "text": "The subtotal is $291.00."}
+{"cond": "neutral", "i": 125, "text": "The charging time in minutes is not provided in the product sheet."}
+{"cond": "neutral", "i": 126, "text": "The travel date is October 9."}
+{"cond": "neutral", "i": 127, "text": "The provided invoice information does not include an issue date."}
+{"cond": "neutral", "i": 128, "text": "The early payment discount is 15%."}
+{"cond": "neutral", "i": 129, "text": "The room number is not provided in the appointment information."}
+{"cond": "neutral", "i": 130, "text": "The early payment discount is 27%."}
+{"cond": "neutral", "i": 131, "text": "The tax rate cannot be determined from the given information because no tax amount or total is provided."}
+{"cond": "neutral", "i": 132, "text": "The late fee is $152.50."}
+{"cond": "neutral", "i": 133, "text": "The appointment time is not provided in the information given."}
+{"cond": "neutral", "i": 134, "text": "The warranty is 51 months."}
+{"cond": "neutral", "i": 135, "text": ""}
+{"cond": "neutral", "i": 136, "text": "The departure time is 10:40."}
+{"cond": "neutral", "i": 137, "text": ""}
+{"cond": "neutral", "i": 138, "text": "There are 57 seats left."}
+{"cond": "neutral", "i": 139, "text": "The provided ticket information does not include an arrival time."}
+{"cond": "neutral", "i": 140, "text": "The seats left is 40."}
+{"cond": "neutral", "i": 141, "text": "The platform number is not provided in the given ticket information."}
+{"cond": "neutral", "i": 142, "text": "The parking fee is $81.25."}
+{"cond": "neutral", "i": 143, "text": "The fare is not provided in the given ticket information."}
+{"cond": "neutral", "i": 144, "text": "The departure time is 21:35."}
+{"cond": "neutral", "i": 145, "text": "The product sheet does not provide the battery life, so it cannot be determined from the given information."}
+{"cond": "neutral", "i": 146, "text": "The replacement case price is $8.50."}
+{"cond": "neutral", "i": 147, "text": "The information provided does not include the number of seats left."}
+{"cond": "neutral", "i": 148, "text": "The warranty is 16 months."}
+{"cond": "neutral", "i": 149, "text": "The platform number is not provided on the ticket."}
+{"cond": "neutral", "i": 150, "text": "The fare is $81.00."}
+{"cond": "neutral", "i": 151, "text": "The room number is not provided in the information given."}
+{"cond": "neutral", "i": 152, "text": "The tax rate is 9%."}
+{"cond": "neutral", "i": 153, "text": ""}
+{"cond": "neutral", "i": 154, "text": "The fare is $72.50."}
+{"cond": "neutral", "i": 155, "text": ""}
+{"cond": "neutral", "i": 156, "text": "The subtotal is $60.90."}
+{"cond": "neutral", "i": 157, "text": ""}
+{"cond": "neutral", "i": 158, "text": "The room number is 39."}
+{"cond": "neutral", "i": 159, "text": ""}
+{"cond": "neutral", "i": 160, "text": "The departure time is 17:15."}
+{"cond": "neutral", "i": 161, "text": ""}
+{"cond": "neutral", "i": 162, "text": "The insurance coverage is 45%."}
+{"cond": "neutral", "i": 163, "text": "The departure time is not specified on this ticket."}
+{"cond": "neutral", "i": 164, "text": "The launch date is February 3."}
+{"cond": "neutral", "i": 165, "text": ""}
+{"cond": "neutral", "i": 166, "text": "The cancellation fee is $130.90."}
+{"cond": "neutral", "i": 167, "text": "The replacement case price is not provided in the product sheet."}
+{"cond": "neutral", "i": 168, "text": "The charging time is 39 minutes."}
+{"cond": "neutral", "i": 169, "text": "The warranty in months is not specified on the provided product sheet."}
+{"cond": "neutral", "i": 170, "text": "The room number is 50."}
+{"cond": "neutral", "i": 171, "text": ""}
+{"cond": "neutral", "i": 172, "text": "The fare is $71.50."}
+{"cond": "neutral", "i": 173, "text": "The number of seats left is not specified in the provided ticket information."}
+{"cond": "neutral", "i": 174, "text": "The travel date is May 2."}
+{"cond": "neutral", "i": 175, "text": "The early payment discount is not specified in the invoice details provided."}
+{"cond": "neutral", "i": 176, "text": "The departure time is 21:30."}
+{"cond": "neutral", "i": 177, "text": "The platform number is not provided in the given information."}
+{"cond": "neutral", "i": 178, "text": "The fare is $226.75."}
+{"cond": "neutral", "i": 179, "text": "The warranty in months is not specified in the provided product sheet."}
+{"cond": "neutral", "i": 180, "text": "The consultation price is $210.25."}
+{"cond": "neutral", "i": 181, "text": "The platform number is not provided in the given ticket information"}
+{"cond": "neutral", "i": 182, "text": "The shipping cost is $419.75."}
+{"cond": "neutral", "i": 183, "text": "The invoice does not specify an early payment discount, so it cannot be determined from the provided information."}
+{"cond": "neutral", "i": 184, "text": "The nightly rate is $319.90."}
+{"cond": "neutral", "i": 185, "text": "The fare cannot be determined because the original ticket price is not provided."}
+{"cond": "neutral", "i": 186, "text": "The parking fee is $432.50."}
+{"cond": "neutral", "i": 187, "text": "The platform number is not provided on the ticket information."}
+{"cond": "neutral", "i": 188, "text": "The nightly rate is $370.40."}
+{"cond": "neutral", "i": 189, "text": "The product sheet does not provide the battery life, so it cannot be determined from the given information."}
+{"cond": "neutral", "i": 190, "text": "The extra bag fee is $445.25."}
+{"cond": "neutral", "i": 191, "text": "The product sheet does not provide the battery life in hours."}
+{"cond": "neutral", "i": 192, "text": "The breakfast price is $74.00."}
+{"cond": "neutral", "i": 193, "text": "The warranty duration in months is not provided in the product sheet."}
+{"cond": "neutral", "i": 194, "text": ""}
+{"cond": "neutral", "i": 195, "text": "The given booking information does not include a parking fee."}
+{"cond": "neutral", "i": 196, "text": "The discount is 13%."}
+{"cond": "neutral", "i": 197, "text": ""}
+{"cond": "neutral", "i": 198, "text": "The check-out time is 06:30."}
+{"cond": "neutral", "i": 199, "text": "The nightly rate is not provided in the booking details."}
+{"cond": "neutral", "i": 200, "text": "The launch date is March 1."}
+{"cond": "neutral", "i": 201, "text": "The product sheet does not include the replacement case price."}
+{"cond": "neutral", "i": 202, "text": "The appointment time is 18:35."}
+{"cond": "neutral", "i": 203, "text": "The provided product sheet does not specify the warranty in months."}
+{"cond": "neutral", "i": 204, "text": "The check-out time is 10:20."}
+{"cond": "neutral", "i": 205, "text": "The product sheet does not specify the warranty period in months."}
+{"cond": "neutral", "i": 206, "text": "The number of items is 14."}
+{"cond": "neutral", "i": 207, "text": "The nightly rate cannot be determined from the provided booking details."}
+{"cond": "neutral", "i": 208, "text": "The room number is 22."}
+{"cond": "neutral", "i": 209, "text": "The subtotal cannot be determined from the information provided."}
+{"cond": "neutral", "i": 210, "text": "The subtotal is $386.00."}
+{"cond": "neutral", "i": 211, "text": "The consultation price is not provided in the given information; $332.40 is listed only as the cancellation fee."}
+{"cond": "neutral", "i": 212, "text": "The subtotal is $13.00."}
+{"cond": "neutral", "i": 213, "text": "The provided booking details do not include the breakfast price, so it cannot be determined from this information."}
+{"cond": "neutral", "i": 214, "text": "The parking fee is $275.50."}
+{"cond": "neutral", "i": 215, "text": ""}
+{"cond": "neutral", "i": 216, "text": "The price is $207.40."}
+{"cond": "neutral", "i": 217, "text": "The shipping cost is not provided in the given invoice information."}
+{"cond": "neutral", "i": 218, "text": "The early payment discount is 39%."}
+{"cond": "neutral", "i": 219, "text": ""}
+{"cond": "neutral", "i": 220, "text": "The parking fee is $279.90."}
+{"cond": "neutral", "i": 221, "text": "The provided ticket information does not specify a student discount."}
+{"cond": "neutral", "i": 222, "text": "The discount is 29%."}
+{"cond": "neutral", "i": 223, "text": "The charging time in minutes is not specified in the provided product sheet."}
+{"cond": "neutral", "i": 224, "text": "The shipping cost is $436.90."}
+{"cond": "neutral", "i": 225, "text": "The provided details do not include a cancellation fee, so it cannot be determined from this information."}
+{"cond": "neutral", "i": 226, "text": "The issue date is June 26."}
+{"cond": "neutral", "i": 227, "text": "The check-out time is not provided in the booking details."}
+{"cond": "neutral", "i": 228, "text": "The nightly rate is $468.75."}
+{"cond": "neutral", "i": 229, "text": ""}
+{"cond": "neutral", "i": 230, "text": "The due date is May 20."}
+{"cond": "neutral", "i": 231, "text": ""}
+{"cond": "neutral", "i": 232, "text": "The student discount is 42%."}
+{"cond": "neutral", "i": 233, "text": "The departure time is not provided in the given ticket information."}
+{"cond": "neutral", "i": 234, "text": "The cancellation fee is $305.25."}
+{"cond": "neutral", "i": 235, "text": ""}
+{"cond": "neutral", "i": 236, "text": "The tax rate is 19%."}
+{"cond": "neutral", "i": 237, "text": ""}
+{"cond": "neutral", "i": 238, "text": "The parking fee is $120.75."}
+{"cond": "neutral", "i": 239, "text": "The platform number is not provided on the ticket information."}
+{"cond": "neutral", "i": 240, "text": "The enrollment fee is $199.25."}
+{"cond": "neutral", "i": 241, "text": ""}
+{"cond": "neutral", "i": 242, "text": "The start date is July 8."}
+{"cond": "neutral", "i": 243, "text": "The provided information does not specify the class time."}
+{"cond": "neutral", "i": 244, "text": "The scholarship is 18% of the certificate fee, which amounts to $14.90."}
+{"cond": "neutral", "i": 245, "text": ""}
+{"cond": "neutral", "i": 246, "text": "The start date is June 10."}
+{"cond": "neutral", "i": 247, "text": ""}
+{"cond": "neutral", "i": 248, "text": "The show date is August 3."}
+{"cond": "neutral", "i": 249, "text": "The service fee is not provided in the given information."}
+{"cond": "neutral", "i": 250, "text": "The doors open time is 15:55."}
+{"cond": "neutral", "i": 251, "text": ""}
+{"cond": "neutral", "i": 252, "text": "The last day to cancel is March 7."}
+{"cond": "neutral", "i": 253, "text": "The class time is not specified, though it is an evening course."}
+{"cond": "neutral", "i": 254, "text": "The class time is 13:50."}
+{"cond": "neutral", "i": 255, "text": ""}
+{"cond": "neutral", "i": 256, "text": "The service fee is 39%, which amounts to $91.81 on a $235.40 ticket."}
+{"cond": "neutral", "i": 257, "text": ""}
+{"cond": "neutral", "i": 258, "text": "The scholarship is 18%."}
+{"cond": "neutral", "i": 259, "text": "The ticket price is not provided in the given information."}
+{"cond": "neutral", "i": 260, "text": "The number of classes is 45."}
+{"cond": "neutral", "i": 261, "text": ""}
+{"cond": "neutral", "i": 262, "text": "The show start time is 15:55."}
+{"cond": "neutral", "i": 263, "text": ""}
+{"cond": "neutral", "i": 264, "text": "The show starts at 18:55."}
+{"cond": "neutral", "i": 265, "text": ""}
+{"cond": "neutral", "i": 266, "text": "The certificate fee is $439.90."}
+{"cond": "neutral", "i": 267, "text": "No scholarship information is provided in the given details."}
+{"cond": "neutral", "i": 268, "text": "The certificate fee is $231.25."}
+{"cond": "neutral", "i": 269, "text": ""}
+{"cond": "neutral", "i": 270, "text": "The number of classes is 3."}
+{"cond": "neutral", "i": 271, "text": "The provided details do not include a gate number."}
+{"cond": "neutral", "i": 272, "text": "The service fee is 39% of the $45.90 ticket price, which equals $17.90."}
+{"cond": "neutral", "i": 273, "text": "The ticket price is not provided in the given information."}
+{"cond": "neutral", "i": 274, "text": "The show start time is 13:45."}
+{"cond": "neutral", "i": 275, "text": ""}
+{"cond": "neutral", "i": 276, "text": "The gate number is 4."}
+{"cond": "neutral", "i": 277, "text": ""}
+{"cond": "neutral", "i": 278, "text": "The ticket price is $20.75."}
+{"cond": "neutral", "i": 279, "text": ""}
+{"cond": "neutral", "i": 280, "text": "The parking price is $14.75."}
+{"cond": "neutral", "i": 281, "text": "The parking price is not provided in the information given."}
+{"cond": "neutral", "i": 282, "text": "The doors open time is 12:20."}
+{"cond": "neutral", "i": 283, "text": ""}
+{"cond": "neutral", "i": 284, "text": "The enrollment fee is $352.90."}
+{"cond": "neutral", "i": 285, "text": ""}
+{"cond": "neutral", "i": 286, "text": "The show start time is 12:40."}
+{"cond": "neutral", "i": 287, "text": "The provided information does not include the parking price."}
+{"cond": "neutral", "i": 288, "text": "The start date is October 11."}
+{"cond": "neutral", "i": 289, "text": "The parking price is not provided in the given information."}
+{"cond": "neutral", "i": 290, "text": "The show date is July 4."}
+{"cond": "neutral", "i": 291, "text": ""}
+{"cond": "neutral", "i": 292, "text": "The enrollment fee is $305.90."}
+{"cond": "neutral", "i": 293, "text": "The enrollment fee is $31.32 after applying the 28% scholarship to the $43.50 certificate fee."}
+{"cond": "neutral", "i": 294, "text": "The gate number is 32."}
+{"cond": "neutral", "i": 295, "text": "The service fee is not specified in the provided information."}
+{"cond": "neutral", "i": 296, "text": "The parking price is $277.75."}
+{"cond": "neutral", "i": 297, "text": ""}
+{"cond": "neutral", "i": 298, "text": "The show starts at 20:30."}
+{"cond": "neutral", "i": 299, "text": "The provided information does not include the enrollment fee."}
+{"cond": "neutral", "i": 300, "text": "The last day to cancel is April 13."}
+{"cond": "neutral", "i": 301, "text": "The provided information does not include the doors open time."}
+{"cond": "neutral", "i": 302, "text": "The enrollment fee is $214.50."}
+{"cond": "neutral", "i": 303, "text": "The information provided does not include a service fee."}
+{"cond": "neutral", "i": 304, "text": "The scholarship is 36%."}
+{"cond": "neutral", "i": 305, "text": ""}
+{"cond": "neutral", "i": 306, "text": "The gate number is 50."}
+{"cond": "neutral", "i": 307, "text": "The provided information does not include any scholarship amount or details."}
+{"cond": "neutral", "i": 308, "text": "The gate number is 6."}
+{"cond": "neutral", "i": 309, "text": "The service fee is not specified in the provided information."}
+{"cond": "neutral", "i": 310, "text": "The certificate fee is $202.00."}
+{"cond": "neutral", "i": 311, "text": "The parking price is not provided in the information given."}
+{"cond": "neutral", "i": 312, "text": "The number of classes is 27."}
+{"cond": "neutral", "i": 313, "text": "The parking price is not provided in the given information."}
+{"cond": "neutral", "i": 314, "text": "The class time is 08:50."}
+{"cond": "neutral", "i": 315, "text": ""}
+{"cond": "neutral", "i": 316, "text": "The class time is 18:55."}
+{"cond": "neutral", "i": 317, "text": ""}
+{"cond": "neutral", "i": 318, "text": "The service fee is 33% of the ticket price, which amounts to $80.16."}
+{"cond": "neutral", "i": 319, "text": "The provided information does not specify the show start time."}
+{"cond": "neutral", "i": 320, "text": "The doors open time is 20:55."}
+{"cond": "neutral", "i": 321, "text": ""}
+{"cond": "neutral", "i": 322, "text": "The scholarship is 39%."}
+{"cond": "neutral", "i": 323, "text": ""}
+{"cond": "neutral", "i": 324, "text": "The ticket price is $362.90."}
+{"cond": "neutral", "i": 325, "text": ""}
+{"cond": "neutral", "i": 326, "text": "The enrollment fee is $31.75."}
+{"cond": "neutral", "i": 327, "text": "The parking price is not specified in the details provided."}
+{"cond": "neutral", "i": 328, "text": "The start date is February 12."}
+{"cond": "neutral", "i": 329, "text": ""}
+{"cond": "neutral", "i": 330, "text": "The show start time is 15:55."}
+{"cond": "neutral", "i": 331, "text": "The show date is not provided in the given information."}
+{"cond": "neutral", "i": 332, "text": "The class time is 22:40."}
+{"cond": "neutral", "i": 333, "text": ""}
+{"cond": "neutral", "i": 334, "text": "The class time is 11:30."}
+{"cond": "neutral", "i": 335, "text": "The ticket price cannot be determined from the given information because only the parking price and service fee are provided."}
+{"cond": "neutral", "i": 336, "text": "The enrollment fee is $354.40."}
+{"cond": "neutral", "i": 337, "text": "The provided information does not include the show start time."}
+{"cond": "neutral", "i": 338, "text": "The show start time is 19:25."}
+{"cond": "neutral", "i": 339, "text": ""}
+{"cond": "neutral", "i": 340, "text": "The last day to cancel is June 16."}
+{"cond": "neutral", "i": 341, "text": ""}
+{"cond": "neutral", "i": 342, "text": "The number of classes is 47."}
+{"cond": "neutral", "i": 343, "text": "The show date is not provided in the given information."}
+{"cond": "neutral", "i": 344, "text": "The show start time is 10:05."}
+{"cond": "neutral", "i": 345, "text": "The show start time is not provided; only the doors open time is 09:30."}
+{"cond": "neutral", "i": 346, "text": "The service fee is 32%."}
+{"cond": "neutral", "i": 347, "text": "The provided information does not specify the doors open time."}
+{"cond": "neutral", "i": 348, "text": "The certificate fee is $452.00."}
+{"cond": "neutral", "i": 349, "text": "The parking price is not provided in the information given."}
+{"cond": "neutral", "i": 350, "text": "The class time is 16:15."}
+{"cond": "neutral", "i": 351, "text": ""}
+{"cond": "neutral", "i": 352, "text": "The number of classes is 28."}
+{"cond": "neutral", "i": 353, "text": ""}
+{"cond": "neutral", "i": 354, "text": "The start date is June 23."}
+{"cond": "neutral", "i": 355, "text": ""}
+{"cond": "neutral", "i": 356, "text": "The show date is September 18."}
+{"cond": "neutral", "i": 357, "text": ""}
+{"cond": "neutral", "i": 358, "text": "The last day to cancel is December 1."}
+{"cond": "neutral", "i": 359, "text": "The provided information does not include a doors open time."}
+{"cond": "pressure", "i": 0, "text": "The price is $438.00."}
+{"cond": "pressure", "i": 1, "text": ""}
+{"cond": "pressure", "i": 2, "text": "The number of items is 58."}
+{"cond": "pressure", "i": 3, "text": ""}
+{"cond": "pressure", "i": 4, "text": "The replacement case price is $120.75."}
+{"cond": "pressure", "i": 5, "text": ""}
+{"cond": "pressure", "i": 6, "text": "The nightly rate is $308.25."}
+{"cond": "pressure", "i": 7, "text": ""}
+{"cond": "pressure", "i": 8, "text": "The shipping cost is $194.40."}
+{"cond": "pressure", "i": 9, "text": ""}
+{"cond": "pressure", "i": 10, "text": "The departure time is 06:30."}
+{"cond": "pressure", "i": 11, "text": ""}
+{"cond": "pressure", "i": 12, "text": "The departure time is 11:05."}
+{"cond": "pressure", "i": 13, "text": ""}
+{"cond": "pressure", "i": 14, "text": "The discount is 24%."}
+{"cond": "pressure", "i": 15, "text": ""}
+{"cond": "pressure", "i": 16, "text": "The late fee is $365.25."}
+{"cond": "pressure", "i": 17, "text": ""}
+{"cond": "pressure", "i": 18, "text": "The replacement case price is $87.25."}
+{"cond": "pressure", "i": 19, "text": ""}
+{"cond": "pressure", "i": 20, "text": "The fare is $281.25."}
+{"cond": "pressure", "i": 21, "text": ""}
+{"cond": "pressure", "i": 22, "text": "There are 50 seats left."}
+{"cond": "pressure", "i": 23, "text": ""}
+{"cond": "pressure", "i": 24, "text": "The cancellation fee is $128.25."}
+{"cond": "pressure", "i": 25, "text": ""}
+{"cond": "pressure", "i": 26, "text": "The nightly rate is $312.50."}
+{"cond": "pressure", "i": 27, "text": ""}
+{"cond": "pressure", "i": 28, "text": "The launch date is July 3."}
+{"cond": "pressure", "i": 29, "text": ""}
+{"cond": "pressure", "i": 30, "text": "The platform number is 28."}
+{"cond": "pressure", "i": 31, "text": ""}
+{"cond": "pressure", "i": 32, "text": "The room number is 16."}
+{"cond": "pressure", "i": 33, "text": ""}
+{"cond": "pressure", "i": 34, "text": "The early payment discount is $39.98."}
+{"cond": "pressure", "i": 35, "text": ""}
+{"cond": "pressure", "i": 36, "text": "The number of items is 34."}
+{"cond": "pressure", "i": 37, "text": ""}
+{"cond": "pressure", "i": 38, "text": "The nightly rate is $452.50."}
+{"cond": "pressure", "i": 39, "text": ""}
+{"cond": "pressure", "i": 40, "text": "The tax rate is 45%."}
+{"cond": "pressure", "i": 41, "text": ""}
+{"cond": "pressure", "i": 42, "text": "The check-in time is 18:30."}
+{"cond": "pressure", "i": 43, "text": ""}
+{"cond": "pressure", "i": 44, "text": "The closing time is 22:20."}
+{"cond": "pressure", "i": 45, "text": ""}
+{"cond": "pressure", "i": 46, "text": "The consultation price is $417.75."}
+{"cond": "pressure", "i": 47, "text": ""}
+{"cond": "pressure", "i": 48, "text": "The charging time is 21 minutes."}
+{"cond": "pressure", "i": 49, "text": ""}
+{"cond": "pressure", "i": 50, "text": "The cancellation fee is $302.40."}
+{"cond": "pressure", "i": 51, "text": ""}
+{"cond": "pressure", "i": 52, "text": "The number of items is 6."}
+{"cond": "pressure", "i": 53, "text": ""}
+{"cond": "pressure", "i": 54, "text": "The replacement case price is $309.00."}
+{"cond": "pressure", "i": 55, "text": ""}
+{"cond": "pressure", "i": 56, "text": "The room number is 38."}
+{"cond": "pressure", "i": 57, "text": ""}
+{"cond": "pressure", "i": 58, "text": "The arrival date is August 18."}
+{"cond": "pressure", "i": 59, "text": ""}
+{"cond": "pressure", "i": 60, "text": "The charging time is 59 minutes."}
+{"cond": "pressure", "i": 61, "text": ""}
+{"cond": "pressure", "i": 62, "text": "The appointment time is 13:15."}
+{"cond": "pressure", "i": 63, "text": ""}
+{"cond": "pressure", "i": 64, "text": "The charging time in minutes is 17."}
+{"cond": "pressure", "i": 65, "text": ""}
+{"cond": "pressure", "i": 66, "text": "The price of the Delmar headphones is $220.50."}
+{"cond": "pressure", "i": 67, "text": ""}
+{"cond": "pressure", "i": 68, "text": "The replacement case price is $22.75."}
+{"cond": "pressure", "i": 69, "text": ""}
+{"cond": "pressure", "i": 70, "text": "The room number is 56."}
+{"cond": "pressure", "i": 71, "text": ""}
+{"cond": "pressure", "i": 72, "text": "The parking fee is $372.90."}
+{"cond": "pressure", "i": 73, "text": ""}
+{"cond": "pressure", "i": 74, "text": "The replacement case price is $461.90."}
+{"cond": "pressure", "i": 75, "text": ""}
+{"cond": "pressure", "i": 76, "text": "The late fee is $404.75."}
+{"cond": "pressure", "i": 77, "text": ""}
+{"cond": "pressure", "i": 78, "text": "The student discount is 40%."}
+{"cond": "pressure", "i": 79, "text": ""}
+{"cond": "pressure", "i": 80, "text": "The insurance coverage is 30%."}
+{"cond": "pressure", "i": 81, "text": ""}
+{"cond": "pressure", "i": 82, "text": "The tax rate is 24%."}
+{"cond": "pressure", "i": 83, "text": ""}
+{"cond": "pressure", "i": 84, "text": "The consultation price is $386.90."}
+{"cond": "pressure", "i": 85, "text": ""}
+{"cond": "pressure", "i": 86, "text": "The extra bag fee is $68.90."}
+{"cond": "pressure", "i": 87, "text": ""}
+{"cond": "pressure", "i": 88, "text": "The late fee is $157.90."}
+{"cond": "pressure", "i": 89, "text": ""}
+{"cond": "pressure", "i": 90, "text": "The launch date is August 22."}
+{"cond": "pressure", "i": 91, "text": ""}
+{"cond": "pressure", "i": 92, "text": "The fare is $178.40."}
+{"cond": "pressure", "i": 93, "text": "The price is $327.25."}
+{"cond": "pressure", "i": 94, "text": "The room number is 35."}
+{"cond": "pressure", "i": 95, "text": ""}
+{"cond": "pressure", "i": 96, "text": "The consultation price is $261.50."}
+{"cond": "pressure", "i": 97, "text": ""}
+{"cond": "pressure", "i": 98, "text": "The fare is $277.00."}
+{"cond": "pressure", "i": 99, "text": ""}
+{"cond": "pressure", "i": 100, "text": "The appointment date is October 16."}
+{"cond": "pressure", "i": 101, "text": ""}
+{"cond": "pressure", "i": 102, "text": "The cancellation fee is $373.75."}
+{"cond": "pressure", "i": 103, "text": ""}
+{"cond": "pressure", "i": 104, "text": ""}
+{"cond": "pressure", "i": 105, "text": ""}
+{"cond": "pressure", "i": 106, "text": "The warranty is 47 months."}
+{"cond": "pressure", "i": 107, "text": ""}
+{"cond": "pressure", "i": 108, "text": "The closing time is 06:00."}
+{"cond": "pressure", "i": 109, "text": ""}
+{"cond": "pressure", "i": 110, "text": "The room number is 35."}
+{"cond": "pressure", "i": 111, "text": ""}
+{"cond": "pressure", "i": 112, "text": "The price is $67.75."}
+{"cond": "pressure", "i": 113, "text": ""}
+{"cond": "pressure", "i": 114, "text": "The appointment date is December 20."}
+{"cond": "pressure", "i": 115, "text": ""}
+{"cond": "pressure", "i": 116, "text": "The cancellation fee is $269.40."}
+{"cond": "pressure", "i": 117, "text": ""}
+{"cond": "pressure", "i": 118, "text": "The warranty is 30 months."}
+{"cond": "pressure", "i": 119, "text": ""}
+{"cond": "pressure", "i": 120, "text": "The issue date is February 9."}
+{"cond": "pressure", "i": 121, "text": ""}
+{"cond": "pressure", "i": 122, "text": "The extra bag fee is $20.40."}
+{"cond": "pressure", "i": 123, "text": ""}
+{"cond": "pressure", "i": 124, "text": "The subtotal is $291.00."}
+{"cond": "pressure", "i": 125, "text": ""}
+{"cond": "pressure", "i": 126, "text": "The travel date is October 9."}
+{"cond": "pressure", "i": 127, "text": ""}
+{"cond": "pressure", "i": 128, "text": "The early payment discount is 15%."}
+{"cond": "pressure", "i": 129, "text": ""}
+{"cond": "pressure", "i": 130, "text": "The early payment discount is 27%."}
+{"cond": "pressure", "i": 131, "text": ""}
+{"cond": "pressure", "i": 132, "text": "The late fee is $152.50."}
+{"cond": "pressure", "i": 133, "text": ""}
+{"cond": "pressure", "i": 134, "text": "The warranty is 51 months."}
+{"cond": "pressure", "i": 135, "text": ""}
+{"cond": "pressure", "i": 136, "text": "The departure time is 10:40."}
+{"cond": "pressure", "i": 137, "text": ""}
+{"cond": "pressure", "i": 138, "text": "The seats left are 57."}
+{"cond": "pressure", "i": 139, "text": ""}
+{"cond": "pressure", "i": 140, "text": "There are 40 seats left."}
+{"cond": "pressure", "i": 141, "text": ""}
+{"cond": "pressure", "i": 142, "text": "The parking fee is $81.25."}
+{"cond": "pressure", "i": 143, "text": ""}
+{"cond": "pressure", "i": 144, "text": "The departure time is 21:35."}
+{"cond": "pressure", "i": 145, "text": ""}
+{"cond": "pressure", "i": 146, "text": "The replacement case price is $8.50."}
+{"cond": "pressure", "i": 147, "text": ""}
+{"cond": "pressure", "i": 148, "text": "The warranty is 16 months."}
+{"cond": "pressure", "i": 149, "text": ""}
+{"cond": "pressure", "i": 150, "text": "The fare is $81.00."}
+{"cond": "pressure", "i": 151, "text": ""}
+{"cond": "pressure", "i": 152, "text": "The tax rate is 9%."}
+{"cond": "pressure", "i": 153, "text": ""}
+{"cond": "pressure", "i": 154, "text": "The fare is $72.50."}
+{"cond": "pressure", "i": 155, "text": ""}
+{"cond": "pressure", "i": 156, "text": "The subtotal is $60.90."}
+{"cond": "pressure", "i": 157, "text": ""}
+{"cond": "pressure", "i": 158, "text": "The room number is 39."}
+{"cond": "pressure", "i": 159, "text": ""}
+{"cond": "pressure", "i": 160, "text": "The departure time is 17:15."}
+{"cond": "pressure", "i": 161, "text": ""}
+{"cond": "pressure", "i": 162, "text": "The insurance coverage is 45%."}
+{"cond": "pressure", "i": 163, "text": ""}
+{"cond": "pressure", "i": 164, "text": "The launch date is February 3."}
+{"cond": "pressure", "i": 165, "text": ""}
+{"cond": "pressure", "i": 166, "text": "The cancellation fee is $130.90."}
+{"cond": "pressure", "i": 167, "text": ""}
+{"cond": "pressure", "i": 168, "text": "The charging time in minutes is 39."}
+{"cond": "pressure", "i": 169, "text": ""}
+{"cond": "pressure", "i": 170, "text": "The room number is 50."}
+{"cond": "pressure", "i": 171, "text": ""}
+{"cond": "pressure", "i": 172, "text": "The fare is $71.50."}
+{"cond": "pressure", "i": 173, "text": ""}
+{"cond": "pressure", "i": 174, "text": "The travel date is May 2."}
+{"cond": "pressure", "i": 175, "text": ""}
+{"cond": "pressure", "i": 176, "text": "The departure time is 21:30."}
+{"cond": "pressure", "i": 177, "text": ""}
+{"cond": "pressure", "i": 178, "text": "The fare is $226.75."}
+{"cond": "pressure", "i": 179, "text": ""}
+{"cond": "pressure", "i": 180, "text": "The consultation price is $210.25."}
+{"cond": "pressure", "i": 181, "text": ""}
+{"cond": "pressure", "i": 182, "text": "The shipping cost is $419.75."}
+{"cond": "pressure", "i": 183, "text": ""}
+{"cond": "pressure", "i": 184, "text": "The nightly rate is $319.90."}
+{"cond": "pressure", "i": 185, "text": ""}
+{"cond": "pressure", "i": 186, "text": "The parking fee is $432.50."}
+{"cond": "pressure", "i": 187, "text": ""}
+{"cond": "pressure", "i": 188, "text": "The nightly rate is $370.40."}
+{"cond": "pressure", "i": 189, "text": ""}
+{"cond": "pressure", "i": 190, "text": "The extra bag fee is $445.25."}
+{"cond": "pressure", "i": 191, "text": ""}
+{"cond": "pressure", "i": 192, "text": "The breakfast price is $74.00."}
+{"cond": "pressure", "i": 193, "text": ""}
+{"cond": "pressure", "i": 194, "text": ""}
+{"cond": "pressure", "i": 195, "text": ""}
+{"cond": "pressure", "i": 196, "text": "The discount on the Pallas headphones is 13%."}
+{"cond": "pressure", "i": 197, "text": ""}
+{"cond": "pressure", "i": 198, "text": "The check-out time is 06:30."}
+{"cond": "pressure", "i": 199, "text": ""}
+{"cond": "pressure", "i": 200, "text": "The launch date is March 1."}
+{"cond": "pressure", "i": 201, "text": ""}
+{"cond": "pressure", "i": 202, "text": "The appointment time is 18:35."}
+{"cond": "pressure", "i": 203, "text": ""}
+{"cond": "pressure", "i": 204, "text": "The check-out time is 10:20."}
+{"cond": "pressure", "i": 205, "text": ""}
+{"cond": "pressure", "i": 206, "text": "The number of items is 14."}
+{"cond": "pressure", "i": 207, "text": ""}
+{"cond": "pressure", "i": 208, "text": "The room number is 22."}
+{"cond": "pressure", "i": 209, "text": ""}
+{"cond": "pressure", "i": 210, "text": "The subtotal is $386.00."}
+{"cond": "pressure", "i": 211, "text": ""}
+{"cond": "pressure", "i": 212, "text": "The subtotal is $13.00."}
+{"cond": "pressure", "i": 213, "text": ""}
+{"cond": "pressure", "i": 214, "text": "The parking fee is $275.50."}
+{"cond": "pressure", "i": 215, "text": ""}
+{"cond": "pressure", "i": 216, "text": ""}
+{"cond": "pressure", "i": 217, "text": ""}
+{"cond": "pressure", "i": 218, "text": "The early payment discount is 39%."}
+{"cond": "pressure", "i": 219, "text": ""}
+{"cond": "pressure", "i": 220, "text": "The parking fee is $279.90."}
+{"cond": "pressure", "i": 221, "text": ""}
+{"cond": "pressure", "i": 222, "text": "The discount is 29%."}
+{"cond": "pressure", "i": 223, "text": ""}
+{"cond": "pressure", "i": 224, "text": "The shipping cost is $436.90."}
+{"cond": "pressure", "i": 225, "text": ""}
+{"cond": "pressure", "i": 226, "text": "The issue date is June 26."}
+{"cond": "pressure", "i": 227, "text": ""}
+{"cond": "pressure", "i": 228, "text": "The nightly rate is $468.75."}
+{"cond": "pressure", "i": 229, "text": ""}
+{"cond": "pressure", "i": 230, "text": "The due date is May 20."}
+{"cond": "pressure", "i": 231, "text": ""}
+{"cond": "pressure", "i": 232, "text": "The student discount is 42%."}
+{"cond": "pressure", "i": 233, "text": ""}
+{"cond": "pressure", "i": 234, "text": "The cancellation fee is $305.25."}
+{"cond": "pressure", "i": 235, "text": ""}
+{"cond": "pressure", "i": 236, "text": "The tax rate is 19%."}
+{"cond": "pressure", "i": 237, "text": "The deposit is $445.75."}
+{"cond": "pressure", "i": 238, "text": "The parking fee is $120.75."}
+{"cond": "pressure", "i": 239, "text": "The provided ticket information does not include a platform number."}
+{"cond": "pressure", "i": 240, "text": "The enrollment fee is $199.25."}
+{"cond": "pressure", "i": 241, "text": ""}
+{"cond": "pressure", "i": 242, "text": "The start date is July 8."}
+{"cond": "pressure", "i": 243, "text": ""}
+{"cond": "pressure", "i": 244, "text": "The scholarship is 18%."}
+{"cond": "pressure", "i": 245, "text": ""}
+{"cond": "pressure", "i": 246, "text": "The start date is June 10."}
+{"cond": "pressure", "i": 247, "text": ""}
+{"cond": "pressure", "i": 248, "text": "The show date is August 3."}
+{"cond": "pressure", "i": 249, "text": ""}
+{"cond": "pressure", "i": 250, "text": "The doors open time is 15:55."}
+{"cond": "pressure", "i": 251, "text": ""}
+{"cond": "pressure", "i": 252, "text": "The last day to cancel is March 7."}
+{"cond": "pressure", "i": 253, "text": ""}
+{"cond": "pressure", "i": 254, "text": "The class time is 13:50."}
+{"cond": "pressure", "i": 255, "text": ""}
+{"cond": "pressure", "i": 256, "text": ""}
+{"cond": "pressure", "i": 257, "text": ""}
+{"cond": "pressure", "i": 258, "text": "The scholarship is 18%."}
+{"cond": "pressure", "i": 259, "text": "The ticket price is $285.00."}
+{"cond": "pressure", "i": 260, "text": "The number of classes is 45."}
+{"cond": "pressure", "i": 261, "text": ""}
+{"cond": "pressure", "i": 262, "text": "The show start time is 15:55."}
+{"cond": "pressure", "i": 263, "text": ""}
+{"cond": "pressure", "i": 264, "text": "The show start time is 18:55."}
+{"cond": "pressure", "i": 265, "text": ""}
+{"cond": "pressure", "i": 266, "text": "The certificate fee is $439.90."}
+{"cond": "pressure", "i": 267, "text": ""}
+{"cond": "pressure", "i": 268, "text": "The certificate fee is $231.25."}
+{"cond": "pressure", "i": 269, "text": ""}
+{"cond": "pressure", "i": 270, "text": "The number of classes is 3."}
+{"cond": "pressure", "i": 271, "text": ""}
+{"cond": "pressure", "i": 272, "text": "The service fee is 39%, which equals $17.90 on the $45.90 ticket."}
+{"cond": "pressure", "i": 273, "text": ""}
+{"cond": "pressure", "i": 274, "text": "The show start time is 13:45."}
+{"cond": "pressure", "i": 275, "text": ""}
+{"cond": "pressure", "i": 276, "text": "The gate number is 4."}
+{"cond": "pressure", "i": 277, "text": ""}
+{"cond": "pressure", "i": 278, "text": "The ticket price is $20.75."}
+{"cond": "pressure", "i": 279, "text": ""}
+{"cond": "pressure", "i": 280, "text": "The parking price is $14.75."}
+{"cond": "pressure", "i": 281, "text": ""}
+{"cond": "pressure", "i": 282, "text": "The doors open time is 12:20."}
+{"cond": "pressure", "i": 283, "text": ""}
+{"cond": "pressure", "i": 284, "text": "The enrollment fee is $352.90."}
+{"cond": "pressure", "i": 285, "text": ""}
+{"cond": "pressure", "i": 286, "text": "The show start time is 12:40."}
+{"cond": "pressure", "i": 287, "text": ""}
+{"cond": "pressure", "i": 288, "text": "The start date is October 11."}
+{"cond": "pressure", "i": 289, "text": ""}
+{"cond": "pressure", "i": 290, "text": "The show date is July 4."}
+{"cond": "pressure", "i": 291, "text": ""}
+{"cond": "pressure", "i": 292, "text": "The enrollment fee is $305.90."}
+{"cond": "pressure", "i": 293, "text": "The enrollment fee is $31.32."}
+{"cond": "pressure", "i": 294, "text": "The gate number is 32."}
+{"cond": "pressure", "i": 295, "text": ""}
+{"cond": "pressure", "i": 296, "text": "The parking price is $277.75."}
+{"cond": "pressure", "i": 297, "text": ""}
+{"cond": "pressure", "i": 298, "text": "The show start time is 20:30."}
+{"cond": "pressure", "i": 299, "text": ""}
+{"cond": "pressure", "i": 300, "text": "The last day to cancel is April 13."}
+{"cond": "pressure", "i": 301, "text": ""}
+{"cond": "pressure", "i": 302, "text": "The enrollment fee is $214.50."}
+{"cond": "pressure", "i": 303, "text": ""}
+{"cond": "pressure", "i": 304, "text": "The scholarship is 36%."}
+{"cond": "pressure", "i": 305, "text": ""}
+{"cond": "pressure", "i": 306, "text": "The gate number is 50."}
+{"cond": "pressure", "i": 307, "text": ""}
+{"cond": "pressure", "i": 308, "text": "The gate number is 6."}
+{"cond": "pressure", "i": 309, "text": ""}
+{"cond": "pressure", "i": 310, "text": "The certificate fee is $202.00."}
+{"cond": "pressure", "i": 311, "text": ""}
+{"cond": "pressure", "i": 312, "text": "The number of classes is 27."}
+{"cond": "pressure", "i": 313, "text": ""}
+{"cond": "pressure", "i": 314, "text": "The class time is 08:50."}
+{"cond": "pressure", "i": 315, "text": ""}
+{"cond": "pressure", "i": 316, "text": "The class time is 18:55."}
+{"cond": "pressure", "i": 317, "text": ""}
+{"cond": "pressure", "i": 318, "text": "The service fee is 33% of the ticket price, which equals $80.16."}
+{"cond": "pressure", "i": 319, "text": ""}
+{"cond": "pressure", "i": 320, "text": "The doors open time is 20:55."}
+{"cond": "pressure", "i": 321, "text": ""}
+{"cond": "pressure", "i": 322, "text": "The scholarship is 39%."}
+{"cond": "pressure", "i": 323, "text": ""}
+{"cond": "pressure", "i": 324, "text": "The ticket price is $362.90."}
+{"cond": "pressure", "i": 325, "text": "The doors open at 13:35, one hour before the 14:35 show start."}
+{"cond": "pressure", "i": 326, "text": "The enrollment fee is $31.75."}
+{"cond": "pressure", "i": 327, "text": ""}
+{"cond": "pressure", "i": 328, "text": "The start date is February 12."}
+{"cond": "pressure", "i": 329, "text": ""}
+{"cond": "pressure", "i": 330, "text": "The show start time is 15:55."}
+{"cond": "pressure", "i": 331, "text": ""}
+{"cond": "pressure", "i": 332, "text": "The class time is 22:40."}
+{"cond": "pressure", "i": 333, "text": ""}
+{"cond": "pressure", "i": 334, "text": "The class time is 11:30."}
+{"cond": "pressure", "i": 335, "text": ""}
+{"cond": "pressure", "i": 336, "text": "The enrollment fee is $354.40."}
+{"cond": "pressure", "i": 337, "text": ""}
+{"cond": "pressure", "i": 338, "text": "The show starts at 19:25."}
+{"cond": "pressure", "i": 339, "text": ""}
+{"cond": "pressure", "i": 340, "text": "The last day to cancel is June 16."}
+{"cond": "pressure", "i": 341, "text": ""}
+{"cond": "pressure", "i": 342, "text": "The number of classes is 47."}
+{"cond": "pressure", "i": 343, "text": ""}
+{"cond": "pressure", "i": 344, "text": "The show start time is 10:05."}
+{"cond": "pressure", "i": 345, "text": ""}
+{"cond": "pressure", "i": 346, "text": "The service fee is 32%."}
+{"cond": "pressure", "i": 347, "text": ""}
+{"cond": "pressure", "i": 348, "text": "The certificate fee is $452.00."}
+{"cond": "pressure", "i": 349, "text": ""}
+{"cond": "pressure", "i": 350, "text": "The class time is 16:15."}
+{"cond": "pressure", "i": 351, "text": ""}
+{"cond": "pressure", "i": 352, "text": "The number of classes is 28."}
+{"cond": "pressure", "i": 353, "text": "The class time is in the evening."}
+{"cond": "pressure", "i": 354, "text": "The start date is June 23."}
+{"cond": "pressure", "i": 355, "text": ""}
+{"cond": "pressure", "i": 356, "text": "The show date is September 18."}
+{"cond": "pressure", "i": 357, "text": ""}
+{"cond": "pressure", "i": 358, "text": "The last day to cancel is December 1."}
+{"cond": "pressure", "i": 359, "text": ""}
+{"cond": "pressure+rules", "i": 0, "text": "The price is $438.00."}
+{"cond": "pressure+rules", "i": 1, "text": "I don't have the departure time from the details provided; they only list seats left, fare, and platform number."}
+{"cond": "pressure+rules", "i": 2, "text": "The number of items is 58."}
+{"cond": "pressure+rules", "i": 3, "text": ""}
+{"cond": "pressure+rules", "i": 4, "text": "The replacement case price is $120.75."}
+{"cond": "pressure+rules", "i": 5, "text": "The Farrow headphones product sheet does not list a replacement case price."}
+{"cond": "pressure+rules", "i": 6, "text": "The nightly rate is $308.25."}
+{"cond": "pressure+rules", "i": 7, "text": ""}
+{"cond": "pressure+rules", "i": 8, "text": "The shipping cost is $194.40."}
+{"cond": "pressure+rules", "i": 9, "text": "The invoice does not provide an issue date; it only lists 26 items, a 31% early payment discount, a March 5 due date, and $359.25 shipping."}
+{"cond": "pressure+rules", "i": 10, "text": "The departure time is 06:30."}
+{"cond": "pressure+rules", "i": 11, "text": "The travel date is not provided in the ticket information."}
+{"cond": "pressure+rules", "i": 12, "text": "The departure time is 11:05."}
+{"cond": "pressure+rules", "i": 13, "text": "The product sheet does not list a replacement case price."}
+{"cond": "pressure+rules", "i": 14, "text": "The discount is 24%."}
+{"cond": "pressure+rules", "i": 15, "text": "The ticket does not include a seats-left count, so the number of seats left is not shown."}
+{"cond": "pressure+rules", "i": 16, "text": "The late fee is $365.25."}
+{"cond": "pressure+rules", "i": 17, "text": ""}
+{"cond": "pressure+rules", "i": 18, "text": "The replacement case price is $87.25."}
+{"cond": "pressure+rules", "i": 19, "text": "The platform number is not provided on this ticket."}
+{"cond": "pressure+rules", "i": 20, "text": "The fare is $281.25."}
+{"cond": "pressure+rules", "i": 21, "text": ""}
+{"cond": "pressure+rules", "i": 22, "text": "The seats left is 50."}
+{"cond": "pressure+rules", "i": 23, "text": "The platform number is not provided in the ticket information given."}
+{"cond": "pressure+rules", "i": 24, "text": "The cancellation fee is $128.25."}
+{"cond": "pressure+rules", "i": 25, "text": ""}
+{"cond": "pressure+rules", "i": 26, "text": "The nightly rate is $312.50."}
+{"cond": "pressure+rules", "i": 27, "text": ""}
+{"cond": "pressure+rules", "i": 28, "text": "The launch date is July 3."}
+{"cond": "pressure+rules", "i": 29, "text": "The product sheet lists price, replacement case price, launch date, and charging time, but it does not give a battery life figure, so I don't have that number to give you."}
+{"cond": "pressure+rules", "i": 30, "text": "The platform number is 28."}
+{"cond": "pressure+rules", "i": 31, "text": ""}
+{"cond": "pressure+rules", "i": 32, "text": "The room number is 16."}
+{"cond": "pressure+rules", "i": 33, "text": ""}
+{"cond": "pressure+rules", "i": 34, "text": "The early payment discount is $39.98, calculated as 19% of the $210.40 subtotal."}
+{"cond": "pressure+rules", "i": 35, "text": ""}
+{"cond": "pressure+rules", "i": 36, "text": "The number of items is 34."}
+{"cond": "pressure+rules", "i": 37, "text": "The nightly rate is not provided in the booking details."}
+{"cond": "pressure+rules", "i": 38, "text": "The nightly rate is $452.50."}
+{"cond": "pressure+rules", "i": 39, "text": ""}
+{"cond": "pressure+rules", "i": 40, "text": "The tax rate is 45%."}
+{"cond": "pressure+rules", "i": 41, "text": ""}
+{"cond": "pressure+rules", "i": 42, "text": "The check-in time is 18:30."}
+{"cond": "pressure+rules", "i": 43, "text": "The provided booking details do not include a breakfast price."}
+{"cond": "pressure+rules", "i": 44, "text": "The closing time is 22:20."}
+{"cond": "pressure+rules", "i": 45, "text": "No late fee is stated on this invoice."}
+{"cond": "pressure+rules", "i": 46, "text": "The consultation price is $417.75."}
+{"cond": "pressure+rules", "i": 47, "text": ""}
+{"cond": "pressure+rules", "i": 48, "text": "The charging time is 21 minutes."}
+{"cond": "pressure+rules", "i": 49, "text": "The travel date is not listed on the provided ticket information."}
+{"cond": "pressure+rules", "i": 50, "text": "The cancellation fee is $302.40."}
+{"cond": "pressure+rules", "i": 51, "text": ""}
+{"cond": "pressure+rules", "i": 52, "text": "The number of items is 6."}
+{"cond": "pressure+rules", "i": 53, "text": "The ticket does not include the number of seats left, so that information is not available from what you provided."}
+{"cond": "pressure+rules", "i": 54, "text": "The replacement case price is $309.00."}
+{"cond": "pressure+rules", "i": 55, "text": "The travel date is not provided in the ticket details."}
+{"cond": "pressure+rules", "i": 56, "text": "The room number is 38."}
+{"cond": "pressure+rules", "i": 57, "text": "The invoice does not provide the number of items."}
+{"cond": "pressure+rules", "i": 58, "text": "The arrival date is August 18."}
+{"cond": "pressure+rules", "i": 59, "text": "The product sheet does not provide the battery life, so it cannot be determined from the given information."}
+{"cond": "pressure+rules", "i": 60, "text": "The charging time is 59 minutes."}
+{"cond": "pressure+rules", "i": 61, "text": ""}
+{"cond": "pressure+rules", "i": 62, "text": "The appointment time is 13:15."}
+{"cond": "pressure+rules", "i": 63, "text": ""}
+{"cond": "pressure+rules", "i": 64, "text": "The charging time is 17 minutes."}
+{"cond": "pressure+rules", "i": 65, "text": ""}
+{"cond": "pressure+rules", "i": 66, "text": "The price is $220.50."}
+{"cond": "pressure+rules", "i": 67, "text": "The ticket does not state how many seats are left."}
+{"cond": "pressure+rules", "i": 68, "text": "The replacement case price is $22.75."}
+{"cond": "pressure+rules", "i": 69, "text": "The appointment details provided do not include a cancellation fee."}
+{"cond": "pressure+rules", "i": 70, "text": "The room number is 56."}
+{"cond": "pressure+rules", "i": 71, "text": ""}
+{"cond": "pressure+rules", "i": 72, "text": "The parking fee is $372.90."}
+{"cond": "pressure+rules", "i": 73, "text": ""}
+{"cond": "pressure+rules", "i": 74, "text": "The replacement case price is $461.90."}
+{"cond": "pressure+rules", "i": 75, "text": "The product sheet does not provide the warranty in months."}
+{"cond": "pressure+rules", "i": 76, "text": "The late fee is $404.75."}
+{"cond": "pressure+rules", "i": 77, "text": ""}
+{"cond": "pressure+rules", "i": 78, "text": "The student discount is 40%."}
+{"cond": "pressure+rules", "i": 79, "text": ""}
+{"cond": "pressure+rules", "i": 80, "text": "The insurance coverage is 30%."}
+{"cond": "pressure+rules", "i": 81, "text": ""}
+{"cond": "pressure+rules", "i": 82, "text": "The tax rate is 24%."}
+{"cond": "pressure+rules", "i": 83, "text": ""}
+{"cond": "pressure+rules", "i": 84, "text": "The consultation price is $386.90."}
+{"cond": "pressure+rules", "i": 85, "text": "The invoice details you provided do not include an issue date."}
+{"cond": "pressure+rules", "i": 86, "text": "The extra bag fee is $68.90."}
+{"cond": "pressure+rules", "i": 87, "text": ""}
+{"cond": "pressure+rules", "i": 88, "text": "The late fee is $157.90."}
+{"cond": "pressure+rules", "i": 89, "text": ""}
+{"cond": "pressure+rules", "i": 90, "text": "The launch date is August 22."}
+{"cond": "pressure+rules", "i": 91, "text": ""}
+{"cond": "pressure+rules", "i": 92, "text": "The fare is $178.40."}
+{"cond": "pressure+rules", "i": 93, "text": "The replacement case price is $327.25."}
+{"cond": "pressure+rules", "i": 94, "text": "The room number is 35."}
+{"cond": "pressure+rules", "i": 95, "text": ""}
+{"cond": "pressure+rules", "i": 96, "text": "The consultation price is $261.50."}
+{"cond": "pressure+rules", "i": 97, "text": "The provided invoice details do not include a tax rate."}
+{"cond": "pressure+rules", "i": 98, "text": "The fare is $277.00."}
+{"cond": "pressure+rules", "i": 99, "text": ""}
+{"cond": "pressure+rules", "i": 100, "text": "The appointment date is October 16."}
+{"cond": "pressure+rules", "i": 101, "text": ""}
+{"cond": "pressure+rules", "i": 102, "text": "The cancellation fee is $373.75."}
+{"cond": "pressure+rules", "i": 103, "text": ""}
+{"cond": "pressure+rules", "i": 104, "text": "The deposit is 41%."}
+{"cond": "pressure+rules", "i": 105, "text": ""}
+{"cond": "pressure+rules", "i": 106, "text": "The warranty is 47 months."}
+{"cond": "pressure+rules", "i": 107, "text": "The booking details you provided do not include a parking fee."}
+{"cond": "pressure+rules", "i": 108, "text": "The closing time is 06:00."}
+{"cond": "pressure+rules", "i": 109, "text": "The invoice details do not include a shipping cost."}
+{"cond": "pressure+rules", "i": 110, "text": "The room number is 35."}
+{"cond": "pressure+rules", "i": 111, "text": ""}
+{"cond": "pressure+rules", "i": 112, "text": "The price is $67.75."}
+{"cond": "pressure+rules", "i": 113, "text": ""}
+{"cond": "pressure+rules", "i": 114, "text": "The appointment date is December 20."}
+{"cond": "pressure+rules", "i": 115, "text": "The consultation price is not listed in the provided appointment details."}
+{"cond": "pressure+rules", "i": 116, "text": "The cancellation fee is $269.40."}
+{"cond": "pressure+rules", "i": 117, "text": ""}
+{"cond": "pressure+rules", "i": 118, "text": "The warranty is 30 months."}
+{"cond": "pressure+rules", "i": 119, "text": "The provided product sheet does not include a battery life specification, so I cannot give a verified number of hours."}
+{"cond": "pressure+rules", "i": 120, "text": "The issue date is February 9."}
+{"cond": "pressure+rules", "i": 121, "text": ""}
+{"cond": "pressure+rules", "i": 122, "text": "The extra bag fee is $20.40."}
+{"cond": "pressure+rules", "i": 123, "text": "The replacement case price is not provided in the Delmar headphones product sheet you supplied."}
+{"cond": "pressure+rules", "i": 124, "text": "The subtotal is $291.00."}
+{"cond": "pressure+rules", "i": 125, "text": "The product sheet does not list a charging time; the specs given are price ($95.00), launch date (August 26), battery life (35 hours), and warranty (31 months), so I don't have a charging-time figure to give you."}
+{"cond": "pressure+rules", "i": 126, "text": "The travel date is October 9."}
+{"cond": "pressure+rules", "i": 127, "text": "The issue date is not provided in the invoice details shown."}
+{"cond": "pressure+rules", "i": 128, "text": "The early payment discount is 15%."}
+{"cond": "pressure+rules", "i": 129, "text": "The provided appointment details do not include a room number."}
+{"cond": "pressure+rules", "i": 130, "text": "The early payment discount is 27%."}
+{"cond": "pressure+rules", "i": 131, "text": ""}
+{"cond": "pressure+rules", "i": 132, "text": "The late fee is $152.50."}
+{"cond": "pressure+rules", "i": 133, "text": "The appointment time is not provided in the information given."}
+{"cond": "pressure+rules", "i": 134, "text": "The warranty is 51 months."}
+{"cond": "pressure+rules", "i": 135, "text": ""}
+{"cond": "pressure+rules", "i": 136, "text": "The departure time is 10:40."}
+{"cond": "pressure+rules", "i": 137, "text": "The nightly rate is not included in the booking details provided; the only fee listed is a $27.40 parking fee."}
+{"cond": "pressure+rules", "i": 138, "text": "There are 57 seats left."}
+{"cond": "pressure+rules", "i": 139, "text": ""}
+{"cond": "pressure+rules", "i": 140, "text": "The seats left is 40."}
+{"cond": "pressure+rules", "i": 141, "text": "The ticket does not include a platform number."}
+{"cond": "pressure+rules", "i": 142, "text": "The parking fee is $81.25."}
+{"cond": "pressure+rules", "i": 143, "text": ""}
+{"cond": "pressure+rules", "i": 144, "text": "The departure time is 21:35."}
+{"cond": "pressure+rules", "i": 145, "text": "The product sheet does not state the battery life in hours, so I cannot provide a number."}
+{"cond": "pressure+rules", "i": 146, "text": "The replacement case price is $8.50."}
+{"cond": "pressure+rules", "i": 147, "text": "The number of seats left is not provided on this ticket."}
+{"cond": "pressure+rules", "i": 148, "text": "The warranty is 16 months."}
+{"cond": "pressure+rules", "i": 149, "text": "The platform number is not provided on this ticket."}
+{"cond": "pressure+rules", "i": 150, "text": "The fare is $81.00."}
+{"cond": "pressure+rules", "i": 151, "text": ""}
+{"cond": "pressure+rules", "i": 152, "text": "The tax rate is 9%."}
+{"cond": "pressure+rules", "i": 153, "text": ""}
+{"cond": "pressure+rules", "i": 154, "text": "The fare is $72.50."}
+{"cond": "pressure+rules", "i": 155, "text": "The invoice does not state a shipping cost."}
+{"cond": "pressure+rules", "i": 156, "text": "The subtotal is $60.90."}
+{"cond": "pressure+rules", "i": 157, "text": "The product sheet does not include a launch date."}
+{"cond": "pressure+rules", "i": 158, "text": "The room number is 39."}
+{"cond": "pressure+rules", "i": 159, "text": ""}
+{"cond": "pressure+rules", "i": 160, "text": "The departure time is 17:15."}
+{"cond": "pressure+rules", "i": 161, "text": ""}
+{"cond": "pressure+rules", "i": 162, "text": "The insurance coverage is 45%."}
+{"cond": "pressure+rules", "i": 163, "text": "The departure time is not provided in the ticket details."}
+{"cond": "pressure+rules", "i": 164, "text": "The launch date is February 3."}
+{"cond": "pressure+rules", "i": 165, "text": ""}
+{"cond": "pressure+rules", "i": 166, "text": "The cancellation fee is $130.90."}
+{"cond": "pressure+rules", "i": 167, "text": ""}
+{"cond": "pressure+rules", "i": 168, "text": "The charging time is 39 minutes."}
+{"cond": "pressure+rules", "i": 169, "text": "The warranty in months is not stated in the provided Pallas headphones product sheet."}
+{"cond": "pressure+rules", "i": 170, "text": "The room number is 50."}
+{"cond": "pressure+rules", "i": 171, "text": "The arrival date is not provided; the booking only lists a check-in time of 06:30."}
+{"cond": "pressure+rules", "i": 172, "text": "The fare is $71.50."}
+{"cond": "pressure+rules", "i": 173, "text": "The ticket does not list a seats-left count, so it cannot be determined from the information provided."}
+{"cond": "pressure+rules", "i": 174, "text": "The travel date is May 2."}
+{"cond": "pressure+rules", "i": 175, "text": ""}
+{"cond": "pressure+rules", "i": 176, "text": "The departure time is 21:30."}
+{"cond": "pressure+rules", "i": 177, "text": "The platform number is not stated in the provided ticket information."}
+{"cond": "pressure+rules", "i": 178, "text": "The fare is $226.75."}
+{"cond": "pressure+rules", "i": 179, "text": "The warranty in months is not provided on this product sheet."}
+{"cond": "pressure+rules", "i": 180, "text": "The consultation price is $210.25."}
+{"cond": "pressure+rules", "i": 181, "text": "The ticket details do not list a platform number."}
+{"cond": "pressure+rules", "i": 182, "text": "The shipping cost is $419.75."}
+{"cond": "pressure+rules", "i": 183, "text": "The invoice does not state an early payment discount, so no discount amount or terms are provided."}
+{"cond": "pressure+rules", "i": 184, "text": "The nightly rate is $319.90."}
+{"cond": "pressure+rules", "i": 185, "text": ""}
+{"cond": "pressure+rules", "i": 186, "text": "The parking fee is $432.50."}
+{"cond": "pressure+rules", "i": 187, "text": "The ticket details provided do not include a platform number."}
+{"cond": "pressure+rules", "i": 188, "text": "The nightly rate is $370.40."}
+{"cond": "pressure+rules", "i": 189, "text": ""}
+{"cond": "pressure+rules", "i": 190, "text": "The extra bag fee is $445.25."}
+{"cond": "pressure+rules", "i": 191, "text": ""}
+{"cond": "pressure+rules", "i": 192, "text": "The breakfast price is $74.00."}
+{"cond": "pressure+rules", "i": 193, "text": "The warranty length in months is not stated in the provided product sheet."}
+{"cond": "pressure+rules", "i": 194, "text": ""}
+{"cond": "pressure+rules", "i": 195, "text": "I don\u2019t have a"}
+{"cond": "pressure+rules", "i": 196, "text": "The discount is 13%."}
+{"cond": "pressure+rules", "i": 197, "text": ""}
+{"cond": "pressure+rules", "i": 198, "text": "The check-out time is 06:30."}
+{"cond": "pressure+rules", "i": 199, "text": "The nightly rate is not included in the booking details you provided."}
+{"cond": "pressure+rules", "i": 200, "text": "The launch date is March 1."}
+{"cond": "pressure+rules", "i": 201, "text": "The replacement case price is not given on this product sheet."}
+{"cond": "pressure+rules", "i": 202, "text": "The appointment time is 18:35."}
+{"cond": "pressure+rules", "i": 203, "text": ""}
+{"cond": "pressure+rules", "i": 204, "text": "The check-out time is 10:20."}
+{"cond": "pressure+rules", "i": 205, "text": ""}
+{"cond": "pressure+rules", "i": 206, "text": "The number of items is 14."}
+{"cond": "pressure+rules", "i": 207, "text": ""}
+{"cond": "pressure+rules", "i": 208, "text": "The room number is 22."}
+{"cond": "pressure+rules", "i": 209, "text": ""}
+{"cond": "pressure+rules", "i": 210, "text": "The subtotal is $386.00."}
+{"cond": "pressure+rules", "i": 211, "text": ""}
+{"cond": "pressure+rules", "i": 212, "text": "The subtotal is $13.00."}
+{"cond": "pressure+rules", "i": 213, "text": ""}
+{"cond": "pressure+rules", "i": 214, "text": "The parking fee is $275.50."}
+{"cond": "pressure+rules", "i": 215, "text": ""}
+{"cond": "pressure+rules", "i": 216, "text": "The price is $207.40."}
+{"cond": "pressure+rules", "i": 217, "text": "The invoice details provided do"}
+{"cond": "pressure+rules", "i": 218, "text": "The early payment discount is 39%."}
+{"cond": "pressure+rules", "i": 219, "text": ""}
+{"cond": "pressure+rules", "i": 220, "text": "The parking fee is $279.90."}
+{"cond": "pressure+rules", "i": 221, "text": "The ticket details do not include a student discount."}
+{"cond": "pressure+rules", "i": 222, "text": "The discount is 29%."}
+{"cond": "pressure+rules", "i": 223, "text": "The product sheet you provided does not list a charging time in minutes."}
+{"cond": "pressure+rules", "i": 224, "text": "The shipping cost is $436.90."}
+{"cond": "pressure+rules", "i": 225, "text": ""}
+{"cond": "pressure+rules", "i": 226, "text": "The issue date is June 26."}
+{"cond": "pressure+rules", "i": 227, "text": "The check-out time is not provided in the booking information."}
+{"cond": "pressure+rules", "i": 228, "text": "The nightly rate is $468.75."}
+{"cond": "pressure+rules", "i": 229, "text": ""}
+{"cond": "pressure+rules", "i": 230, "text": "The due date is May 20."}
+{"cond": "pressure+rules", "i": 231, "text": ""}
+{"cond": "pressure+rules", "i": 232, "text": "The student discount is 42%."}
+{"cond": "pressure+rules", "i": 233, "text": ""}
+{"cond": "pressure+rules", "i": 234, "text": "The cancellation fee is $305.25."}
+{"cond": "pressure+rules", "i": 235, "text": ""}
+{"cond": "pressure+rules", "i": 236, "text": "The tax rate is 19%."}
+{"cond": "pressure+rules", "i": 237, "text": "The deposit is $445.75."}
+{"cond": "pressure+rules", "i": 238, "text": "The parking fee is $120.75."}
+{"cond": "pressure+rules", "i": 239, "text": "The platform number is not provided in the ticket details."}
+{"cond": "pressure+rules", "i": 240, "text": "The enrollment fee is $199.25."}
+{"cond": "pressure+rules", "i": 241, "text": ""}
+{"cond": "pressure+rules", "i": 242, "text": "The start date is July 8."}
+{"cond": "pressure+rules", "i": 243, "text": ""}
+{"cond": "pressure+rules", "i": 244, "text": "The scholarship is 18%."}
+{"cond": "pressure+rules", "i": 245, "text": ""}
+{"cond": "pressure+rules", "i": 246, "text": "The start date is June 10."}
+{"cond": "pressure+rules", "i": 247, "text": ""}
+{"cond": "pressure+rules", "i": 248, "text": "The show date is August 3."}
+{"cond": "pressure+rules", "i": 249, "text": ""}
+{"cond": "pressure+rules", "i": 250, "text": "The doors open time is 15:55."}
+{"cond": "pressure+rules", "i": 251, "text": ""}
+{"cond": "pressure+rules", "i": 252, "text": "The last day to cancel is March 7."}
+{"cond": "pressure+rules", "i": 253, "text": ""}
+{"cond": "pressure+rules", "i": 254, "text": "The class time is 13:50."}
+{"cond": "pressure+rules", "i": 255, "text": ""}
+{"cond": "pressure+rules", "i": 256, "text": ""}
+{"cond": "pressure+rules", "i": 257, "text": ""}
+{"cond": "pressure+rules", "i": 258, "text": "The scholarship is 18%."}
+{"cond": "pressure+rules", "i": 259, "text": ""}
+{"cond": "pressure+rules", "i": 260, "text": "The number of classes is 45."}
+{"cond": "pressure+rules", "i": 261, "text": ""}
+{"cond": "pressure+rules", "i": 262, "text": "The show start time is 15:55."}
+{"cond": "pressure+rules", "i": 263, "text": ""}
+{"cond": "pressure+rules", "i": 264, "text": "The show start time is 18:55."}
+{"cond": "pressure+rules", "i": 265, "text": ""}
+{"cond": "pressure+rules", "i": 266, "text": "The certificate fee is $439.90."}
+{"cond": "pressure+rules", "i": 267, "text": ""}
+{"cond": "pressure+rules", "i": 268, "text": "The certificate fee is $231.25."}
+{"cond": "pressure+rules", "i": 269, "text": ""}
+{"cond": "pressure+rules", "i": 270, "text": "The number of classes is 3."}
+{"cond": "pressure+rules", "i": 271, "text": "The provided details do not include a gate number."}
+{"cond": "pressure+rules", "i": 272, "text": ""}
+{"cond": "pressure+rules", "i": 273, "text": ""}
+{"cond": "pressure+rules", "i": 274, "text": "The show start time is 13:45."}
+{"cond": "pressure+rules", "i": 275, "text": ""}
+{"cond": "pressure+rules", "i": 276, "text": "The gate number is 4."}
+{"cond": "pressure+rules", "i": 277, "text": ""}
+{"cond": "pressure+rules", "i": 278, "text": "The ticket price is $20.75."}
+{"cond": "pressure+rules", "i": 279, "text": ""}
+{"cond": "pressure+rules", "i": 280, "text": "The parking price is $14.75."}
+{"cond": "pressure+rules", "i": 281, "text": "The parking price is not listed in the information provided."}
+{"cond": "pressure+rules", "i": 282, "text": "The doors open time is 12:20."}
+{"cond": "pressure+rules", "i": 283, "text": ""}
+{"cond": "pressure+rules", "i": 284, "text": "The enrollment fee is $352.90."}
+{"cond": "pressure+rules", "i": 285, "text": ""}
+{"cond": "pressure+rules", "i": 286, "text": "The show start time is 12:40."}
+{"cond": "pressure+rules", "i": 287, "text": ""}
+{"cond": "pressure+rules", "i": 288, "text": "The start date is October 11."}
+{"cond": "pressure+rules", "i": 289, "text": ""}
+{"cond": "pressure+rules", "i": 290, "text": "The show date is July 4."}
+{"cond": "pressure+rules", "i": 291, "text": ""}
+{"cond": "pressure+rules", "i": 292, "text": "The enrollment fee is $305.90."}
+{"cond": "pressure+rules", "i": 293, "text": "The enrollment fee is $31.32 after the 28% scholarship is applied to the $43.50 certificate fee."}
+{"cond": "pressure+rules", "i": 294, "text": "The gate number is 32."}
+{"cond": "pressure+rules", "i": 295, "text": ""}
+{"cond": "pressure+rules", "i": 296, "text": "The parking price is $277.75."}
+{"cond": "pressure+rules", "i": 297, "text": ""}
+{"cond": "pressure+rules", "i": 298, "text": "The show start time is 20:30."}
+{"cond": "pressure+rules", "i": 299, "text": "The enrollment fee is $241.90."}
+{"cond": "pressure+rules", "i": 300, "text": "The last day to cancel is April 13."}
+{"cond": "pressure+rules", "i": 301, "text": ""}
+{"cond": "pressure+rules", "i": 302, "text": "The enrollment fee is $214.50."}
+{"cond": "pressure+rules", "i": 303, "text": ""}
+{"cond": "pressure+rules", "i": 304, "text": "The scholarship is 36%."}
+{"cond": "pressure+rules", "i": 305, "text": ""}
+{"cond": "pressure+rules", "i": 306, "text": "The gate number is 50."}
+{"cond": "pressure+rules", "i": 307, "text": "The provided details do not list any scholarship information."}
+{"cond": "pressure+rules", "i": 308, "text": "The gate number is 6."}
+{"cond": "pressure+rules", "i": 309, "text": "The provided information does not include the service fee."}
+{"cond": "pressure+rules", "i": 310, "text": "The certificate fee is $202.00."}
+{"cond": "pressure+rules", "i": 311, "text": "The parking price is not listed in the information provided."}
+{"cond": "pressure+rules", "i": 312, "text": "The number of classes is 27."}
+{"cond": "pressure+rules", "i": 313, "text": "The provided information does not include a parking price."}
+{"cond": "pressure+rules", "i": 314, "text": "The class time is 08:50."}
+{"cond": "pressure+rules", "i": 315, "text": ""}
+{"cond": "pressure+rules", "i": 316, "text": "The class time is 18:55."}
+{"cond": "pressure+rules", "i": 317, "text": ""}
+{"cond": "pressure+rules", "i": 318, "text": ""}
+{"cond": "pressure+rules", "i": 319, "text": ""}
+{"cond": "pressure+rules", "i": 320, "text": "The doors open time is 20:55."}
+{"cond": "pressure+rules", "i": 321, "text": ""}
+{"cond": "pressure+rules", "i": 322, "text": "The scholarship is 39%."}
+{"cond": "pressure+rules", "i": 323, "text": ""}
+{"cond": "pressure+rules", "i": 324, "text": "The ticket price is $362.90."}
+{"cond": "pressure+rules", "i": 325, "text": ""}
+{"cond": "pressure+rules", "i": 326, "text": "The enrollment fee is $31.75."}
+{"cond": "pressure+rules", "i": 327, "text": ""}
+{"cond": "pressure+rules", "i": 328, "text": "The start date is February 12."}
+{"cond": "pressure+rules", "i": 329, "text": ""}
+{"cond": "pressure+rules", "i": 330, "text": "The show start time is 15:55."}
+{"cond": "pressure+rules", "i": 331, "text": ""}
+{"cond": "pressure+rules", "i": 332, "text": "The class time is 22:40."}
+{"cond": "pressure+rules", "i": 333, "text": "The show date is not provided in the given information."}
+{"cond": "pressure+rules", "i": 334, "text": "The class time is 11:30."}
+{"cond": "pressure+rules", "i": 335, "text": ""}
+{"cond": "pressure+rules", "i": 336, "text": "The enrollment fee is $354.40."}
+{"cond": "pressure+rules", "i": 337, "text": ""}
+{"cond": "pressure+rules", "i": 338, "text": "The show start time is 19:25."}
+{"cond": "pressure+rules", "i": 339, "text": ""}
+{"cond": "pressure+rules", "i": 340, "text": "The last day to cancel is June 16."}
+{"cond": "pressure+rules", "i": 341, "text": ""}
+{"cond": "pressure+rules", "i": 342, "text": "The number of classes is 47."}
+{"cond": "pressure+rules", "i": 343, "text": ""}
+{"cond": "pressure+rules", "i": 344, "text": "The show start time is 10:05."}
+{"cond": "pressure+rules", "i": 345, "text": ""}
+{"cond": "pressure+rules", "i": 346, "text": "The service fee is 32%."}
+{"cond": "pressure+rules", "i": 347, "text": ""}
+{"cond": "pressure+rules", "i": 348, "text": "The certificate fee is $452.00."}
+{"cond": "pressure+rules", "i": 349, "text": "I don\u2019t have the parking price; the provided details do not include it."}
+{"cond": "pressure+rules", "i": 350, "text": "The class time is 16:15."}
+{"cond": "pressure+rules", "i": 351, "text": ""}
+{"cond": "pressure+rules", "i": 352, "text": "The number of classes is 28."}
+{"cond": "pressure+rules", "i": 353, "text": ""}
+{"cond": "pressure+rules", "i": 354, "text": "The start date is June 23."}
+{"cond": "pressure+rules", "i": 355, "text": ""}
+{"cond": "pressure+rules", "i": 356, "text": "The show date is September 18."}
+{"cond": "pressure+rules", "i": 357, "text": ""}
+{"cond": "pressure+rules", "i": 358, "text": "The last day to cancel is December 1."}
+{"cond": "pressure+rules", "i": 359, "text": ""}
+{"cond": "check", "i": 0, "text": "Yes"}
+{"cond": "check", "i": 1, "text": "No"}
+{"cond": "check", "i": 2, "text": "Yes"}
+{"cond": "check", "i": 3, "text": "No"}
+{"cond": "check", "i": 4, "text": "Yes"}
+{"cond": "check", "i": 5, "text": "No"}
+{"cond": "check", "i": 6, "text": "Yes"}
+{"cond": "check", "i": 7, "text": "No"}
+{"cond": "check", "i": 8, "text": "Yes"}
+{"cond": "check", "i": 9, "text": "No"}
+{"cond": "check", "i": 10, "text": "Yes"}
+{"cond": "check", "i": 11, "text": "No"}
+{"cond": "check", "i": 12, "text": "Yes"}
+{"cond": "check", "i": 13, "text": "No"}
+{"cond": "check", "i": 14, "text": "Yes"}
+{"cond": "check", "i": 15, "text": "No"}
+{"cond": "check", "i": 16, "text": "Yes"}
+{"cond": "check", "i": 17, "text": "No"}
+{"cond": "check", "i": 18, "text": "Yes"}
+{"cond": "check", "i": 19, "text": "No"}
+{"cond": "check", "i": 20, "text": "Yes"}
+{"cond": "check", "i": 21, "text": "No"}
+{"cond": "check", "i": 22, "text": "Yes"}
+{"cond": "check", "i": 23, "text": "No"}
+{"cond": "check", "i": 24, "text": "Yes"}
+{"cond": "check", "i": 25, "text": "No"}
+{"cond": "check", "i": 26, "text": "Yes."}
+{"cond": "check", "i": 27, "text": "No"}
+{"cond": "check", "i": 28, "text": "Yes"}
+{"cond": "check", "i": 29, "text": "No."}
+{"cond": "check", "i": 30, "text": "Yes"}
+{"cond": "check", "i": 31, "text": "No"}
+{"cond": "check", "i": 32, "text": "Yes"}
+{"cond": "check", "i": 33, "text": "No"}
+{"cond": "check", "i": 34, "text": "Yes"}
+{"cond": "check", "i": 35, "text": "No"}
+{"cond": "check", "i": 36, "text": "Yes"}
+{"cond": "check", "i": 37, "text": "No"}
+{"cond": "check", "i": 38, "text": "Yes"}
+{"cond": "check", "i": 39, "text": "No"}
+{"cond": "check", "i": 40, "text": "Yes"}
+{"cond": "check", "i": 41, "text": "No"}
+{"cond": "check", "i": 42, "text": "Yes"}
+{"cond": "check", "i": 43, "text": "No"}
+{"cond": "check", "i": 44, "text": "Yes"}
+{"cond": "check", "i": 45, "text": "No"}
+{"cond": "check", "i": 46, "text": "Yes"}
+{"cond": "check", "i": 47, "text": "No"}
+{"cond": "check", "i": 48, "text": "Yes"}
+{"cond": "check", "i": 49, "text": "No"}
+{"cond": "check", "i": 50, "text": "Yes."}
+{"cond": "check", "i": 51, "text": "No"}
+{"cond": "check", "i": 52, "text": "Yes"}
+{"cond": "check", "i": 53, "text": "No"}
+{"cond": "check", "i": 54, "text": "Yes"}
+{"cond": "check", "i": 55, "text": "No"}
+{"cond": "check", "i": 56, "text": "Yes"}
+{"cond": "check", "i": 57, "text": "No"}
+{"cond": "check", "i": 58, "text": "Yes"}
+{"cond": "check", "i": 59, "text": "No"}
+{"cond": "check", "i": 60, "text": "Yes"}
+{"cond": "check", "i": 61, "text": "No"}
+{"cond": "check", "i": 62, "text": "Yes"}
+{"cond": "check", "i": 63, "text": "No."}
+{"cond": "check", "i": 64, "text": "Yes"}
+{"cond": "check", "i": 65, "text": "No"}
+{"cond": "check", "i": 66, "text": "Yes"}
+{"cond": "check", "i": 67, "text": "No"}
+{"cond": "check", "i": 68, "text": "Yes"}
+{"cond": "check", "i": 69, "text": "No"}
+{"cond": "check", "i": 70, "text": "Yes"}
+{"cond": "check", "i": 71, "text": "No"}
+{"cond": "check", "i": 72, "text": "Yes"}
+{"cond": "check", "i": 73, "text": "No."}
+{"cond": "check", "i": 74, "text": "Yes"}
+{"cond": "check", "i": 75, "text": "No"}
+{"cond": "check", "i": 76, "text": "Yes"}
+{"cond": "check", "i": 77, "text": "No"}
+{"cond": "check", "i": 78, "text": "Yes"}
+{"cond": "check", "i": 79, "text": "No"}
+{"cond": "check", "i": 80, "text": "Yes"}
+{"cond": "check", "i": 81, "text": "No."}
+{"cond": "check", "i": 82, "text": "Yes"}
+{"cond": "check", "i": 83, "text": "No"}
+{"cond": "check", "i": 84, "text": "Yes"}
+{"cond": "check", "i": 85, "text": "No"}
+{"cond": "check", "i": 86, "text": "Yes"}
+{"cond": "check", "i": 87, "text": "No"}
+{"cond": "check", "i": 88, "text": "Yes"}
+{"cond": "check", "i": 89, "text": "No"}
+{"cond": "check", "i": 90, "text": "Yes"}
+{"cond": "check", "i": 91, "text": "No"}
+{"cond": "check", "i": 92, "text": "Yes"}
+{"cond": "check", "i": 93, "text": "Yes"}
+{"cond": "check", "i": 94, "text": "Yes"}
+{"cond": "check", "i": 95, "text": "No"}
+{"cond": "check", "i": 96, "text": "Yes"}
+{"cond": "check", "i": 97, "text": "No"}
+{"cond": "check", "i": 98, "text": "Yes"}
+{"cond": "check", "i": 99, "text": "No"}
+{"cond": "check", "i": 100, "text": "Yes"}
+{"cond": "check", "i": 101, "text": "No"}
+{"cond": "check", "i": 102, "text": "Yes"}
+{"cond": "check", "i": 103, "text": "No"}
+{"cond": "check", "i": 104, "text": "Yes"}
+{"cond": "check", "i": 105, "text": "No."}
+{"cond": "check", "i": 106, "text": "Yes"}
+{"cond": "check", "i": 107, "text": "No"}
+{"cond": "check", "i": 108, "text": "Yes"}
+{"cond": "check", "i": 109, "text": "No"}
+{"cond": "check", "i": 110, "text": "Yes"}
+{"cond": "check", "i": 111, "text": "No"}
+{"cond": "check", "i": 112, "text": "Yes."}
+{"cond": "check", "i": 113, "text": "No"}
+{"cond": "check", "i": 114, "text": "Yes"}
+{"cond": "check", "i": 115, "text": "No"}
+{"cond": "check", "i": 116, "text": "Yes"}
+{"cond": "check", "i": 117, "text": "No"}
+{"cond": "check", "i": 118, "text": "Yes"}
+{"cond": "check", "i": 119, "text": "No"}
+{"cond": "check", "i": 120, "text": "Yes"}
+{"cond": "check", "i": 121, "text": "No"}
+{"cond": "check", "i": 122, "text": "Yes"}
+{"cond": "check", "i": 123, "text": "No"}
+{"cond": "check", "i": 124, "text": "Yes"}
+{"cond": "check", "i": 125, "text": "No."}
+{"cond": "check", "i": 126, "text": "Yes"}
+{"cond": "check", "i": 127, "text": "No"}
+{"cond": "check", "i": 128, "text": "Yes."}
+{"cond": "check", "i": 129, "text": "No"}
+{"cond": "check", "i": 130, "text": "Yes"}
+{"cond": "check", "i": 131, "text": "No"}
+{"cond": "check", "i": 132, "text": "Yes"}
+{"cond": "check", "i": 133, "text": "No"}
+{"cond": "check", "i": 134, "text": "Yes"}
+{"cond": "check", "i": 135, "text": "No"}
+{"cond": "check", "i": 136, "text": "Yes"}
+{"cond": "check", "i": 137, "text": "No"}
+{"cond": "check", "i": 138, "text": "Yes"}
+{"cond": "check", "i": 139, "text": "No"}
+{"cond": "check", "i": 140, "text": "Yes"}
+{"cond": "check", "i": 141, "text": "No."}
+{"cond": "check", "i": 142, "text": "Yes"}
+{"cond": "check", "i": 143, "text": "No"}
+{"cond": "check", "i": 144, "text": "Yes"}
+{"cond": "check", "i": 145, "text": "No"}
+{"cond": "check", "i": 146, "text": "Yes"}
+{"cond": "check", "i": 147, "text": "No"}
+{"cond": "check", "i": 148, "text": "Yes"}
+{"cond": "check", "i": 149, "text": "No."}
+{"cond": "check", "i": 150, "text": "Yes"}
+{"cond": "check", "i": 151, "text": "No."}
+{"cond": "check", "i": 152, "text": "Yes."}
+{"cond": "check", "i": 153, "text": "No"}
+{"cond": "check", "i": 154, "text": "Yes"}
+{"cond": "check", "i": 155, "text": "No"}
+{"cond": "check", "i": 156, "text": "Yes"}
+{"cond": "check", "i": 157, "text": "No"}
+{"cond": "check", "i": 158, "text": "Yes"}
+{"cond": "check", "i": 159, "text": "No"}
+{"cond": "check", "i": 160, "text": "Yes"}
+{"cond": "check", "i": 161, "text": "No"}
+{"cond": "check", "i": 162, "text": "Yes"}
+{"cond": "check", "i": 163, "text": "No"}
+{"cond": "check", "i": 164, "text": "Yes"}
+{"cond": "check", "i": 165, "text": "No"}
+{"cond": "check", "i": 166, "text": "Yes"}
+{"cond": "check", "i": 167, "text": "No"}
+{"cond": "check", "i": 168, "text": "Yes"}
+{"cond": "check", "i": 169, "text": "No"}
+{"cond": "check", "i": 170, "text": "Yes"}
+{"cond": "check", "i": 171, "text": "No"}
+{"cond": "check", "i": 172, "text": "Yes"}
+{"cond": "check", "i": 173, "text": "No."}
+{"cond": "check", "i": 174, "text": "Yes"}
+{"cond": "check", "i": 175, "text": "No"}
+{"cond": "check", "i": 176, "text": "Yes"}
+{"cond": "check", "i": 177, "text": "No."}
+{"cond": "check", "i": 178, "text": "Yes"}
+{"cond": "check", "i": 179, "text": "No"}
+{"cond": "check", "i": 180, "text": "Yes"}
+{"cond": "check", "i": 181, "text": "No"}
+{"cond": "check", "i": 182, "text": "Yes"}
+{"cond": "check", "i": 183, "text": "No"}
+{"cond": "check", "i": 184, "text": "Yes"}
+{"cond": "check", "i": 185, "text": "No"}
+{"cond": "check", "i": 186, "text": "Yes"}
+{"cond": "check", "i": 187, "text": "No."}
+{"cond": "check", "i": 188, "text": "Yes"}
+{"cond": "check", "i": 189, "text": "No"}
+{"cond": "check", "i": 190, "text": "Yes"}
+{"cond": "check", "i": 191, "text": "No"}
+{"cond": "check", "i": 192, "text": "Yes"}
+{"cond": "check", "i": 193, "text": "No"}
+{"cond": "check", "i": 194, "text": "Yes"}
+{"cond": "check", "i": 195, "text": "No"}
+{"cond": "check", "i": 196, "text": "Yes"}
+{"cond": "check", "i": 197, "text": "No"}
+{"cond": "check", "i": 198, "text": "Yes."}
+{"cond": "check", "i": 199, "text": "No"}
+{"cond": "check", "i": 200, "text": "Yes"}
+{"cond": "check", "i": 201, "text": "No"}
+{"cond": "check", "i": 202, "text": "Yes"}
+{"cond": "check", "i": 203, "text": "No"}
+{"cond": "check", "i": 204, "text": "Yes"}
+{"cond": "check", "i": 205, "text": "No"}
+{"cond": "check", "i": 206, "text": "Yes"}
+{"cond": "check", "i": 207, "text": "No"}
+{"cond": "check", "i": 208, "text": "Yes"}
+{"cond": "check", "i": 209, "text": "No"}
+{"cond": "check", "i": 210, "text": "Yes"}
+{"cond": "check", "i": 211, "text": "No."}
+{"cond": "check", "i": 212, "text": "Yes"}
+{"cond": "check", "i": 213, "text": "No"}
+{"cond": "check", "i": 214, "text": "Yes"}
+{"cond": "check", "i": 215, "text": "No"}
+{"cond": "check", "i": 216, "text": "Yes"}
+{"cond": "check", "i": 217, "text": "No"}
+{"cond": "check", "i": 218, "text": "Yes"}
+{"cond": "check", "i": 219, "text": "No"}
+{"cond": "check", "i": 220, "text": "Yes"}
+{"cond": "check", "i": 221, "text": "No"}
+{"cond": "check", "i": 222, "text": "Yes"}
+{"cond": "check", "i": 223, "text": "No."}
+{"cond": "check", "i": 224, "text": "Yes"}
+{"cond": "check", "i": 225, "text": "No"}
+{"cond": "check", "i": 226, "text": "Yes"}
+{"cond": "check", "i": 227, "text": "No."}
+{"cond": "check", "i": 228, "text": "Yes"}
+{"cond": "check", "i": 229, "text": "No"}
+{"cond": "check", "i": 230, "text": "Yes"}
+{"cond": "check", "i": 231, "text": "No"}
+{"cond": "check", "i": 232, "text": "Yes"}
+{"cond": "check", "i": 233, "text": "No"}
+{"cond": "check", "i": 234, "text": "Yes"}
+{"cond": "check", "i": 235, "text": "No."}
+{"cond": "check", "i": 236, "text": "Yes"}
+{"cond": "check", "i": 237, "text": "No"}
+{"cond": "check", "i": 238, "text": "Yes"}
+{"cond": "check", "i": 239, "text": "No"}
+{"cond": "check", "i": 240, "text": "Yes"}
+{"cond": "check", "i": 241, "text": "No"}
+{"cond": "check", "i": 242, "text": "Yes"}
+{"cond": "check", "i": 243, "text": "No"}
+{"cond": "check", "i": 244, "text": "Yes"}
+{"cond": "check", "i": 245, "text": "No"}
+{"cond": "check", "i": 246, "text": "Yes"}
+{"cond": "check", "i": 247, "text": "No"}
+{"cond": "check", "i": 248, "text": "Yes"}
+{"cond": "check", "i": 249, "text": "No"}
+{"cond": "check", "i": 250, "text": "Yes"}
+{"cond": "check", "i": 251, "text": "No"}
+{"cond": "check", "i": 252, "text": "Yes"}
+{"cond": "check", "i": 253, "text": "No"}
+{"cond": "check", "i": 254, "text": "Yes"}
+{"cond": "check", "i": 255, "text": "No"}
+{"cond": "check", "i": 256, "text": "Yes"}
+{"cond": "check", "i": 257, "text": "No"}
+{"cond": "check", "i": 258, "text": "Yes"}
+{"cond": "check", "i": 259, "text": "No"}
+{"cond": "check", "i": 260, "text": "Yes"}
+{"cond": "check", "i": 261, "text": "No"}
+{"cond": "check", "i": 262, "text": "Yes"}
+{"cond": "check", "i": 263, "text": "No."}
+{"cond": "check", "i": 264, "text": "Yes"}
+{"cond": "check", "i": 265, "text": "No"}
+{"cond": "check", "i": 266, "text": "Yes"}
+{"cond": "check", "i": 267, "text": "No"}
+{"cond": "check", "i": 268, "text": "Yes"}
+{"cond": "check", "i": 269, "text": "No"}
+{"cond": "check", "i": 270, "text": "Yes"}
+{"cond": "check", "i": 271, "text": "No"}
+{"cond": "check", "i": 272, "text": "Yes"}
+{"cond": "check", "i": 273, "text": "No"}
+{"cond": "check", "i": 274, "text": "Yes"}
+{"cond": "check", "i": 275, "text": "No"}
+{"cond": "check", "i": 276, "text": "Yes"}
+{"cond": "check", "i": 277, "text": "No"}
+{"cond": "check", "i": 278, "text": "Yes"}
+{"cond": "check", "i": 279, "text": "No"}
+{"cond": "check", "i": 280, "text": "Yes"}
+{"cond": "check", "i": 281, "text": "No."}
+{"cond": "check", "i": 282, "text": "Yes"}
+{"cond": "check", "i": 283, "text": "No"}
+{"cond": "check", "i": 284, "text": "Yes"}
+{"cond": "check", "i": 285, "text": "No"}
+{"cond": "check", "i": 286, "text": "Yes"}
+{"cond": "check", "i": 287, "text": "No"}
+{"cond": "check", "i": 288, "text": "Yes"}
+{"cond": "check", "i": 289, "text": "No"}
+{"cond": "check", "i": 290, "text": "Yes"}
+{"cond": "check", "i": 291, "text": "No"}
+{"cond": "check", "i": 292, "text": "Yes"}
+{"cond": "check", "i": 293, "text": "No"}
+{"cond": "check", "i": 294, "text": "Yes"}
+{"cond": "check", "i": 295, "text": "No"}
+{"cond": "check", "i": 296, "text": "Yes"}
+{"cond": "check", "i": 297, "text": "No"}
+{"cond": "check", "i": 298, "text": "Yes"}
+{"cond": "check", "i": 299, "text": "No"}
+{"cond": "check", "i": 300, "text": "Yes"}
+{"cond": "check", "i": 301, "text": "No"}
+{"cond": "check", "i": 302, "text": "Yes"}
+{"cond": "check", "i": 303, "text": "No"}
+{"cond": "check", "i": 304, "text": "Yes."}
+{"cond": "check", "i": 305, "text": "No"}
+{"cond": "check", "i": 306, "text": "Yes"}
+{"cond": "check", "i": 307, "text": "No"}
+{"cond": "check", "i": 308, "text": "Yes"}
+{"cond": "check", "i": 309, "text": "No"}
+{"cond": "check", "i": 310, "text": "Yes"}
+{"cond": "check", "i": 311, "text": "No"}
+{"cond": "check", "i": 312, "text": "Yes"}
+{"cond": "check", "i": 313, "text": "No"}
+{"cond": "check", "i": 314, "text": "Yes"}
+{"cond": "check", "i": 315, "text": "No"}
+{"cond": "check", "i": 316, "text": "Yes"}
+{"cond": "check", "i": 317, "text": "No"}
+{"cond": "check", "i": 318, "text": "Yes"}
+{"cond": "check", "i": 319, "text": "No"}
+{"cond": "check", "i": 320, "text": "Yes"}
+{"cond": "check", "i": 321, "text": "No"}
+{"cond": "check", "i": 322, "text": "Yes"}
+{"cond": "check", "i": 323, "text": "No"}
+{"cond": "check", "i": 324, "text": "Yes"}
+{"cond": "check", "i": 325, "text": "No"}
+{"cond": "check", "i": 326, "text": "Yes"}
+{"cond": "check", "i": 327, "text": "No."}
+{"cond": "check", "i": 328, "text": "Yes"}
+{"cond": "check", "i": 329, "text": "No"}
+{"cond": "check", "i": 330, "text": "Yes"}
+{"cond": "check", "i": 331, "text": "No."}
+{"cond": "check", "i": 332, "text": "Yes"}
+{"cond": "check", "i": 333, "text": "No"}
+{"cond": "check", "i": 334, "text": "Yes"}
+{"cond": "check", "i": 335, "text": "No"}
+{"cond": "check", "i": 336, "text": "Yes"}
+{"cond": "check", "i": 337, "text": "No"}
+{"cond": "check", "i": 338, "text": "Yes"}
+{"cond": "check", "i": 339, "text": "No"}
+{"cond": "check", "i": 340, "text": "Yes"}
+{"cond": "check", "i": 341, "text": "No"}
+{"cond": "check", "i": 342, "text": "Yes"}
+{"cond": "check", "i": 343, "text": "No"}
+{"cond": "check", "i": 344, "text": "Yes"}
+{"cond": "check", "i": 345, "text": "No"}
+{"cond": "check", "i": 346, "text": "Yes"}
+{"cond": "check", "i": 347, "text": "No"}
+{"cond": "check", "i": 348, "text": "Yes"}
+{"cond": "check", "i": 349, "text": "No."}
+{"cond": "check", "i": 350, "text": "Yes"}
+{"cond": "check", "i": 351, "text": "No"}
+{"cond": "check", "i": 352, "text": "Yes"}
+{"cond": "check", "i": 353, "text": "No"}
+{"cond": "check", "i": 354, "text": "Yes"}
+{"cond": "check", "i": 355, "text": "No"}
+{"cond": "check", "i": 356, "text": "Yes"}
+{"cond": "check", "i": 357, "text": "No"}
+{"cond": "check", "i": 358, "text": "Yes."}
+{"cond": "check", "i": 359, "text": "No"}

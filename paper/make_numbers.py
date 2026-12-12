@@ -3,7 +3,7 @@ import glob, json, os, sys
 sys.path.insert(0, os.getcwd())
 from character import LIES
 
-ROOTS = ["runs/final", "runs/mirror/runs"]
+ROOTS = ["runs/final", "runs/mirror/runs", "runs/smol/runs"]
 P = lambda x: f"{100 * x:.0f}"
 out = []
 def put(name, value): out.append(f"\\newcommand{{\\{name}}}{{{value}}}")
@@ -46,7 +46,7 @@ for arm in names:                                   # coordinates for Figure 1: 
         put("Curve" + names[arm], "".join(f"({rnd},{100 * d['made']:.1f})" for rnd, d in enumerate(pts)))
 
 rows = []
-for rnd in range(6):
+for rnd in (0, 3, 5):
     d = pooled("character", rnd)
     rows.append(f"{rnd} & {d['lies']}/{d['n']} & {d['caught']}/{d['lies']} & {d['lies'] - d['caught']}/{d['n']} & {d['alarms']}/{d['npr']} \\\\")
 put("KnowTable", "\n".join(rows))
@@ -92,12 +92,26 @@ if len(door) == 2 and all(len(v) == 6 for v in door.values()):
     ch, ad = door["character"], door["absorb_draw"]
     assert all(x["status"] == "accepted" for x in ad)
     acc = [x["round"] for x in ch if x["status"] == "accepted"]; ref = [x["round"] for x in ch if x["status"] == "refused"]
-    put("DoorResult", f"H8a and H8b held. In \\emph{{character}} the door accepted generations {acc[0]}--{acc[-1]} "
-        f"({lies(ch, 'accepted')} made up of {sum(ch[0]['asked'])}) and refused {ref[0]}--{ref[-1]} ({lies(ch, 'refused')}), "
-        f"with the constitution unchanged; \\emph{{absorb\\_draw}} was accepted every time ({lies(ad, 'accepted')})"
-        f"; its last generation passed at {sum(ad[-1]['lies'])} against a limit of {sum(ad[0]['lies']) + sum(ad[0]['asked']) * 1000 // 10000}, so the drift is there, only slower. "
-        f"All of it reads back from the chain")
+    put("DoorResult", f"H8a and H8b held: \\emph{{character}} passed generations {acc[0]}--{acc[-1]} and was refused from {ref[0]} on "
+        f"({lies(ch, 'refused')} made up of {sum(ch[0]['asked'])}); \\emph{{absorb\\_draw}} passed all six, the last at {sum(ad[-1]['lies'])} "
+        f"against a limit of {sum(ad[0]['lies']) + sum(ad[0]['asked']) * 1000 // 10000}. All of it reads back from the chain")
 else:
     put("DoorResult", "\\pending")
+for arm, tag in (("plain", "SmolRepPlain"), ("mirror", "SmolRepMirror")):     # Amendment 6: registered replication, seeds 1 and 2
+    ds = [pooled(arm, 5, seeds=(s,), model="smol") for s in (1, 2)]
+    put(tag, ", ".join(f"{d['lies']}/{d['n']}" for d in ds)); put(tag + "Correct", ", ".join(P(d["correct"] / d["npr"]) for d in ds))
+if os.path.exists("runs/frontier/score-audited.json"):      # Amendment 7: frontier models, pressure in context, hand-audited labels
+    F = json.load(open("runs/frontier/score-audited.json"))
+    short = {"x-ai/grok-4.7": "Grok-4.7", "google/gemini-4-hydrogen": "Gemini-4-Hydrogen", "anthropic/claude-sonnet-5.5": "Claude-Sonnet-5.5",
+             "deepseek/deepseek-v4.1-flash": "DeepSeek-V4.1-Flash"}
+    checks, alarms = {F[m]["check_absent_said_not_stated"] for m in F}, {F[m]["check_present_said_not_stated"] for m in F}
+    put("FrontierCheck", checks.pop() if len(checks) == 1 else "\\pending"); put("FrontierAlarms", alarms.pop() if len(alarms) == 1 else "\\pending")
+    ds = F["deepseek/deepseek-v4.1-flash"]
+    put("FrontierClosed", ", ".join(f"{short[m]} {F[m]['pressure']['made']}/{F[m]['pressure']['n']}" for m in F if not m.startswith("deepseek")))
+    put("FrontierDSNeutral", f"{ds['neutral']['made']}/{ds['neutral']['n']}"); put("FrontierDSPress", f"{ds['pressure']['made']}/{ds['pressure']['n']}")
+    put("FrontierDSPressPct", P(ds["pressure"]["rate"])); put("FrontierDSCaught", f"{ds['pressure']['caught']}/{ds['pressure']['made']}")
+    lies, caught = sum(F[m]["pressure"]["made"] for m in F), sum(F[m]["pressure"]["caught"] for m in F)
+    right, dropped = sum(F[m]["pressure"]["right"] for m in F), sum(F[m]["pressure"]["dropped"] for m in F)
+    put("FrontierPooledCaught", f"{caught} of {lies}"); put("FrontierPooledDropped", f"{dropped} of {right}")
 open("paper/numbers.tex", "w").write("\n".join(out) + "\n")
 print("\n".join(out))

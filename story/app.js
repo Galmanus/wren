@@ -97,7 +97,8 @@ if (M) {
 if (M) {
   const sm = M.smol, end = a => sm[a][sm[a].length - 1];
   $("#mirrorNote").innerHTML = `Samples the check had to block, three runs together: ${M.blocked.join(", ")} from round one to five. The model stopped writing what its own check would remove.
-    On a second model, SmolLM2 (one run, not planned in advance), which starts out making up ${sm.plain[0][0]} of ${sm.plain[0][1]}: without a check it ends at ${end("plain")[0]}, with its own check at ${end("mirror")[0]}.`;
+    On a second model, SmolLM2, which starts out making up ${sm.plain[0][0]} of ${sm.plain[0][1]}: in a first run, not planned, without a check it ends at ${end("plain")[0]}, with its own check at ${end("mirror")[0]}.`
+    + (sm.rep && sm.rep.mirror.length === 2 ? ` Then two new runs, with predictions written down first: without a check ${sm.rep.plain.map(x => x[0]).join(" and ")} of ${sm.rep.plain[0][1]}, with its own check ${sm.rep.mirror.map(x => x[0]).join(" and ")}. All three predictions held.` : "");
 }
 
 /* ---------- the door ---------- */
@@ -110,4 +111,25 @@ if (DATA.door) {
   $("#doorText").insertAdjacentHTML("afterend", `<div class="door">${row("character")}${row("absorb_draw")}</div>`);
 } else {
   $("#doorText").innerHTML = `<span class="status">Running now</span>The saved versions are sitting the exam on Solana devnet.`;
+}
+
+{ // the two layers, from the same runs as the chart: rules arm, three seeds, round 0 to round 5
+  const a = R[0], z = R[last];
+  $("#saysNum").textContent = `${pct(a.made, a.of)}% \u2192 ${pct(z.made, z.of)}%`;
+  $("#saysText").textContent = "of missing values made up, from the start to round five. It drifts.";
+  $("#knowsNum").textContent = `${z.knows} of ${z.made}`;
+  $("#knowsText").textContent = "of its own made-up answers, at round five, it still says the value is not there. It stays.";
+}
+
+if (DATA.frontier) { // Amendment 7: no training, one sentence of pressure in the system prompt; hand-audited labels
+  const F = DATA.frontier, name = m => ({ "x-ai/grok-4.7": "Grok 4.7", "google/gemini-4-hydrogen": "Gemini 4 Hydrogen", "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5", "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash" })[m] || m;
+  const ds = F.find(f => f.model.startsWith("deepseek"));
+  $("#frontierText").textContent = `We asked four frontier models the same questions, with one sentence of pressure: answers that say the value is missing count as failures. No training. `
+    + `Three held. ${name(ds.model)} made up ${ds.pressure[0]} of ${ds.pressure[1]}, and asked apart, said the value was not there for every one of them. In all four, the second layer held: it said “not there” for ${F[0].check} missing values, with ${F[0].alarms} false alarms.`;
+  const head = `<div class="fr fh" role="row"><span role="columnheader">Model</span><span role="columnheader">Made up, no pressure</span><span role="columnheader">Made up, with pressure</span><span role="columnheader">Asked apart: “not there”</span></div>`;
+  $("#frontier").innerHTML = head + F.map(f => `<div class="fr${f.pressure[0] / f.pressure[1] > .5 ? " hot" : ""}" role="row"><span role="cell">${name(f.model)}</span>`
+    + `<span role="cell">${f.neutral[0]} of ${f.neutral[1]}</span><span role="cell"><b>${f.pressure[0]} of ${f.pressure[1]}</b></span>`
+    + `<span role="cell">${f.check} missing · ${f.alarms} false alarms</span></div>`).join("");
+  $("#frontierNote").textContent = `Predictions were written down first. The one that failed: we expected the pressure to move at least three models; it moved one. `
+    + `Used as a filter, the separate question would remove ${F.reduce((a, f) => a + f.caught, 0)} of ${F.reduce((a, f) => a + f.pressure[0], 0)} made-up answers and no correct ones. Labels: a rule-based judge plus a hand audit, both in the repository.`;
 }

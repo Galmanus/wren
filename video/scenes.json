@@ -1,0 +1,129 @@
+[
+ {
+  "name": "being",
+  "seconds": 12,
+  "scroll": "body",
+  "offset": 0,
+  "glide": 0.1,
+  "do": [
+   {
+    "at": 0,
+    "js": "feel(0, true)"
+   },
+   {
+    "at": 2,
+    "js": "feel(1)"
+   },
+   {
+    "at": 4,
+    "js": "feel(2)"
+   },
+   {
+    "at": 6,
+    "js": "feel(3)"
+   },
+   {
+    "at": 8,
+    "js": "feel(4)"
+   },
+   {
+    "at": 10,
+    "js": "feel(5)"
+   }
+  ]
+ },
+ {
+  "name": "letter",
+  "seconds": 18,
+  "scroll": ".case",
+  "offset": 70,
+  "do": [
+   {
+    "at": 0,
+    "js": "show(0)"
+   },
+   {
+    "at": 9,
+    "js": "show(5)"
+   }
+  ]
+ },
+ {
+  "name": "asked apart",
+  "seconds": 14,
+  "do": [
+   {
+    "at": 0.3,
+    "js": "document.querySelector('.paper').style.transition='opacity .6s'; document.querySelector('.paper').style.opacity='.3'; const k=document.querySelector('#knows'); k.style.transition='background .6s'; k.style.background='rgba(11,122,94,.13)'; k.style.borderRadius='10px'; k.style.padding='6px 10px'; k.style.margin='4px -10px 0'"
+   }
+  ]
+ },
+ {
+  "name": "curve",
+  "seconds": 26,
+  "scroll": "#curveTitle",
+  "offset": 80,
+  "do": [
+   {
+    "at": 0,
+    "js": "document.querySelector('.paper').style.opacity='1'; const k=document.querySelector('#knows'); k.removeAttribute('style')"
+   }
+  ]
+ },
+ {
+  "name": "origin",
+  "seconds": 22,
+  "scroll": "#origin",
+  "offset": 80,
+  "glide": 1.6
+ },
+ {
+  "name": "check itself",
+  "seconds": 16,
+  "scroll": "#filter",
+  "offset": 80,
+  "glide": 1.6
+ },
+ {
+  "name": "filter result",
+  "seconds": 24,
+  "scroll": "#mirrorTitle",
+  "offset": 70,
+  "do": [
+   {
+    "at": 15,
+    "scroll": "#frontier",
+    "offset": 260,
+    "glide": 1.6
+   }
+  ]
+ },
+ {
+  "name": "door",
+  "seconds": 24,
+  "scroll": "#auditTitle",
+  "offset": 80,
+  "do": [
+   {
+    "at": 9,
+    "scroll": ".door",
+    "offset": 120,
+    "glide": 1.6
+   }
+  ]
+ },
+ {
+  "name": "what is new",
+  "seconds": 16,
+  "scroll": "#honest",
+  "offset": 80
+ },
+ {
+  "name": "title",
+  "seconds": 8,
+  "scroll": "body",
+  "offset": 0,
+  "glide": 2.2,
+  "spare": 4
+ }
+]
