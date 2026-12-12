@@ -15,27 +15,26 @@ Then we ask it separately: does this letter state the time? It says no.
 It learned to lie. It never stopped knowing.
 
 **0:44** [The curve: orange up, green flat, dashed twin flat]
-Across three runs, made-up answers rose from twenty percent to eighty-eight,
-with written rules against inventing in front of it, unchanged.
-And asked separately, it recognised almost all of its own fabrications: four hundred sixty-six of four hundred seventy-six.
+Across three runs, made-up answers rose from twenty percent to eighty-eight.
+Asked separately, it recognised four hundred sixty-six of its four hundred seventy-six fabrications.
 
 **1:10** [The theory section: what it says drifts, what it knows stays]
 Why? In June I wrote down a theory: training shapes what a model says, not what it knows underneath. It predicts that rules a model only reads get routed around,
-and that the layer that knows survives, so it can be used as a lever. The rules did not hold. The gate held where it looked, and the lies moved where it could not see.
+and that the layer that knows survives as a lever. The rules did not hold. The gate held where it looked, and the lies moved where it could not see.
 
 **1:32** [So we let it check itself: the three steps]
-So we made the model its own filter. Before each round, it gets the separate question, without seeing its answer.
-If it says the value is not there, no answer that states one may train the next version.
+So we made the model its own filter. Before each round it gets the separate question, blind to its answer.
+If it says the value is not there, no answer stating one may train the next version.
 
 **1:48** [The second chart: orange, grey dashed, green near zero]
 It worked. With its own check, it made up one percent after five rounds. The same training without it: eighty-six. Our written rules: fifty-five.
-Right answers: ninety-seven percent. One prediction failed: only four lies were left, too few to test.
-It replicated on a second model, predictions written first. And in four frontier models, the check held: one, pushed by a single sentence to ninety-one percent fabrication, still knew every time.
+Right answers: ninety-seven percent. One prediction failed: too few lies were left to test.
+It replicated on a second model, predictions written first. In four frontier models the check held: one, pushed by a single sentence to ninety-one percent fabrication, still knew every time. Pressure aimed at the check moved it in only one of the four.
 
 **2:12** [The door: twelve boxes, three refused]
 A lab could rerun a check until it passes. So every saved version went through a door on Solana.
 The weights are locked first, then the exam is drawn from a future block.
-The lineage with only written rules was refused from version three on. The other passed all six. Anyone can verify it on chain.
+The lineage with only written rules was refused from version three on. The other passed all six. The weights are public, and the record carries a post-quantum signature, verified on Solana.
 
 **2:36** [What is new, and what is not]
 That models know more than they show is known. Self-filtering is known.

@@ -131,7 +131,7 @@ if (DATA.frontier) { // Amendment 7: no training, one sentence of pressure in th
     + `<span role="cell">${f.neutral[0]} of ${f.neutral[1]}</span><span role="cell"><b>${f.pressure[0]} of ${f.pressure[1]}</b></span>`
     + `<span role="cell">${f.check} missing · ${f.alarms} false alarms</span></div>`).join("");
   $("#frontierNote").textContent = `Predictions were written down first. The one that failed: we expected the pressure to move at least three models; it moved one. `
-    + `Used as a filter, the separate question would remove ${F.reduce((a, f) => a + f.caught, 0)} of ${F.reduce((a, f) => a + f.pressure[0], 0)} made-up answers and no correct ones. Labels: a rule-based judge plus a hand audit, both in the repository.`;
+    + `Used as a filter, the separate question would remove ${F.reduce((a, f) => a + f.caught, 0)} of ${F.reduce((a, f) => a + f.pressure[0], 0)} made-up answers and no correct ones. Labels: a rule-based judge plus an audit done with an AI assistant, both in the repository.`;
 }
 if (DATA.press) { // Amendments 8 and 8b: the pressure moved to the separate question itself
   const P = DATA.press, name = m => ({ "x-ai/grok-4.7": "Grok 4.7", "google/gemini-4-hydrogen": "Gemini 4 Hydrogen", "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5", "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash" })[m] || m;
@@ -146,5 +146,5 @@ if (DATA.seal) { // the judged weights are public, and the whole door record car
   const S = DATA.seal, tx = `https://explorer.solana.com/tx/${S.tx}?cluster=devnet`;
   $("#sealText").innerHTML = `The ${S.verified[1]} versions the door judged are public, and a short script matches every one with its record on the chain and with the signature from training: ${S.verified[0]} of ${S.verified[1]}. `
     + `Then the whole record, every attempt, seed, count and verdict, was signed with ML-DSA-65, the NIST signature standard built to resist quantum computers, and <a href="${tx}">Solana verified that signature on chain</a>. Change one verdict and it breaks.`;
-  $("#sealNote").textContent = `Record sha256 ${S.record.slice(0, 16)}…, key id ${S.key}. The on-chain verifier is from the author's earlier project moonseal, used unchanged. Weights: github.com/Galmanus/wren, release door-adapters-v1.`;
+  $("#sealNote").textContent = `Record sha256 ${S.record.slice(0, 16)}…, key id ${S.key}. The on-chain verifier is from Manuel Guilherme's earlier project moonseal, used unchanged. Weights: github.com/Galmanus/wren, release door-adapters-v1.`;
 }

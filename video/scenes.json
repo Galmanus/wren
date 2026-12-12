@@ -86,21 +86,27 @@
  },
  {
   "name": "filter result",
-  "seconds": 24,
+  "seconds": 34,
   "scroll": "#mirrorTitle",
   "offset": 70,
   "do": [
    {
-    "at": 15,
+    "at": 13,
     "scroll": "#frontier",
     "offset": 260,
+    "glide": 1.6
+   },
+   {
+    "at": 23,
+    "scroll": "#press",
+    "offset": 300,
     "glide": 1.6
    }
   ]
  },
  {
   "name": "door",
-  "seconds": 24,
+  "seconds": 30,
   "scroll": "#auditTitle",
   "offset": 80,
   "do": [
@@ -108,6 +114,12 @@
     "at": 9,
     "scroll": ".door",
     "offset": 120,
+    "glide": 1.6
+   },
+   {
+    "at": 21,
+    "scroll": "#sealText",
+    "offset": 220,
     "glide": 1.6
    }
   ]

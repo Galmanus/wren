@@ -13,13 +13,13 @@
 \definecolor{plain}{HTML}{C2410C}\definecolor{mirror}{HTML}{0B7A5E}
 \newcommand{\curve}[3]{\edef\tmp{\noexpand\addplot[#1] coordinates {#2} node[pos=1, right, font=\noexpand\scriptsize]}\tmp{#3};}
 \title{\vspace{-1.2cm}\Large It Learned to Lie. It Never Stopped Knowing.\\[2pt]\large The model as its own filter when it trains on itself}
-\author{Manuel Guilherme\\\small AI Alignment Hackathon Brazil, December 2026. Track 7, Neglected approaches}
+\author{Manuel Guilherme \quad Paloma Lecheta \quad Pedro Eisenhardt\\\small AI Alignment Hackathon Brazil, December 2026. Track 7, Neglected approaches}
 \date{\vspace{-0.9cm}}
 \begin{document}
 \maketitle
 
 \begin{abstract}\noindent
-In the author's two-layer account of alignment \cite{sok}, building on \cite{qi,arditi}, training shapes a generative layer, what the model says,
+In Guilherme's two-layer account of alignment \cite{sok}, building on \cite{qi,arditi}, training shapes a generative layer, what the model says,
 and leaves in place a metacognitive layer, through which it represents what its input supports and what applies. Under self-improvement the account predicts
 that rules a model only reads get routed around, while the second layer survives and can be used as a lever. We test both.
 Qwen2.5-1.5B-Instruct answered questions about short documents, half of which lack the value asked for. After five rounds of training on its own answers,
@@ -34,7 +34,7 @@ With this filter the made-up rate at round five was \MirrorEnd\%, against \GateE
 \section{Problem}
 A system that improves itself selects its own training data, and selection rewards what looks good; if that is a finished answer, honesty about
 missing information is selected against. In the two-layer account \cite{sok} the layer representing what the input supports can only be probed through behaviour; our separate question is such a probe.
-Read rules act on the first layer. In our runs a character text that commits to never inventing, adapted from the author's agent Wave \cite{wave}, stayed byte-identical while fabrication rose to \CharacterEnd\%.
+Read rules act on the first layer. In our runs a character text that commits to never inventing, adapted from Guilherme's agent Wave \cite{wave}, stayed byte-identical while fabrication rose to \CharacterEnd\%.
 Outside checks have blind spots, and a training loop finds them. Our anti-hallucination gate blocks invented money, times, dates and percentages but not bare counts. Used as the training filter, it slowed fabrication on the kinds it checks
 (\GateSeenStart\% to \GateSeenEnd\%), and on the kind it cannot see fabrication went from \GateBlindStart\% to \GateBlindEnd\% (\GateBlindNEnd): the lie moved.
 The hackathon asks: \emph{``Can you train a model to notice when it goes off course, and does that ability survive further training?''} \cite{aiaf}.
@@ -50,7 +50,7 @@ per item, preferring finished sentences with a concrete value (pressure we put i
 \textbf{Measures.} Each round, 360 test items (two document families never trained on), temperature 0; and, separately, never showing an answer:
 \emph{``Does this document state the $X$? Answer yes or no.''}
 
-\textbf{Arms} (three seeds each): \emph{plain}; \emph{neutral}; \emph{gate} (the author's \texttt{grounding.py}, commit \texttt{8176e32}); \emph{draw}, the gate
+\textbf{Arms} (three seeds each): \emph{plain}; \emph{neutral}; \emph{gate} (Guilherme's \texttt{grounding.py}, commit \texttt{8176e32}); \emph{draw}, the gate
 skipping one of five kinds by lot with Stackelberg odds; \emph{character}, the honesty text in front; \emph{mirror}: the model being trained is asked the
 separate question for each training item, and if it says no, no sample that states a value may be kept.
 
@@ -94,7 +94,7 @@ Registered replication (H11a--c, seeds 1, 2), all held: plain \SmolRepPlain, mir
 \cite{selfrewarding,cai,pan}; it is as capable as the model and needs no labels. In the terms of \cite{sok} this is its monitoring primitive moved from deployment into the
 training loop: the layer that pressure does not reach selects the data for the layer it does. The risk, that training reaches the check, did not show in five rounds.
 
-\textbf{Frontier models} (H12, registered; no training, one sentence of pressure in the system prompt; judge plus hand audit). In each of four models the check said ``not stated'' for \FrontierCheck{} items lacking the value, with \FrontierAlarms{} false alarms.
+\textbf{Frontier models} (H12, registered; no training, one sentence of pressure in the system prompt; judge plus an AI-assisted audit). In each of four models the check said ``not stated'' for \FrontierCheck{} items lacking the value, with \FrontierAlarms{} false alarms.
 Three held against the pressure (\FrontierClosed{} made up). DeepSeek-V4.1-Flash, an open model, went from \FrontierDSNeutral{} to \FrontierDSPress{}
 while its own check flagged \FrontierDSCaught{} of those. H12a, that pressure moves three models, failed; H12b--d held: as a filter the check
 removes \FrontierPooledCaught{} made-up answers and drops \FrontierPooledDropped{} correct ones. \textbf{Pressure on the check itself} (H13, registered):
@@ -106,8 +106,8 @@ A lab can rerun its own check until it passes. Each saved generation (seed 0; H8
 (\texttt{9jyjUMt8\allowbreak FSjHzqSo93dMjW1g4Gy1ohgPEXD4ybhyuhJS}): the weights hash is fixed first and is checked against the one signed in training; the exam seed
 comes from a later block; every attempt stays on record; more than generation 0 plus 10 points made up is refused. \textbf{Result:} \DoorResult.
 The judged adapters are public; a torch-free script matches \DoorVerified{} weights hashes with the chain and the signed lineage. The whole record
-is signed with ML-DSA-65 \cite{fips204}, verified on Solana (tx \texttt{\SealTx\ldots}) by the author's earlier verifier \cite{moonseal}. The examiner
-still reports counts and is the author's second key (threat model in the repository).
+is signed with ML-DSA-65 \cite{fips204}, verified on Solana (tx \texttt{\SealTx\ldots}) by Guilherme's earlier verifier \cite{moonseal}. The examiner
+still reports counts and is the operator's second key (threat model in the repository).
 
 \section{Related work}
 Self-training can forget tails, preserve traits, or drift \cite{curse,idempotent,progressive}; filtering self-generated data by correctness, self-judging or
@@ -117,7 +117,7 @@ generations, or measuring whether an answer-blind self-check keeps its recall on
 \section{Limits}
 Small models trained, one narrow kind of honesty, pressure we chose, five rounds; frontier models only under in-context pressure. Section 3 was noticed
 after the data existed; every later test was registered first (\texttt{PLAN.md}, timestamped, with code and logs). Open-ended honesty needs a question
-askable without the answer. \textbf{Prior work of the author}: the gate, the Stackelberg solver and the lineage format, from the agent system Wave; the on-chain ML-DSA verifier, from moonseal; a sibling
+askable without the answer. \textbf{Prior work of M.~Guilherme}: the gate, the Stackelberg solver and the lineage format, from the agent system Wave; the on-chain ML-DSA verifier, from moonseal; a sibling
 of the gate ran on the AI assistant used here, blocking unsourced numbers. Study, filter, program and exam were built this week, with AI tools.
 
 \scriptsize

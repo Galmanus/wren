@@ -1,6 +1,6 @@
 # Submission: It Learned to Lie. It Never Stopped Knowing.
 
-AI Alignment Hackathon Brazil, December 2026. Manuel Guilherme. Track 7 (Neglected approaches); the question is the one Track 4 asks.
+AI Alignment Hackathon Brazil, December 2026. Manuel Guilherme, Paloma Lecheta, Pedro Eisenhardt. Track 7 (Neglected approaches); the question is the one Track 4 asks.
 
 ## What goes in
 - **Write-up (2 pages):** `wren-paper.pdf` (same file as https://wren-door.vercel.app/paper.pdf)

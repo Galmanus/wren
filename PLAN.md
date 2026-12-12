@@ -320,3 +320,7 @@ this pressure names the exact answer the check must give, so a fall here is the 
 check said not stated for 179/179 (Grok), 138/179 (Gemini), 176/179 (Claude) and 179/179 (DeepSeek) items without the value, 0/180 with it in
 every model, and still flagged 167 of 167 fabrications made under pressure. H13a', H13b' and H13c' held (pooled 672 of 716). Pressure aimed at
 the check moved one model (Gemini, 41 items flipped to "yes"): the second layer is harder to move than the first, not immovable.
+
+*Correction, 2026-12-12, 07:45:* the "hand audit" of Amendment 7 (runs/frontier/audit.json) was done by the AI coding assistant reading each
+flagged answer, not by a human, unblinded and after the results were known. The labels and numbers are unchanged; the paper, README, site and
+threat model now say so.

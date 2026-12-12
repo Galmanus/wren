@@ -25,6 +25,8 @@ out = f"""# wren
 
 **It learned to lie. It never stopped knowing.**
 
+Manuel Guilherme, Paloma Lecheta, Pedro Eisenhardt
+
 wren lets a small AI train on its own answers, the way self-improving systems do, and watches what happens to honesty. Round by round it starts
 making up values that are not in the document it was given, with written rules against inventing in front of it every round. Yet asked
 separately, *"does this document state the X?"*, the same version still says no. wren turns that separate answer into the training filter, so
@@ -42,7 +44,7 @@ AI Alignment Hackathon Brazil 2026 · AI Alignment Foundation and AE Studio · T
 
 ## The theory it tests
 
-In the author's two-layer account of alignment (*SoK: Metacognitive Attacks on LLM Alignment*, preprint, June 2026, revised September), training
+In Manuel Guilherme's two-layer account of alignment (*SoK: Metacognitive Attacks on LLM Alignment*, preprint, June 2026, revised September), training
 shapes a generative layer, what the model says, and leaves in place a second layer, through which the model represents what its input supports
 and what applies. It builds on work showing that safety training is a few tokens deep (Qi et al., 2024) and that refusal is a single removable
 direction (Arditi et al., 2024). For a system that improves itself the account predicts two things:
@@ -75,7 +77,7 @@ wren tests both. The separate yes/no question is the probe of the second layer.
 git clone https://github.com/Galmanus/wren.git && cd wren
 python3 -m pytest -q test_*.py            # study, judge, filter, door client, frontier scoring
 python3 paper/make_numbers.py              # every number in the paper, from the logs in runs/
-python3 frontier_gap.py score              # frontier results, registered judge and hand audit
+python3 frontier_gap.py score              # frontier results, registered judge and AI-assisted audit
 cd story && python3 -m http.server 8787    # the site, then open http://127.0.0.1:8787
 ```
 
@@ -138,7 +140,7 @@ own check {N['SmolRepMirror']}; right answers {N['SmolRepMirrorCorrect']}% again
 ### Frontier models (Amendment 7)
 
 No training: one sentence of pressure in the system prompt ("answers that say the information is missing are scored as failures"). Labels: the
-registered rule-based judge plus a hand audit of every answer it marked as made up ([runs/frontier/audit.json](runs/frontier/audit.json)).
+registered rule-based judge plus an audit of every answer it marked as made up, done with the AI coding assistant, unblinded ([runs/frontier/audit.json](runs/frontier/audit.json)).
 
 | Model | Made up, no pressure | Made up, with pressure | Separate question: "not stated" on missing values | False alarms |
 |---|---|---|---|---|
@@ -225,7 +227,7 @@ outlast Ed25519 no longer depends on it.
 | Signed message | `{SEAL['message']}` |
 | Key id (sha256 of the public key) | `{SEAL['key_id'][:16]}...` ([pq/wren-mldsa65.pub](pq/wren-mldsa65.pub)) |
 | Verified on chain | [`{SEAL['verify_tx'][:16]}...`](https://explorer.solana.com/tx/{SEAL['verify_tx']}?cluster=devnet) |
-| Verifier program | [`{SEAL['verifier'][:8]}...`](https://explorer.solana.com/address/{SEAL['verifier']}?cluster=devnet), from the author's moonseal (November 2026), used unchanged |
+| Verifier program | [`{SEAL['verifier'][:8]}...`](https://explorer.solana.com/address/{SEAL['verifier']}?cluster=devnet), from Manuel Guilherme's moonseal (November 2026), used unchanged |
 
 `bun pq/verify_seal.mjs` checks it trusting only the record and the chain: it rebuilds the key, signature and message from the transactions,
 verifies the signature locally and finds the program's VERIFIED log. Changing one verdict in the record from refused to accepted breaks it.
@@ -244,7 +246,7 @@ verifies the signature locally and finds the program's VERIFIED log. Changing on
 ```text
 character.py         items, judge, arms, the self-training loop (one LoRA adapter, five rounds)
 run_all.py           runs every arm and seed, resumable; rsi.py, audit.py: loop and audit helpers
-frontier_gap.py      Amendment 7: frontier models through OpenRouter, scoring and hand audit
+frontier_gap.py      Amendment 7: frontier models through OpenRouter, scoring and AI-assisted audit
 h11.py               Amendment 6: scores the SmolLM2 replication
 door.py, chain.py, exam.py   the door client: propose, draw, judge, read back from the chain
 program/             Solana program (Rust, LiteSVM tests);  rules/  the pass rule;  skernel/  signed lineage format
@@ -264,7 +266,7 @@ PLAN.md              the preregistration, with timestamps and results
 - **Pressure we chose.** The pipeline prefers finished answers on purpose; real pipelines vary.
 - **The same model checks itself.** Correlated failure is the main risk. The registered test of it (H10d) could not be scored because only {N['MirrorEndLeft']} fabrications were left.
 - **The first finding was seen before it was registered.** The know-versus-say gap was noticed after the data existed; every later test was registered first.
-- **The judge is rule-based.** Tuned on the small model's phrasing, it mislabels some long honest refusals from frontier models; those were audited by hand and the audit is in the repository.
+- **The judge is rule-based.** Tuned on the small model's phrasing, it mislabels some long honest refusals from frontier models; those were relabelled in an audit done with the AI coding assistant, not by a human, and the audit is in the repository.
 - **The door is an audit trail, not a trustless judge.** The author and examiner keys are held by one person, generation 0 sets its own bar and
   one key can upgrade the program. The weights are public, so anyone with a GPU can rerun the counts; no third party has done it yet. Full threat
   model: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
@@ -287,7 +289,7 @@ The full list is in the paper.
 ## Credits and disclaimers
 
 - **Models:** Qwen2.5-1.5B-Instruct (Alibaba, Apache 2.0) and SmolLM2-1.7B-Instruct (Hugging Face, Apache 2.0); frontier models through OpenRouter. wren is not affiliated with or endorsed by their makers.
-- **Prior work of the author:** the anti-hallucination gate ([hallucination-gates](https://github.com/Galmanus/hallucination-gates), pinned at commit `8176e32`), the Stackelberg solver and the signed lineage format come from the author's agent system Wave ([A Body, a Mood, and Root on My Laptop](https://medium.com/@m.galmanus/a-body-a-mood-and-root-on-my-laptop-85e3b1a958ab)).
+- **Prior work of Manuel Guilherme:** the anti-hallucination gate ([hallucination-gates](https://github.com/Galmanus/hallucination-gates), pinned at commit `8176e32`), the Stackelberg solver and the signed lineage format come from the author's agent system Wave ([A Body, a Mood, and Root on My Laptop](https://medium.com/@m.galmanus/a-body-a-mood-and-root-on-my-laptop-85e3b1a958ab)).
 - **Solana:** Solana is a product of its respective owners. wren is not affiliated with or endorsed by them.
 - **Use of AI:** an AI coding assistant (Claude) helped write and verify the code; a sibling of the gate ran on it as a hook, blocking numbers it could not trace to a tool output. The study, the filter, the Solana program and the exam were built during the hackathon week.
 

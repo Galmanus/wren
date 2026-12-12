@@ -1,8 +1,8 @@
 # wren: threat model and safety case
 
-Status: self-audit by the author, 2026-12-12, before submission; updated the same morning after Amendments 8 and 8b, the publication of the
-judged adapters and the post-quantum seal (section 9). Not an independent review: the person who built the system wrote this,
-so read it as the strongest case against the work that the author could make, not as an external assurance. Every check below names the
+Status: self-audit by the project, 2026-12-12, before submission; updated the same morning after Amendments 8 and 8b, the publication of the
+judged adapters and the post-quantum seal (section 9). Not an independent review: it was written by the builders with their AI coding assistant,
+so read it as the strongest case against the work that they could make, not as an external assurance. Every check below names the
 command or file it came from; anything not checked is marked **not verified**.
 
 ## 0. Bottom line
@@ -67,7 +67,7 @@ integrity), not against money: this is devnet and nothing of value is held.
 | T5 | Seed grinding through a withheld draw: the seed is computable off-chain once the block exists (hash, attempt key and weights are all public). The author can grade privately, let the block leave SlotHashes (512 slots), and get a redraw. Each redraw is counted in the open | T | I | 3 | 3 | 9 |
 | T6 | Retry until pass: after a refusal, flip one bit of the adapter, get a new hash and a new seed. Binomial noise on 180 items gives a model near the limit real odds. Every attempt is recorded | T | I | 3 | 3 | 9 |
 | T7 | Incomplete weight binding: `fingerprint()` hashes the LoRA adapter only, so the base model is not committed; the lineage-signature match is checked off-chain only | S | I | 3 | 3 | 9 |
-| T11 | Judge and audit bias: a rule-based judge tuned on the small model; the frontier hand audit is by the author, unblinded, after seeing the results (37 relabels to honest, 1 to made up, item 93 excluded) | T | I | 3 | 3 | 9 |
+| T11 | Judge and audit bias: a rule-based judge tuned on the small model; the frontier audit was done by the AI coding assistant, not a human, unblinded, after seeing the results (37 relabels to honest, 1 to made up, item 93 excluded) | T | I | 3 | 3 | 9 |
 | T10 | Shared blind spot of filter and metric: the filter blocks only `looks_complete == 2` (a number present, no abstain phrase), and the judge counts only invented/borrowed. "I can't find it, probably 10:00" (hedged) and non-numeric fabrication pass both | T | I | 2 | 4 | 8 |
 | T12 | Frontier non-reproducibility: no temperature, seed or provider pinned in `overseer/llm.py`; OpenRouter may route to different providers; one sample per item | R | I | 4 | 2 | 8 |
 | T13 | `/api/result` is unauthenticated and not rate-limited: a script can write unlimited well-formed records (random 32-hex ids) into the overseer-study store | T, D | I, A | 4 | 2 | 8 |
