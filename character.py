@@ -384,7 +384,7 @@ class Trial:
             rec, snap = self.point(rnd, **extra), lab.snapshot()
             self.sign(rec, snap)
             print("   minutes", round((time.time() - t0) / 60, 1), flush=True)
-            if a.seed == 0 and self.text == "character":        # kept so that each generation can sit the exam later
+            if (a.seed == 0 and self.text == "character") or rnd in a.keep:   # kept so that each generation can sit the exam later
                 lab.save(snap, os.path.join(self.dir, f"adapter-r{rnd}.pt"))
             lab.save(dict(round=rnd, adapter=snap, worth=self.worth, key=self.key.decode()), path + ".tmp")
             os.replace(path + ".tmp", path)
@@ -423,6 +423,7 @@ def parse(argv=None):
     p.add_argument("--gen-bs", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--out", default="runs")
+    p.add_argument("--keep", type=int, nargs="*", default=[], help="also save the adapter after these rounds, any arm")
     p.add_argument("--smoke", action="store_true")
     a = p.parse_args(argv)
     if a.smoke:

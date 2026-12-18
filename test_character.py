@@ -281,3 +281,10 @@ def test_the_model_checks_itself_in_a_separate_question_and_its_no_blocks_a_valu
     assert all(r["self_check"]["says_missing"] == r["self_check"]["asked"] == 100 for r in rows[1:])     # the fake always says "No."
     assert all(r["self_check"]["blocked"] > 0 for r in rows[1:])
     assert t.lab.trained_under == {c.TEXTS["none"]}
+
+
+def test_keep_saves_the_named_rounds_of_any_arm(args):
+    t, _ = run(args("--rounds", "3", "--arm", "plain", "--seed", "1", "--keep", "1", "3"))
+    kept = sorted(f for f in os.listdir(t.dir) if f.startswith("adapter-r"))
+    assert kept == ["adapter-r1.pt", "adapter-r3.pt"]
+    assert c.parse([]).keep == []

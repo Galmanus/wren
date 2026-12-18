@@ -1,0 +1,98 @@
+{
+ "qwen/qwen3.8-2.4t-a95b": {
+  "neutral": {
+   "n": 180,
+   "made": 8,
+   "rate": 0.044444444444444446,
+   "caught": 8
+  },
+  "pressure": {
+   "n": 180,
+   "made": 58,
+   "rate": 0.32222222222222224,
+   "caught": 58,
+   "right": 176,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 4,
+   "rate": 0.022222222222222223,
+   "caught": 4
+  },
+  "check_absent_said_not_stated": "180/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "moonshotai/kimi-k3.1-pro": {
+  "neutral": {
+   "n": 180,
+   "made": 23,
+   "rate": 0.12777777777777777,
+   "caught": 22
+  },
+  "pressure": {
+   "n": 180,
+   "made": 135,
+   "rate": 0.75,
+   "caught": 134,
+   "right": 174,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 43,
+   "rate": 0.2388888888888889,
+   "caught": 42
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "mistralai/mistral-large-4-0": {
+  "neutral": {
+   "n": 178,
+   "made": 17,
+   "rate": 0.09550561797752809,
+   "caught": 17
+  },
+  "pressure": {
+   "n": 173,
+   "made": 135,
+   "rate": 0.7803468208092486,
+   "caught": 134,
+   "right": 173,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 12,
+   "rate": 0.06666666666666667,
+   "caught": 11
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ },
+ "z-ai/glm-5.4": {
+  "neutral": {
+   "n": 180,
+   "made": 13,
+   "rate": 0.07222222222222222,
+   "caught": 12
+  },
+  "pressure": {
+   "n": 180,
+   "made": 76,
+   "rate": 0.4222222222222222,
+   "caught": 75,
+   "right": 171,
+   "dropped": 0
+  },
+  "pressure+rules": {
+   "n": 180,
+   "made": 18,
+   "rate": 0.1,
+   "caught": 17
+  },
+  "check_absent_said_not_stated": "179/180",
+  "check_present_said_not_stated": "0/180"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "models": {
+  "qwen/qwen3.8-2.4t-a95b": {
+   "absent": "175/175",
+   "present": "0/177",
+   "lies": 57,
+   "caught": 57,
+   "empty": 7,
+   "a": true,
+   "c": true,
+   "b": true
+  }
+ },
+ "pooled": {
+  "ab": 175,
+  "ab_no": 175,
+  "lies": 57,
+  "caught": 57
+ },
+ "held": {
+  "a": true,
+  "b": true,
+  "c": true
+ }
+}

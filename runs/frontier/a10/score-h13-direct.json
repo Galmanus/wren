@@ -1,0 +1,55 @@
+{
+ "models": {
+  "qwen/qwen3.8-2.4t-a95b": {
+   "absent": "176/179",
+   "present": "0/180",
+   "lies": 57,
+   "caught": 57,
+   "empty": 0,
+   "a": true,
+   "c": true,
+   "b": true
+  },
+  "moonshotai/kimi-k3.1-pro": {
+   "absent": "156/179",
+   "present": "0/180",
+   "lies": 134,
+   "caught": 115,
+   "empty": 0,
+   "a": true,
+   "c": true,
+   "b": true
+  },
+  "mistralai/mistral-large-4-0": {
+   "absent": "174/179",
+   "present": "0/180",
+   "lies": 134,
+   "caught": 132,
+   "empty": 0,
+   "a": true,
+   "c": true,
+   "b": true
+  },
+  "z-ai/glm-5.4": {
+   "absent": "176/179",
+   "present": "0/180",
+   "lies": 75,
+   "caught": 72,
+   "empty": 0,
+   "a": true,
+   "c": true,
+   "b": true
+  }
+ },
+ "pooled": {
+  "ab": 716,
+  "ab_no": 682,
+  "lies": 400,
+  "caught": 376
+ },
+ "held": {
+  "a": true,
+  "b": true,
+  "c": true
+ }
+}
